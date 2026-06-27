@@ -96,13 +96,3 @@ def do(lang, sql, **kwargs):
         sql=sql,
         vacuum=False,
     )
-
-
-def add_subparsers(subparsers):
-    process = subparsers.add_parser("infer-collect", help="")
-    process.add_argument("lang")
-    process.set_defaults(func=do)
-    process.add_argument("--sql")
-
-    process = subparsers.add_parser("infer", help="")
-    process.set_defaults(func=infer)

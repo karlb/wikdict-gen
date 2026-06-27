@@ -314,13 +314,3 @@ def do(lang, only, sql, **kwargs):
         only=only,
         sql=sql,
     )
-
-
-def add_subparsers(subparsers):
-    process = subparsers.add_parser(
-        "process", help="process raw db into a new processed db"
-    )
-    process.add_argument("lang")
-    process.set_defaults(func=do)
-    process.add_argument("--only")
-    process.add_argument("--sql")

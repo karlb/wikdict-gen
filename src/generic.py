@@ -92,11 +92,3 @@ def do(lang, sql, only, **kwargs):
         sql=sql,
         only=only,
     )
-
-
-def add_subparsers(subparsers):
-    process = subparsers.add_parser("generic", help="")
-    process.add_argument("lang")
-    process.set_defaults(func=do)
-    process.add_argument("--sql")
-    process.add_argument("--only")

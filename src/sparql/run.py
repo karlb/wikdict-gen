@@ -81,15 +81,3 @@ def do(lang, only, **kwargs):
 
 def do_load_store(**kwargs):
     store.build_store()
-
-
-def add_subparsers(subparsers):
-    raw = subparsers.add_parser("raw", help="execute sparql queries and create raw db")
-    raw.add_argument("lang")
-    raw.set_defaults(func=do)
-    raw.add_argument("--only")
-
-    load_store = subparsers.add_parser(
-        "load-store", help="bulk-load the dbnary TTL dumps into the pyoxigraph store"
-    )
-    load_store.set_defaults(func=do_load_store)

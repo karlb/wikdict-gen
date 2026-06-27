@@ -382,11 +382,3 @@ def do(lang, only, sql, **kwargs):
         only=only,
         sql=sql,
     )
-
-
-def add_subparsers(subparsers):
-    process = subparsers.add_parser("wdweb", help="generate lang db for wikdict-web")
-    process.add_argument("lang")
-    process.set_defaults(func=do)
-    process.add_argument("--only")
-    process.add_argument("--sql")
