@@ -189,8 +189,8 @@ WHERE {
 """
 
 
-# Column order of each raw table (matches src/sql/sparql/*.sql). Everything is text
-# except importance.score.
+# Column order of each raw table; the single source of truth for the raw schema
+# (create_table() builds the DDL from this). Everything is text except importance.score.
 COLUMNS = {
     "form": [
         "lexentry",
