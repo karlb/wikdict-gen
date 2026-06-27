@@ -136,6 +136,25 @@ CREATE UNIQUE INDEX infer_pkey ON infer(from_lang, to_lang, lexentry, sense_num,
 CREATE INDEX infer_from_to_idx ON infer(from_lang, to_lang);
 
 
+-- Reverse-edge corroboration. A stated B->A edge (the target reverse-translates to the
+-- source) is strong, precision-safe evidence for A->B -- a human-curated translation of
+-- the target back to the source. The forward model never used it: direct_reverse scores
+-- only REVERSE_SCORE and all_inputs drops it whenever any forward row exists, so correct
+-- near-threshold gap-fills that round-trip went unrewarded. Add a flat bonus to every
+-- infer row whose target carries a reverse edge (the b->a direct rows live in
+-- with_lexentry, indexed). The is_good "lexentry IS NOT NULL" gate (generic.py) confines
+-- the lift to forward rows; reverse-only (null-lexentry) edges are boosted but stay
+-- non-good, as today. Measured precision-safe (gold P unchanged, gehen probes green);
+-- see scoring.REVERSE_CORROBORATION and notes/suggestions/inference-improvement-ideas.md.
+UPDATE infer SET score = score + ${reverse_corrob}
+WHERE EXISTS (
+    SELECT 1 FROM with_lexentry r
+    WHERE r.source = 'direct'
+      AND r.from_lang = infer.to_lang AND r.to_lang = infer.from_lang
+      AND r.from_vocable = infer.to_vocable AND r.to_vocable = infer.from_vocable
+);
+
+
 DROP TABLE IF EXISTS infer_grouped;
 CREATE TABLE infer_grouped AS
 SELECT from_lang, to_lang, lexentry, sense_num, sense,

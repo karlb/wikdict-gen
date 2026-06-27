@@ -24,6 +24,17 @@ Changing the model means changing it here and re-running ``src/run.py evaluate``
 DIRECT_SCORE = 100
 # Only the reverse edge exists (B->A but not A->B): weak evidence.
 REVERSE_SCORE = 2
+# Corroboration bonus added to an A->B target when the target also carries a stated
+# reverse edge (B->A). A reverse edge is a human-curated translation of the *target*
+# back to the source, so it is strong, precision-safe evidence the pair is real:
+# measured 0/32 high-confidence false positives and 98.6% correct on the labelled gold
+# (vs a 91% base rate), and it leaves the gehen->gå / gehen->åka probes green (gå round
+# -trips, åka does not). Unlike REVERSE_SCORE (a standalone fallback that loses to any
+# forward path), this is *added* to the forward score as corroboration, lifting
+# near-threshold correct gap-fills that round-trip. The is_good "lexentry IS NOT NULL"
+# gate (generic.py) confines the lift to forward rows and leaves reverse-only edges
+# non-good. 0 disables it. See notes/suggestions/inference-improvement-ideas.md.
+REVERSE_CORROBORATION = 10
 # Per-pivot indirect cap: round(backlink_score^2 * INDIRECT_MULTIPLIER, 1), so a
 # perfectly back-linked pivot contributes at most this much. One indirect row is
 # produced per pivot *language*.

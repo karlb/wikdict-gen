@@ -68,6 +68,7 @@ def render_sql():
         return string.Template(f.read()).substitute(
             direct_score=scoring.DIRECT_SCORE,
             reverse_score=scoring.REVERSE_SCORE,
+            reverse_corrob=scoring.REVERSE_CORROBORATION,
             indirect_mult=scoring.INDIRECT_MULTIPLIER,
             indirect_floor=scoring.INDIRECT_FLOOR,
         )
