@@ -19,12 +19,17 @@ frontier**, and the cleanest lever is the **reverse direct edge** — a stated *
 Swedish edition often records `fotoalbum → Fotoalbum` while the German edition never
 records the reverse and no pivot chain reproduces it.
 
-**Already shipped** (commit `infer: reverse-edge corroboration in the scoring model`):
+**This task builds on the reverse-edge corroboration change, which is committed ONLY on
+the local branch `reverse-edge-corroboration` (commit `1da08fa`) — NOT merged to `master`
+and NOT pushed to origin.** A fresh session on `master` (or a fresh clone) will not have
+it. Before starting: `git checkout reverse-edge-corroboration` (or merge it to `master`
+first). The baseline it adds:
 `scoring.REVERSE_CORROBORATION = 10` adds a bonus to an infer row whose target carries a
 reverse edge (an `UPDATE` on `infer` in `infer.sql`). This is *corroboration* only — it
 lifts gap-fills that **already had a forward path** (direct or pivot, so they carry a
 lexentry). The `is_good` gate (`generic.py`: `score >= 15 AND lexentry IS NOT NULL`)
-confines it to those forward rows.
+confines it to those forward rows. The full record of that change and its validation is in
+`inference-improvement-ideas.md` → "IMPLEMENTED".
 
 ## The opportunity this task targets — reverse-ONLY gap-fills
 
