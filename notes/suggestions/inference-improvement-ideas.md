@@ -118,9 +118,12 @@ selective: 24 % of de→sv targets, 16.3 % of gap-fills. Unit tests pass (25/25)
 
 **Open (a product decision, not built):** the *bigger* recall headroom is reverse-**only**
 gap-fills (B→A stated, no forward path) — blocked by the `is_good` lexentry rule, since
-those edges have a null lexentry. Shipping them would mean giving reverse-only rows a
-lexentry (the B-side edition's) or relaxing the gate; both are larger changes with their
-own precision questions. The corroboration above is the safe, measured subset.
+those edges have a null lexentry. ~28k for de→sv alone (+38 % over what ships). Shipping
+them would mean giving reverse-only rows a lexentry (the B-side edition's) or relaxing the
+gate; both are larger changes with their own precision questions (reverse-only precision is
+*unmeasured* — the gold only covers corroboration cases). The corroboration above is the
+safe, measured subset. **Stand-alone task to pick this up:**
+`prompt-02-reverse-only-headroom.md` (Step 0 is a gating precision measurement).
 
 ## The diagnosis (drives the whole ranking)
 
