@@ -27,8 +27,8 @@ def make_raw(lang, only):
 
 def make_raw_pair(from_lang, to_lang, only):
     queries = {
-        # Two sense-linking mechanisms; dbnary uses one or the other per edition
-        # (see notes/suggestions/bugs.md #6). Extract both and merge below: the
+        # Two sense-linking mechanisms; dbnary uses one or the other per edition.
+        # Extract both and merge below: the
         # gloss-senseNumber join is empty for still-sense-linked editions (pl), the
         # direct sense link is empty for migrated ones (fr/de).
         "translation_sense": sparql.translation_query["sense"],

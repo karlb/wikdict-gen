@@ -1,7 +1,7 @@
 """Measure the translation-scoring model with held-out direct translations.
 
 The scoring constants live in ``scoring.py``; this harness makes a change to them
-measurable instead of eyeballed (architecture.md #4). For a set of language
+measurable instead of eyeballed. For a set of language
 pairs it asks: if we *hide* a pair's human-curated direct translations and let
 inference run through the other languages as pivots, how well does inference
 reproduce those held-out edges?
@@ -23,7 +23,7 @@ gap-fills inference exists to produce have no direct edge, so it counts every on
 of them as a false positive. ``precision_gold.py`` supplies the missing precision
 term -- a labelled set of inferred-only gap-fills, judged independently of the
 dbnary edges. When that gold is present this harness combines the two into one
-objective (scoring-improvement.md #2): held-out reconstruction -> recall, the
+objective: held-out reconstruction -> recall, the
 gold -> precision, and an ``Fbeta`` over the pair. It also reports how many
 labelled-correct gap-fills a variant *retains* -- the guardrail that catches the
 mistake the reverted diminishing-returns combine made (dropping good gap-fills).
@@ -176,7 +176,7 @@ def _gold_counts(conn, a, b, rows, alpha, threshold):
     The gold is independent of the dbnary edges we infer from, so this is a real
     precision signal -- unlike the held-out harness, which counts every non-gold
     prediction as a false positive and so cannot tell a good gap-fill from a
-    hallucination (scoring-improvement.md #1)."""
+    hallucination."""
     build_pred(conn, a, b, alpha)
     kept = set(
         conn.execute(
@@ -271,7 +271,7 @@ def report(conn, eval_pairs, alpha, threshold, beta, gold=None, per_pair=True):
     ga, aka = probe(conn, alpha, threshold)
     head = f"alpha={alpha} thr={threshold}"
 
-    # The combined objective (scoring-improvement.md #2): held-out reconstruction
+    # The combined objective: held-out reconstruction
     # gives recall, the labelled gap-fill gold gives precision. Combine them.
     gp = gr = math.nan
     gold_per = []

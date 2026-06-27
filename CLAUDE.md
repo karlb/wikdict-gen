@@ -63,7 +63,7 @@ penalty schemes that fought this were tried and measured net-negative on the
 precision gold, so neither shipped: a diminishing-returns combine and a per-path
 fan-out (polysemy) penalty. The fan-out penalty did lift gold precision
 (0.91→0.97) but dropped ~67% of *correct* gap-fills (retention 1.00→0.33), so
-combined F0.5 fell (see architecture.md #4). Change a constant here, then re-run
+combined F0.5 fell. Change a constant here, then re-run
 the harness.
 
 ### Evaluating the scoring model
@@ -92,8 +92,8 @@ make evaluate                           # the --sweep run
 ```
 The gold's labels are a frozen artifact (relabelling needs model access); mining
 is reproducible and decoupled from it. The confirmed-bad rows are the
-known-false-positive list (`precision_gold.confirmed_bad()`) the testing.md item
-asked for. A scoring change ships only if it improves the combined objective and
+known-false-positive list (`precision_gold.confirmed_bad()`). A scoring change
+ships only if it improves the combined objective and
 keeps the probes green.
 
 ### Key Components

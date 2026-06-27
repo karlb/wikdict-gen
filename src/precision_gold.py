@@ -2,8 +2,8 @@
 
 The held-out harness in ``evaluate.py`` measures *recall* (can inference rebuild a
 pair's hidden direct edges?) but is blind to precision: every non-gold prediction
-counts as a false positive, so it cannot tell a good gap-fill from a hallucination
-(scoring-improvement.md #1). The translations inference *exists* to produce are the
+counts as a false positive, so it cannot tell a good gap-fill from a hallucination.
+The translations inference *exists* to produce are the
 ones with no direct edge -- the gap-fills -- and for those there was no ground
 truth. This module builds the missing measurement.
 
@@ -197,7 +197,7 @@ def load_gold(path=GOLD_PATH):
 
 def confirmed_bad(path=GOLD_PATH, high_only=True):
     """The (from_lang, to_lang, from_vocable, to_vocable) tuples labelled
-    'incorrect' -- the known-false-positive list (testing.md). With ``high_only``
+    'incorrect' -- the known-false-positive list. With ``high_only``
     (the default), restrict to the unanimous high-confidence judgments, which are
     the unambiguous sense-leaks fit to serve as regression guards once a precision
     fix removes them; the med-confidence ones still feed the precision metric but

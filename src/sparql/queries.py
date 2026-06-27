@@ -80,8 +80,8 @@ basic_entry_pronun_query = """
 
 translation_query = {
     # dbnary connects a translation to a sense definition two different ways, and
-    # which one an edition uses drifts over time, per edition (see
-    # notes/suggestions/bugs.md #6). We extract BOTH and merge them in run.py:
+    # which one an edition uses drifts over time, per edition. We extract BOTH
+    # and merge them in run.py:
     # neither alone is correct (the gloss-join is 0 for still-sense-linked editions
     # like pl; the direct link is 0 for migrated editions like fr/de).
     #
