@@ -119,7 +119,7 @@ keeps the probes green.
 ## Important Files
 
 - **`generated.mk`**: Auto-generated Makefile rules for language pairs (update with `uv run src/helper.py makefile > generated.mk`)
-- **`src/languages/languages.tsv`**: Language metadata (codes, names)
+- **`src/languages/__init__.py`**: Language metadata (2-letter code → name and ISO 639-3 code lookups)
 
 ### Generating the KOReader dictionary list
 KOReader ships a downloadable-dictionary list in its `frontend/ui/data/dictionaries.lua`. To
