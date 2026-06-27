@@ -90,7 +90,7 @@ corroboration term — gated on first fixing the harness so it is measurable (`a
 stops dropping `direct_reverse`; `evaluate.build_pred`/`pred` become reverse-aware). This
 is the "make `pred` reverse-aware" meta-finding below, now justified by measured headroom.
 
-### IMPLEMENTED — reverse-edge corroboration (2026-06-27, prototype, not committed)
+### IMPLEMENTED — reverse-edge corroboration (2026-06-27, branch `reverse-edge-corroboration`)
 
 Built and validated end-to-end (no production rebuild; the source change is staged):
 
@@ -115,6 +115,20 @@ recall 0.148→0.211 (upper bound). Production precision of reverse-confirmed ga
 crosses 10→20 into is_good — while `gehen→åka` (no reverse edge) stays 10.6, and `gehen`'s
 shipped `infer_grouped` trans_list is `gå | sträcka sig` (åka absent). The boost is
 selective: 24 % of de→sv targets, 16.3 % of gap-fills. Unit tests pass (25/25).
+
+**Does a full rebuild add anything? No** — the only output downside the harness can't see is
+the `AggByScore` diversity gate (F0.5 bypasses it). Measured directly on the on-disk rev=0
+`infer` table by re-running `AggByScore` with vs without the +10 boost (no rebuild), across
+16 pairs / 14 non-gold languages: only **2.63 % of trans_lists change**, and **adds outnumber
+drops 1.8×** (24.5k vs 13.6k) in every pair. An adversarial bilingual panel judged 160 sampled
+drops: **51 % improvement, 39 % lateral, 10.6 % regression** (upper bound — judges were told to
+lean regression). The regressions share one signature: the dropped target was the *sole carrier
+of a secondary sense* on a polysemous source (`prawo` keeps Recht, loses Gesetz/statute; `bytí`
+keeps Wesen, loses Sein/being) — secondary-sense, not headword, losses; scattered (≤2/10 per
+pair), not localized. Net a clear precision gain; the churn is not a noticeable downside, and a
+full rebuild is needed only to *produce* the shipped dictionaries, not to *decide* the change is
+sound. Cheap future guard (not a blocker): don't drop a target that uniquely covers a distinct
+sense/gloss cluster.
 
 **Open (a product decision, not built):** the *bigger* recall headroom is reverse-**only**
 gap-fills (B→A stated, no forward path) — blocked by the `is_good` lexentry rule, since
