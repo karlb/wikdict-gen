@@ -1,4 +1,4 @@
-from helper import make_targets, dict_dir
+from helper import make_targets, dict_dir, attach_spec
 from infer import AggByScore
 import scoring
 
@@ -87,7 +87,7 @@ def do(lang, sql, only, **kwargs):
         targets=targets,
         attach=[
             "'%s/infer.sqlite3' AS infer" % dict_dir(),
-            "'%s/processed/%s.sqlite3' AS lang" % (dict_dir(), from_lang),
+            attach_spec("processed", from_lang, "lang"),
         ],
         sql=sql,
         only=only,

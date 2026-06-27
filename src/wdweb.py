@@ -6,7 +6,7 @@ import time
 
 import sqlite_spellfix
 
-from helper import make_targets, dict_dir
+from helper import make_targets, dict_dir, attach_spec
 
 
 TOKENIZER = defaultdict(lambda: "unicode61", {"en": "porter"})
@@ -359,10 +359,9 @@ def do(lang, only, sql, **kwargs):
     else:
         (from_lang, to_lang) = lang.split("-")
         attach = [
-            "'%s/generic/%s-%s.sqlite3' AS other_pair"
-            % (dict_dir(), to_lang, from_lang),
-            "'%s/processed/%s.sqlite3' AS lang" % (dict_dir(), from_lang),
-            "'%s/processed/%s.sqlite3' AS other" % (dict_dir(), to_lang),
+            attach_spec("generic", f"{to_lang}-{from_lang}", "other_pair"),
+            attach_spec("processed", from_lang, "lang"),
+            attach_spec("processed", to_lang, "other"),
         ]
         targets = [
             ("translation", make_translation),

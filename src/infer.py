@@ -2,7 +2,7 @@ import sqlite3
 import string
 from contextlib import closing
 
-from helper import make_targets, dict_dir
+from helper import make_targets, dict_dir, attach_spec
 import scoring
 
 
@@ -92,7 +92,7 @@ def do(lang, sql, **kwargs):
         in_path="processed",
         out_path="infer.sqlite3",
         targets=targets,
-        attach=["'%s/processed/%s.sqlite3' AS lang" % (dict_dir(), from_lang)],
+        attach=[attach_spec("processed", from_lang, "lang")],
         sql=sql,
         vacuum=False,
     )

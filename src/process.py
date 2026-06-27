@@ -1,6 +1,6 @@
 import re
 
-from helper import make_targets, dict_dir
+from helper import make_targets, attach_spec
 from languages import language_codes3
 import parse
 
@@ -301,8 +301,8 @@ def do(lang, only, sql, **kwargs):
             ("translation", make_translation),
         ]
         attach = [
-            "'%s/processed/%s.sqlite3' AS lang" % (dict_dir(), from_lang),
-            "'%s/processed/%s.sqlite3' AS other_lang" % (dict_dir(), to_lang),
+            attach_spec("processed", from_lang, "lang"),
+            attach_spec("processed", to_lang, "other_lang"),
         ]
 
     make_targets(

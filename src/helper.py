@@ -47,6 +47,15 @@ def dict_dir():
     return os.environ.get("WIKDICT_DICT_DIR", "dictionaries")
 
 
+def attach_spec(subdir, name, alias):
+    """An entry for make_targets' ``attach`` list: ``'<dir>/<subdir>/<name>.sqlite3' AS <alias>``.
+
+    Returns the spec without the ``ATTACH DATABASE`` keyword -- make_targets
+    prepends that. dict_dir() is resolved here, matching per-call resolution.
+    """
+    return "'%s/%s/%s.sqlite3' AS %s" % (dict_dir(), subdir, name, alias)
+
+
 def make_targets(
     lang, out_path, targets, in_path=None, only=None, sql=None, attach=(), vacuum=True
 ):
@@ -61,10 +70,7 @@ def make_targets(
         conn.enable_load_extension(True)
 
         try:
-            conn.execute(
-                "ATTACH DATABASE '%s/%s/%s.sqlite3' AS %s"
-                % (dict_dir(), in_path, lang, in_path)
-            )
+            conn.execute("ATTACH DATABASE " + attach_spec(in_path, lang, in_path))
         except sqlite3.dbapi2.OperationalError:
             print("Error attaching ", in_path, lang, "database")
             raise
