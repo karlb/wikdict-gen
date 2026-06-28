@@ -44,18 +44,6 @@ INFLECTION_TABLES = {
 }
 
 
-class PartOfSpeechChooser:
-    def __init__(self):
-        self.pos_list = []
-
-    def step(self, value):
-        self.pos_list.append(value)
-
-    def finalize(self):
-        # TODO: proper choosing of pos
-        return sorted(self.pos_list)[0]
-
-
 def log_exceptions(f):
     def f_with_log(*args, **kwargs):
         try:
@@ -108,12 +96,13 @@ def make_entry(conn, lang):
         """
         )
 
-    conn.create_aggregate("choose_pos", 1, PartOfSpeechChooser)
     conn.executescript(
         """
         DROP TABLE IF EXISTS main.entry;
         CREATE TABLE entry AS
-        SELECT lexentry, vocable, written_rep, part_of_speech, gender,
+        -- min() picks a single, deterministic part_of_speech when a lexentry has
+        -- several (the GROUP BY below would otherwise return an arbitrary one).
+        SELECT lexentry, vocable, written_rep, min(part_of_speech) AS part_of_speech, gender,
             group_concat(pronun, ' | ') AS pronun_list
         FROM raw.entry
             LEFT JOIN raw.pos USING (lexentry)
