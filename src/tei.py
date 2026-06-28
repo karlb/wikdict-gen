@@ -12,29 +12,13 @@ from xml.etree.ElementTree import (
     tostring,
     XML,
     register_namespace,
+    indent,
 )
 from collections import OrderedDict
 
 from languages import language_names, language_codes3
 from helper import supported_langs
 import scoring
-
-
-def indent(elem, level=0):
-    i = "\n" + level * "  "
-    if elem:
-        if not elem.text or not elem.text.strip():
-            elem.text = i + "  "
-        if not elem.tail or not elem.tail.strip():
-            elem.tail = i
-        for e in elem:
-            indent(e, level + 1)
-        # pylint: disable=undefined-loop-variable
-        if not e.tail or not e.tail.strip():
-            e.tail = i
-    else:
-        if level and (not elem.tail or not elem.tail.strip()):
-            elem.tail = i
 
 
 CONTROL_CHARS = dict.fromkeys(range(32))
@@ -383,6 +367,9 @@ def get_tei_entries_as_xml(from_lang, to_lang, include_inflected):
         entry = single_tei_entry(x, to_lang, include_inflected)
 
         indent(entry, level=2)
+        # ET.indent leaves the root's tail alone; set it so concatenated
+        # entries stay newline-separated at the 4-space (level-2) indent.
+        entry.tail = "\n    "
         entries_xml_text_list.append(tostring(entry, "unicode"))
         headwords += 1
         if headwords % 2000 == 0:
@@ -429,6 +416,7 @@ def write_tei_dict(from_lang, to_lang, include_inflected, out_base):
         )
     )
     indent(tei_template_xml)
+    tei_template_xml.tail = "\n"
 
     # render xml and add entries
     rendered_template = tostring(tei_template_xml, "utf-8").decode("utf-8")
