@@ -86,9 +86,16 @@ def make_entry(conn, lang):
         """
         DROP TABLE IF EXISTS main.entry;
         CREATE TABLE entry AS
-        -- min() picks a single, deterministic part_of_speech when a lexentry has
-        -- several (the GROUP BY below would otherwise return an arbitrary one).
-        SELECT lexentry, vocable, written_rep, min(part_of_speech) AS part_of_speech, gender,
+        -- Pick a single, deterministic part_of_speech when a lexentry has several
+        -- (the GROUP BY below would otherwise return an arbitrary one). Prefer any
+        -- "real" POS over abbreviation/letter, with alphabetical min() as the final
+        -- tiebreak; fall back to those only if they're all there is.
+        SELECT lexentry, vocable, written_rep,
+            COALESCE(
+                min(CASE WHEN part_of_speech NOT IN ('abbreviation', 'letter')
+                         THEN part_of_speech END),
+                min(part_of_speech)
+            ) AS part_of_speech, gender,
             group_concat(pronun, ' | ') AS pronun_list
         FROM raw.entry
             LEFT JOIN raw.pos USING (lexentry)
