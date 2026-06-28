@@ -44,19 +44,6 @@ INFLECTION_TABLES = {
 }
 
 
-def log_exceptions(f):
-    def f_with_log(*args, **kwargs):
-        try:
-            return f(*args, **kwargs)
-        except Exception as e:
-            print('Error in function "{}":'.format(f.__name__))
-            print(e)
-            raise
-
-    return f_with_log
-
-
-@log_exceptions
 def parse_sense_num(c):
     if not c:
         return None
@@ -68,7 +55,6 @@ def parse_sense_num(c):
     return normalized_sense_num
 
 
-@log_exceptions
 def parse_sense(sense, lang):
     if sense is None:
         return None
