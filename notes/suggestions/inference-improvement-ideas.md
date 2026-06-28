@@ -130,14 +130,76 @@ full rebuild is needed only to *produce* the shipped dictionaries, not to *decid
 sound. Cheap future guard (not a blocker): don't drop a target that uniquely covers a distinct
 sense/gloss cluster.
 
-**Open (a product decision, not built):** the *bigger* recall headroom is reverse-**only**
-gap-fills (B→A stated, no forward path) — blocked by the `is_good` lexentry rule, since
-those edges have a null lexentry. ~28k for de→sv alone (+38 % over what ships). Shipping
-them would mean giving reverse-only rows a lexentry (the B-side edition's) or relaxing the
-gate; both are larger changes with their own precision questions (reverse-only precision is
-*unmeasured* — the gold only covers corroboration cases). The corroboration above is the
-safe, measured subset. **Stand-alone task to pick this up:**
-`prompt-02-reverse-only-headroom.md` (Step 0 is a gating precision measurement).
+**Open → now MEASURED and rejected (2026-06-27, run 3):** the *bigger* recall headroom is
+reverse-**only** gap-fills (B→A stated, no forward path) — blocked by the `is_good`
+lexentry rule, since those edges have a null lexentry. The population is large (full DB,
+reverse-only / is_good): **de-en +69.8 %, fr-de +65.2 %, sv-de +48.3 %, de-fr +45.4 %,
+de-sv +36.9 %, en-sv +25.3 %, fr-it +3.4 % (+44.3 % overall)**. But Step 0 of
+`prompt-02-reverse-only-headroom.md` was run and the **precision gate FAILED** — see
+"Tested — reverse-ONLY precision" below. The corroboration above (reverse edge *plus* a
+forward path) remains the safe, measured subset; the reverse-*only* tail is not shippable.
+
+### Tested — reverse-ONLY precision (2026-06-27, run 3) — GATE FAILED
+
+Ran `prompt-02`'s Step 0 on the built `infer.sqlite3` (no rebuild). Sampled **25
+reverse-only gap-fills per gold pair (175 total)**, uniform within each pair's
+`sources='direct_reverse'` population, and labelled each correct/incorrect with an
+independent 3-lens LLM judge (neutral / adversarial / sense-range, mirroring
+`precision_gold.py`). Frozen as `src/tests/data/reverse_only_gold.tsv`.
+
+**Reverse-only precision = 0.754** (132 correct / 43 incorrect) — materially below the
+~0.91 gap-fill precision and the ≳0.9 ship bar. This *quantifies what the corroboration
+was doing*: the same reverse signal is 98.6 % precise **with** a forward path and only
+75 % **without** one. Per pair, all under 0.9:
+
+| pair | precision | | pair | precision |
+|---|---|---|---|---|
+| de-sv | 0.880 | | de-en | 0.720 |
+| fr-de | 0.800 | | en-sv | 0.720 |
+| sv-de | 0.800 | | de-fr | 0.680 |
+| | | | fr-it | 0.680 |
+
+High-confidence-only is still just 0.871; the "cleanest" real-headword∩single-word
+stratum is *worse* (0.660). The 43 FPs are the predicted uncorroborated single-edge
+leaks: false friends (`mit→bila`, `ausstrahlen→radiera` [radera=erase], `flink→vigilant`,
+`final→final`), POS mismatches (`pellet→pelletera` noun→verb, `för tidigt född→Frühchen`
+adj→noun, `pulmonary→surfaktant`), wrong-species (`Birkhuhn→western capercaillie`), and
+hyponym/near-miss (`ausbessern→améliorer`, `micro→microspia`, `étonné→allibito`).
+
+**No cheap structural gate recovers a worthwhile high-precision subset** (measured on the
+175-row gold):
+
+| gate | precision | kept (sample) | kept (population) |
+|---|---|---|---|
+| cognate string-sim ≥ 0.8 | 0.900 | 11 % | ~12–27 % |
+| cognate ≥ 0.9 | 0.938 | 9 % | — |
+| B-side fan-out ≤ 1 | 0.873 | 41 % | — |
+| cog ≥ 0.85 ∧ fan-out ≤ 1 | 1.000 | 7 % (13 rows) | — |
+
+The only ≥0.9 gates keep a small slice that is also the *lowest* recall value — cognates
+(`Antikommutator→anticommutator`, `Neo-Noir→neo-noir`) are exactly the pairs a user can
+already guess; the high-value non-cognate bulk (`Tierquäler→djurplågare`,
+`Umhängetasche→satchel`) sits at 0.724. And the cognate gate still leaks `final→final`
+(sim 1.0, false-friend POS) and `pellet→pelletera`. This is the same data-imposed
+sense-granularity ceiling as the pivot-side FPs — a single uncorroborated edge carries no
+feature (computable from our own dbnary) that separates the correct minor sense from the
+leak.
+
+**Plumbing finding (independent of precision):** `prompt-02`'s **design (a) is wrong**.
+`infer.lexentry` is a *source*-side identity, and `tei.py` does
+`JOIN prod_lang.entry e USING (lexentry)` (an INNER join to the source entry table). Giving
+a reverse-only row the *target*'s B-side lexentry would never match a source entry → those
+rows silently drop out of TEI → Kobo/StarDict. `wdweb.py` LEFT-joins (tolerant, but loses
+POS/gender/forms). Also ~10–54 % of reverse-only source words are not real source headwords
+at all (they are phrase/gloss translations authored by the *other* edition, e.g. de→sv
+`'(auf sich) beruhen lassen'`), so no source lexentry exists for them regardless. Even if
+precision had passed, only design (b) (relax the gate, keep null lexentry → website-only,
+not converted formats) or a source-side written_rep→lexentry resolution would have been
+viable — both larger than the prompt assumed.
+
+**Verdict: do not implement.** Reverse-only is the same ceiling as precision overall; the
+shipped corroboration is the safe subset. (Re-open only with an external sense signal —
+gloss / cross-lingual embeddings — that could pre-filter the leaks.)
 
 ## The diagnosis (drives the whole ranking)
 

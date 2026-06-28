@@ -1,5 +1,28 @@
 # Stand-alone task prompt: ship the reverse-only recall headroom
 
+> **OUTCOME (2026-06-27): Step 0 was run; the precision gate FAILED — do not implement.**
+> A new 175-row gold (`src/tests/data/reverse_only_gold.tsv`, uniform sample across the 7
+> gold pairs, labelled by an independent 3-lens LLM judge) measures reverse-**only**
+> precision at **0.754** (132 correct / 43 incorrect) — materially below the ~0.91
+> gap-fill precision and the ≳0.9 ship bar. Every pair is under 0.9 (best de-sv 0.880,
+> worst de-fr/fr-it 0.680); even the high-confidence subset is only 0.871. The failure
+> modes are exactly the predicted uncorroborated single-edge leaks: false friends
+> (`mit→bila`, `ausstrahlen→radiera`), POS mismatches (`pellet→pelletera`, `final→final`),
+> wrong-species (`Birkhuhn→western capercaillie`), and minor-sense/hyponym near-misses
+> (`ausbessern→améliorer`, `micro→microspia`). **No cheap structural gate recovers a
+> worthwhile high-precision subset:** a cognate gate (string-sim ≥ 0.8) reaches 0.90 but
+> keeps only ~11% of the sample / ~12–27% of the population, and cognates are the
+> *lowest* recall value (users can already guess `Antikommutator→anticommutator`); the
+> B-side fan-out gate tops out at 0.873; only `cog≥0.85 ∧ fanout≤1` hits ~1.0, on 7% (13
+> rows). Separately, the prompt's **design (a) is wrong**: giving a reverse-only row the
+> target's B-side lexentry breaks `tei.py`'s INNER `JOIN prod_lang.entry USING (lexentry)`
+> (lexentry is a *source*-side identity there), so those rows would silently drop out of
+> TEI/Kobo/StarDict. The shipped **corroboration** change (reverse edge + a forward path,
+> 98.6% precision) remains the safe, measured subset; the reverse-*only* tail is at the
+> same data-imposed sense-granularity ceiling as the pivot-side FPs. Full numbers in
+> `inference-improvement-ideas.md` → "Tested — reverse-ONLY precision". The prompt below
+> is kept as the record of what was tested.
+
 *Self-contained: a fresh session with repo access can execute this end-to-end. Copy
 everything below the line as the task.*
 
