@@ -68,6 +68,9 @@ if __name__ == "__main__":
         "load-store", help="bulk-load the dbnary TTL dumps into the pyoxigraph store"
     ).set_defaults(func=sparql_run.do_load_store)
     subparsers.add_parser("infer").set_defaults(func=infer.infer)
+    subparsers.add_parser(
+        "wdweb-stats", help="aggregate per-pair stats into wdweb/wikdict.sqlite3"
+    ).set_defaults(func=wdweb.build_stats)
 
     # Subcommands with bespoke arguments keep their own registration.
     evaluate.add_subparsers(subparsers)

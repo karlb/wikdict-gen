@@ -1,12 +1,13 @@
 from collections import defaultdict
 from contextlib import closing
+from glob import glob
 import json
+import os
 import sqlite3
-import time
 
 import sqlite_spellfix
 
-from helper import make_targets, dict_dir, attach_spec
+from helper import make_targets, dict_dir, attach_spec, supported_langs
 
 
 TOKENIZER = defaultdict(lambda: "unicode61", {"en": "porter"})
@@ -293,58 +294,66 @@ def make_search_by_form(conn, lang_pair):
     )
 
 
-def update_stats(conn, lang_pair):
-    from_lang, to_lang = lang_pair.split("-")
-    # Compute the per-pair stats from the build connection's own (main) db.
-    translations, score = conn.execute(
-        "SELECT count(*), sum(translation_score) FROM main.translation"
-    ).fetchone()
-    (forms,) = conn.execute("SELECT count(*) FROM form").fetchone()
-    score = round(score) if score is not None else None
+def build_stats(**kwargs):
+    """Aggregate the per-pair stats into the shared wikdict.sqlite3 in one pass.
 
-    # Write the shared wikdict.sqlite3 on a dedicated, short-lived connection
-    # rather than through an ATTACH on the build connection. Writing it via the
-    # attached schema is an in-transaction lock *upgrade* on an attached db,
-    # which SQLite refuses to wait on (it returns SQLITE_BUSY immediately,
-    # ignoring busy_timeout, to avoid deadlock) -- so under `make -j` the
-    # pair-builds collided with "database is locked". A standalone single-db
-    # write holds no other locks, so the busy handler is honored (timeout below)
-    # and concurrent writers serialize cleanly instead of erroring.
-    wikdict_path = "%s/wdweb/wikdict.sqlite3" % dict_dir()
-    for attempt in range(5):
-        try:
-            with closing(sqlite3.connect(wikdict_path, timeout=60)) as w:
-                w.execute("PRAGMA journal_mode=WAL")
-                w.execute(
-                    """
-                    CREATE TABLE IF NOT EXISTS lang_pair (
-                        from_lang text,
-                        to_lang text,
-                        translations int,
-                        forms int,
-                        score int,
-                        PRIMARY KEY (from_lang, to_lang)
-                    )
-                    """
-                )
-                w.execute(
-                    "DELETE FROM lang_pair WHERE from_lang = ? AND to_lang = ?",
-                    [from_lang, to_lang],
-                )
-                w.execute(
-                    """
-                    INSERT INTO lang_pair(from_lang, to_lang, translations, forms, score)
-                    VALUES (?, ?, ?, ?, ?)
-                    """,
-                    [from_lang, to_lang, translations, forms, score],
-                )
-                w.commit()
-            return
-        except sqlite3.OperationalError as e:
-            if "locked" in str(e) and attempt < 4:
-                time.sleep(0.5 * (attempt + 1))
-                continue
-            raise
+    Run once after all wdweb pair DBs are built. Reads each pair DB directly for
+    its translation count and score, plus the from-language's processed `form`
+    count, and rewrites the lang_pair table. Because this runs single-threaded
+    after the parallel builds, no pair-build ever writes the shared DB -- so the
+    old WAL + busy-retry dance against "database is locked" is gone.
+    """
+    d = dict_dir()
+
+    # `forms` is the from-language's total form count (identical for every pair
+    # with that from_lang), so read it once per language from the processed DB.
+    forms_by_lang = {}
+    for lang in supported_langs:
+        path = "%s/processed/%s.sqlite3" % (d, lang)
+        if not os.path.exists(path):
+            continue
+        with closing(sqlite3.connect(path)) as c:
+            (forms_by_lang[lang],) = c.execute(
+                "SELECT count(*) FROM form"
+            ).fetchone()
+
+    rows = []
+    for path in sorted(glob("%s/wdweb/*-*.sqlite3" % d)):
+        from_lang, to_lang = os.path.basename(path)[: -len(".sqlite3")].split("-")
+        with closing(sqlite3.connect(path)) as c:
+            translations, score = c.execute(
+                "SELECT count(*), sum(translation_score) FROM translation"
+            ).fetchone()
+        rows.append(
+            (
+                from_lang,
+                to_lang,
+                translations,
+                forms_by_lang.get(from_lang),
+                round(score) if score is not None else None,
+            )
+        )
+
+    with closing(sqlite3.connect("%s/wdweb/wikdict.sqlite3" % d)) as w:
+        w.executescript(
+            """
+            DROP TABLE IF EXISTS lang_pair;
+            CREATE TABLE lang_pair (
+                from_lang text,
+                to_lang text,
+                translations int,
+                forms int,
+                score int,
+                PRIMARY KEY (from_lang, to_lang)
+            );
+            """
+        )
+        w.executemany(
+            "INSERT INTO lang_pair(from_lang, to_lang, translations, forms, score)"
+            " VALUES (?, ?, ?, ?, ?)",
+            rows,
+        )
+        w.commit()
 
 
 def do(lang, only, sql, **kwargs):
@@ -369,7 +378,6 @@ def do(lang, only, sql, **kwargs):
             ("search_index", make_search_index),
             ("translation_block", make_translation_block),
             ("search_by_form", make_search_by_form),
-            ("stats", update_stats),
         ]
         in_path = "generic"
 

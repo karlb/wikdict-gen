@@ -50,6 +50,7 @@ def _build_pipeline(ttl_dir):
         wdweb.do(lang=lang, only=None, sql=None)
     for pair in PAIRS:
         wdweb.do(lang=pair, only=None, sql=None)
+    wdweb.build_stats()
 
 
 class TestEndToEnd(unittest.TestCase):

@@ -24,7 +24,7 @@ all: wdweb check
 raw: ${ALL_RAW} raw-check
 processed: ${ALL_PROCESSED}
 generic: ${ALL_GENERIC}
-wdweb: ${ALL_WDWEB_PAIRS} ${ALL_WDWEB_LANGS}
+wdweb: ${ALL_WDWEB_PAIRS} ${ALL_WDWEB_LANGS} dictionaries/wdweb/wikdict.sqlite3
 
 test:
 	uv run -m unittest discover -s src
@@ -104,6 +104,13 @@ ${ALL_WDWEB_PAIRS}: dictionaries/wdweb/%.sqlite3: \
 
 ${ALL_WDWEB_LANGS}: dictionaries/wdweb/%.sqlite3: dictionaries/processed/%.sqlite3
 	uv run src/run.py wdweb $*
+
+# Aggregate every pair's stats (the lang_pair table) into one wikdict.sqlite3 in a
+# single pass, once all pair DBs exist. Doing it here -- single-threaded, reading
+# the pair DBs directly -- is why the pair builds no longer write this shared DB
+# under `make -j` (which previously needed WAL + busy-retry to avoid lock errors).
+dictionaries/wdweb/wikdict.sqlite3: ${ALL_WDWEB_PAIRS}
+	uv run src/run.py wdweb-stats
 
 check:
 	find . -name '*.sqlite3' -empty | grep . && echo 'WARNING: Empty databases found!' || echo 'Results look ok' ; true
