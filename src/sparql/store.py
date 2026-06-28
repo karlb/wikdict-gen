@@ -18,7 +18,7 @@ import pyoxigraph
 
 from helper import dict_dir
 
-TTL_DIR = "virtuoso/ttl"
+TTL_DIR = "dumps"
 
 
 def _store_path():

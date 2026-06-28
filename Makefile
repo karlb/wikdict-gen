@@ -45,19 +45,19 @@ dictionaries/infer.sqlite3: ${ALL_PROCESSED}
 # Bulk-load all dbnary dumps into one pyoxigraph store (the union of all editions).
 # Rebuilt when any loaded dump changes. Readers (raw extraction) open it read-only,
 # so `make -j raw` runs many readers against this one store.
-dictionaries/store/.loaded: $(wildcard virtuoso/ttl/*_dbnary_ontolex.ttl.bz2) \
-                            $(wildcard virtuoso/ttl/*_dbnary_exolex_ontolex.ttl.bz2) \
-                            $(wildcard virtuoso/ttl/*_dbnary_morphology.ttl.bz2)
+dictionaries/store/.loaded: $(wildcard dumps/*_dbnary_ontolex.ttl.bz2) \
+                            $(wildcard dumps/*_dbnary_exolex_ontolex.ttl.bz2) \
+                            $(wildcard dumps/*_dbnary_morphology.ttl.bz2)
 	uv run src/run.py load-store
 	touch $@
 
 # Download the dbnary dumps; the loader reads the .ttl.bz2 directly.
 download:
 	wget -r -nd --timestamping --no-parent --accept '*.ttl.bz2' \
-		--directory-prefix=virtuoso/ttl http://kaiko.getalp.org/static/ontolex/latest/
+		--directory-prefix=dumps http://kaiko.getalp.org/static/ontolex/latest/
 	# Sanity check: count dumps per modification date. A single date means every
 	# edition came from the same dbnary release; a split flags stale/partial dumps.
-	ls -l virtuoso/ttl/*.ttl.bz2 --time-style=long-iso | awk '{print $$6}' | sort | uniq -c
+	ls -l dumps/*.ttl.bz2 --time-style=long-iso | awk '{print $$6}' | sort | uniq -c
 
 # Refresh the dumps, then rebuild everything downstream — in that order. Use this
 # instead of `make download wdweb`: download is phony, so it can't be a plain

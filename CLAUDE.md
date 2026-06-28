@@ -10,7 +10,7 @@ WikDict-gen is a Python-based dictionary generator that extracts multilingual tr
 
 ### Setup
 ```bash
-make download     # Fetch the dbnary dumps into virtuoso/ttl/
+make download     # Fetch the dbnary dumps into dumps/
 make              # Full build: load the store, generate all dictionaries, run checks
 uv sync           # Install dependencies into .venv (done automatically by `uv run`)
 ```
@@ -139,7 +139,7 @@ end
 Requires `make stardict` to have been built first. The generated file lives at
 `misc/dictionaries_wikdict.lua`.
 - **`src/sparql/store.py`**: pyoxigraph store loading (`load-store`) and read-only opening
-- **`virtuoso/ttl/`**: the downloaded dbnary TTL dumps (directory name is historical; no Virtuoso involved any more)
+- **`dumps/`**: the downloaded dbnary TTL dumps
 - **`pyproject.toml`**: Project metadata and dependencies (`pyoxigraph`, `tabulate`, `sqlite-spellfix`), managed with uv
 
 ## Testing
