@@ -34,7 +34,6 @@ make check        # Check for empty databases
 ### Cleaning
 ```bash
 make clean        # Remove dictionaries directory
-make distclean    # Remove dictionaries and venv
 ```
 
 ### Quick Dictionary Lookup
@@ -136,8 +135,8 @@ for _, d in ipairs(require("ui/data/dictionaries_wikdict")) do
     table.insert(dictionaries, d)
 end
 ```
-Requires `make stardict` to have been built first. The generated file lives at
-`misc/dictionaries_wikdict.lua`.
+Requires `make stardict` to have been built first. The command prints to stdout;
+redirect it wherever you need the generated `dictionaries_wikdict.lua`.
 - **`src/sparql/store.py`**: pyoxigraph store loading (`load-store`) and read-only opening
 - **`dumps/`**: the downloaded dbnary TTL dumps
 - **`pyproject.toml`**: Project metadata and dependencies (`pyoxigraph`, `tabulate`, `sqlite-spellfix`), managed with uv
