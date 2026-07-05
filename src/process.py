@@ -48,7 +48,11 @@ def parse_sense_num(c):
     if not c:
         return None
     match = sense_num_re.match(c)
-    assert match, "Sense re does not match for %r" % c
+    if not match:
+        # A senseNumber without a leading digit (e.g. "IV") flows straight from
+        # the dump. Degrade to a NULL sense_num -- the same state an empty value
+        # already yields -- instead of aborting the whole pair build from a UDF.
+        return None
     normalized_sense_num = "{:02d}".format(int(match.group(1)))
     if match.group(2):
         normalized_sense_num += match.group(2)
