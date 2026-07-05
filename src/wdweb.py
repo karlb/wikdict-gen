@@ -134,7 +134,6 @@ def make_translation(conn, lang_pair):
                 FROM entry
             ) USING (lexentry)
         ORDER BY lexentry, min_sense_num;
-        --CREATE INDEX main.translation_lexentry_idx ON translation('lexentry');
         CREATE INDEX main.translation_written_rep_idx ON translation('written_rep');
     """
     )
