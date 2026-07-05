@@ -104,6 +104,10 @@ class TestParseCleanup(unittest.TestCase):
         # dbnary issue #25 workaround: an unclosed {{template is stripped from
         # the {{ to the end of the string.
         self.assertEqual(clean_wiki_syntax("Wasser {{Vorlage ohne Ende"), "Wasser")
+        # A closed template must be removed whole -- the closing '}}' used to be
+        # left behind as visible garbage.
+        self.assertEqual(clean_wiki_syntax("a {{tpl|x}} b"), "a  b")
+        self.assertEqual(clean_wiki_syntax("{{tpl}} tail"), "tail")
 
 
 class TestCleanInflection(unittest.TestCase):

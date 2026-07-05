@@ -79,7 +79,9 @@ bold_and_italics = re.compile(r"'{2,3}")
 noise_at_start = re.compile(r"^[:\|] ?")
 double_brackets = re.compile(r"\[\[(?:[-\w# ]+\|)?([\w !]+)\]\]")
 braces_nocat = re.compile(r"\|(?:\d+ )?{{.*nocat=1")
-braces_notclosed = re.compile(r"{{[^}]+")
+# A dbnary workaround (issue #25): strip leftover templates. Consume any trailing
+# '}' too, otherwise a closed template like "{{tpl|x}}" leaves a dangling "}}".
+braces_notclosed = re.compile(r"{{[^}]*}*")
 
 
 def repeated_sub(regex, replacement, string):
