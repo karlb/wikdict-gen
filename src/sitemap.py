@@ -4,6 +4,7 @@ import os
 import sqlite3
 from contextlib import closing
 from datetime import date
+from xml.sax.saxutils import escape
 
 from helper import dict_dir
 
@@ -35,7 +36,7 @@ def make_sitemap(pair):
             <loc>https://www.wikdict.com/{}/{}</loc>
             <changefreq>monthly</changefreq>
         </url>
-        """.format(sorted_pair, written_rep)
+        """.format(sorted_pair, escape(written_rep))
         for (written_rep,) in rows
     )
     filename = "sitemap/{}.xml".format(pair)
