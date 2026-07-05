@@ -185,19 +185,17 @@ def _counts(conn, a, b, alpha, threshold, reverse_bonus=None):
     return tp, pred_n, gold_n
 
 
-def _fbeta(tp, pred_n, gold_n, beta):
-    p = tp / pred_n if pred_n else 0.0
-    r = tp / gold_n if gold_n else 0.0
-    b2 = beta * beta
-    f = (1 + b2) * p * r / (b2 * p + r) if (b2 * p + r) else 0.0
-    return p, r, f
-
-
 def _fbeta_pr(p, r, beta):
     """Fbeta straight from precision and recall (the combined objective combines a
     gold precision with a held-out recall, which come from different populations)."""
     b2 = beta * beta
     return (1 + b2) * p * r / (b2 * p + r) if (b2 * p + r) else 0.0
+
+
+def _fbeta(tp, pred_n, gold_n, beta):
+    p = tp / pred_n if pred_n else 0.0
+    r = tp / gold_n if gold_n else 0.0
+    return p, r, _fbeta_pr(p, r, beta)
 
 
 def _gold_counts(conn, a, b, rows, alpha, threshold, reverse_bonus=None):
