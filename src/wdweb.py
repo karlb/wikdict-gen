@@ -56,44 +56,48 @@ def make_entry(conn, lang):
     )
 
 
+# Per-language SQL building the lexentry_display table (the headword form shown
+# in the web UI). A language without an entry gets the empty-table fallback, so
+# adding a display rule for the next language is a config entry, not an edit to
+# make_display -- the same pattern as TOKENIZER above and INFLECTION_TABLES.
+DISPLAY_SQL = {
+    "de": """
+        CREATE TABLE lexentry_display AS
+        WITH noun AS (
+            SELECT lexentry, other_written, number
+            FROM processed.form
+            WHERE pos = 'noun'
+                AND "case" = 'Nominative'
+                AND (inflection = 'WeakInflection'
+                     OR inflection IS NULL)
+        )
+        SELECT lexentry, singular AS display,
+            'Pl.: ' || plural AS display_addition
+        FROM (
+            SELECT lexentry, other_written AS singular
+            FROM noun
+            WHERE number = 'Singular'
+            GROUP BY 1
+            HAVING count(DISTINCT other_written) = 1
+        ) JOIN (
+            SELECT lexentry, other_written AS plural
+            FROM noun
+            WHERE number = 'Plural'
+            GROUP BY 1
+            HAVING count(DISTINCT other_written) = 1
+        ) USING (lexentry)
+    """,
+}
+
+DISPLAY_SQL_FALLBACK = """
+    CREATE TABLE lexentry_display AS
+    SELECT '' AS lexentry, '' AS display, '' AS display_addition
+"""
+
+
 def make_display(conn, lang):
     conn.execute("DROP TABLE IF EXISTS main.lexentry_display")
-    if lang == "de":
-        conn.execute(
-            """
-            CREATE TABLE lexentry_display AS
-            WITH noun AS (
-                SELECT lexentry, other_written, number
-                FROM processed.form
-                WHERE pos = 'noun'
-                    AND "case" = 'Nominative'
-                    AND (inflection = 'WeakInflection'
-                         OR inflection IS NULL)
-            )
-            SELECT lexentry, singular AS display,
-                'Pl.: ' || plural AS display_addition
-            FROM (
-                SELECT lexentry, other_written AS singular
-                FROM noun
-                WHERE number = 'Singular'
-                GROUP BY 1
-                HAVING count(DISTINCT other_written) = 1
-            ) JOIN (
-                SELECT lexentry, other_written AS plural
-                FROM noun
-                WHERE number = 'Plural'
-                GROUP BY 1
-                HAVING count(DISTINCT other_written) = 1
-            ) USING (lexentry)
-        """
-        )
-    else:
-        conn.execute(
-            """
-            CREATE TABLE lexentry_display AS
-            SELECT '' AS lexentry, '' AS display, '' AS display_addition
-        """
-        )
+    conn.execute(DISPLAY_SQL.get(lang, DISPLAY_SQL_FALLBACK))
 
 
 def _materialize_translation_grouped(conn):
