@@ -115,7 +115,7 @@ def koreader_dict_list():
     """
     base_url = "https://download.wikdict.com/dictionaries/stardict"
     entries = []
-    for ifo in sorted(glob.glob("dictionaries/stardict/wikdict-*/stardict.ifo")):
+    for ifo in sorted(glob.glob("%s/stardict/wikdict-*/stardict.ifo" % dict_dir())):
         pair = os.path.basename(os.path.dirname(ifo))  # e.g. "wikdict-de-en"
         from_lang, to_lang = pair[len("wikdict-") :].split("-")
 
@@ -177,7 +177,7 @@ def translation_stats():
     """
     linked = {}
     total = {}
-    for path in glob.glob("dictionaries/raw/*-*.sqlite3"):
+    for path in glob.glob("%s/raw/*-*.sqlite3" % dict_dir()):
         src = os.path.basename(path).split("-")[0]
         with closing(sqlite3.connect(path)) as conn:
             try:

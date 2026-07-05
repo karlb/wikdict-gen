@@ -2,7 +2,7 @@ MAKEFLAGS += --no-builtin-rules
 # Update with `uv run src/helper.py makefile > generated.mk`
 include generated.mk
 
-.PHONY: test extensions download update tei tei-noinfl converted kobo stardict
+.PHONY: test download update tei tei-noinfl converted kobo stardict
 .SECONDARY:  # keep intermediate files
 .DELETE_ON_ERROR:
 
@@ -39,7 +39,7 @@ clean:
 
 dictionaries/infer.sqlite3: ${ALL_PROCESSED}
 	rm -f dictionaries/infer.sqlite3
-	for langpair in ${ALL_PAIRS}; do uv run src/run.py infer-collect $$langpair; done
+	uv run src/run.py infer-collect-all
 	uv run src/run.py infer
 
 # Bulk-load all dbnary dumps into one pyoxigraph store (the union of all editions).
@@ -98,7 +98,6 @@ ${ALL_WDWEB_PAIRS}: dictionaries/wdweb/%.sqlite3: \
     dictionaries/processed/$$(firstword $$(subst -, ,%)).sqlite3 \
     dictionaries/processed/$$(word 2,$$(subst -, ,%)).sqlite3 \
     dictionaries/generic/%.sqlite3 \
-    dictionaries/generic/$$(firstword $$(subst -, ,%))-$$(word 2,$$(subst -, ,%)).sqlite3 \
     dictionaries/infer.sqlite3
 	uv run src/run.py wdweb $*
 
@@ -146,8 +145,7 @@ dictionaries/stardict/%:
 # `make` / `make wdweb`). It is deliberately NOT wired to the wdweb files as
 # prerequisites: depending on all 650+ wdweb DBs would make `make converted`
 # re-validate the whole upstream pipeline and rebuild it whenever an input merely
-# looks stale -- and tei.py itself bumps the processed DBs' mtimes while building
-# a scratch index, which would trigger exactly that. A render+convert step should
+# looks stale. A render+convert step should
 # consume wdweb, not rebuild it. The default variant includes inflected forms and
 # is what kobo/stardict consume; tei-noinfl writes an inflection-free variant to
 # dictionaries/tei-noinfl (see release-tei-noinfl).

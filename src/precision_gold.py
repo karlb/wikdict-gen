@@ -33,7 +33,6 @@ labelling is the expensive part that must be reused.
 
 import csv
 import os
-import sqlite3
 import sys
 from collections import Counter
 from contextlib import closing
@@ -164,12 +163,11 @@ def mine_candidates(conn, pairs=None):
     return out
 
 
-def write_tsv(rows, path):
-    with open(path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS, delimiter="\t")
-        w.writeheader()
-        for r in rows:
-            w.writerow({k: r.get(k, "") for k in FIELDS})
+def write_tsv(rows, f):
+    w = csv.DictWriter(f, fieldnames=FIELDS, delimiter="\t")
+    w.writeheader()
+    for r in rows:
+        w.writerow({k: r.get(k, "") for k in FIELDS})
 
 
 def load_gold(path=GOLD_PATH):
@@ -218,23 +216,16 @@ def confirmed_bad(path=GOLD_PATH, high_only=True):
 def mine(infer_db=None, out=None, pairs=None, **kwargs):
     import evaluate
 
-    infer_db = infer_db or f"{os.environ.get('WIKDICT_DICT_DIR', 'dictionaries')}/infer.sqlite3"
-    if not os.path.exists(infer_db):
-        raise SystemExit(f"No {infer_db}; build it with `make infer` first.")
     pairs = pairs.split(",") if pairs else GOLD_PAIRS
-    with closing(sqlite3.connect(f"file:{infer_db}?mode=ro", uri=True)) as conn:
-        conn.create_function("specificity", 2, lambda fanout, alpha: float(fanout) ** (-alpha))
-        evaluate.build_fanout(conn)
+    with closing(evaluate.open_infer_db(infer_db)) as conn:
         rows = mine_candidates(conn, pairs)
     if out:
-        write_tsv(rows, out)
+        with open(out, "w", newline="") as f:
+            write_tsv(rows, f)
         strata = Counter(r["stratum"] for r in rows)
         print(f"Wrote {len(rows)} candidates to {out}: {dict(strata)}")
     else:
-        w = csv.DictWriter(sys.stdout, fieldnames=FIELDS, delimiter="\t")
-        w.writeheader()
-        for r in rows:
-            w.writerow({k: r.get(k, "") for k in FIELDS})
+        write_tsv(rows, sys.stdout)
 
 
 def add_subparsers(subparsers):

@@ -1,12 +1,14 @@
+import os
 import sqlite3
 import string
 from contextlib import closing
+from itertools import permutations
 
-from helper import make_targets, dict_dir, attach_spec
+from helper import make_targets, dict_dir, attach_spec, supported_langs
 import scoring
 
 
-def collect(conn, lang):
+def collect(conn, lang, fresh=False):
     (from_lang, to_lang) = lang.split("-")
     conn.execute(
         """
@@ -23,13 +25,15 @@ def collect(conn, lang):
         );
     """
     )
-    conn.execute(
-        """
-        DELETE FROM all_trans
-        WHERE from_lang = ? AND to_lang = ?
-    """,
-        [from_lang, to_lang],
-    )
+    if not fresh:
+        # Unindexed full scan; skipped when the table is known to be empty.
+        conn.execute(
+            """
+            DELETE FROM all_trans
+            WHERE from_lang = ? AND to_lang = ?
+        """,
+            [from_lang, to_lang],
+        )
     conn.execute(
         """
         INSERT INTO all_trans
@@ -39,6 +43,26 @@ def collect(conn, lang):
     """,
         [from_lang, to_lang],
     )
+
+
+def collect_all(**kwargs):
+    """Collect every processed pair into a fresh all_trans in one process.
+
+    Replaces a Makefile shell loop of 650 `infer-collect` runs: one interpreter
+    start instead of 650, no per-pair DELETE scan over the growing table, and a
+    missing processed pair aborts the build instead of being swallowed by the
+    loop's exit status.
+    """
+    with closing(sqlite3.connect(f"{dict_dir()}/infer.sqlite3")) as conn:
+        conn.execute("DROP TABLE IF EXISTS all_trans")
+        for from_lang, to_lang in permutations(supported_langs, 2):
+            path = f"{dict_dir()}/processed/{from_lang}-{to_lang}.sqlite3"
+            if not os.path.exists(path):
+                raise SystemExit(f"No {path}; build the processed pairs first.")
+            conn.execute("ATTACH DATABASE ? AS processed", [path])
+            collect(conn, f"{from_lang}-{to_lang}", fresh=True)
+            conn.commit()
+            conn.execute("DETACH DATABASE processed")
 
 
 class AggByScore:

@@ -3,7 +3,6 @@ import os
 import argparse
 import sqlite3
 import datetime
-import time
 from contextlib import closing
 from itertools import groupby, permutations
 from xml.etree.ElementTree import (
@@ -17,7 +16,7 @@ from xml.etree.ElementTree import (
 from collections import OrderedDict
 
 from languages import language_names, language_codes3
-from helper import supported_langs
+from helper import supported_langs, dict_dir
 import scoring
 
 
@@ -147,36 +146,9 @@ def list_split(l):
     return l.split(" | ")
 
 
-SHOW_TIMINGS = False
-
-
-def measured_execute(conn, query, *args, **kwargs):
-    start = time.time()
-    # for line in conn.execute("EXPLAIN QUERY PLAN " + query, *args, **kwargs):
-    #     print(dict(line))
-    # return []
-    ret_val = conn.execute(query, *args, **kwargs)
-    duration = time.time() - start
-    timing_dict = query_timings.setdefault(
-        query,
-        {
-            "total_time": 0,
-            "max_time": 0,
-            "num_calls": 0,
-        },
-    )
-    timing_dict["total_time"] += duration
-    timing_dict["num_calls"] += 1
-    if duration > timing_dict["max_time"]:
-        timing_dict["max_time"] = duration
-    return ret_val
-
-
 def get_translations(from_lang, to_lang):
-    global query_timings
-    query_timings = {}
     conn = sqlite3.connect(
-        "file:dictionaries/wdweb/%s-%s.sqlite3?mode=ro" % (from_lang, to_lang),
+        "file:%s/wdweb/%s-%s.sqlite3?mode=ro" % (dict_dir(), from_lang, to_lang),
         uri=True,
     )
     with closing(conn):
@@ -187,12 +159,12 @@ def get_translations(from_lang, to_lang):
         # depends on -- a stray mtime change would make later `make` runs rebuild
         # the upstream pipeline.
         conn.execute(
-            "ATTACH DATABASE 'file:dictionaries/wdweb/%s.sqlite3?mode=ro' AS prod_lang"
-            % from_lang
+            "ATTACH DATABASE 'file:%s/wdweb/%s.sqlite3?mode=ro' AS prod_lang"
+            % (dict_dir(), from_lang)
         )
         conn.execute(
-            "ATTACH DATABASE 'file:dictionaries/processed/%s.sqlite3?mode=ro' AS from_lang"
-            % from_lang
+            "ATTACH DATABASE 'file:%s/processed/%s.sqlite3?mode=ro' AS from_lang"
+            % (dict_dir(), from_lang)
         )
         good_translations = next(
             conn.execute(
@@ -201,16 +173,6 @@ def get_translations(from_lang, to_lang):
         """
             )
         )[0]
-        measured_exec = lambda *args, **kwargs: measured_execute(conn, *args, **kwargs)
-        # Copy the columns we need from the (read-only) processed form table into a
-        # temp table and index that, so the inflected-forms lookups below stay fast
-        # without mutating the source DB. The temp table is dropped when the
-        # connection closes.
-        measured_exec(
-            "CREATE TEMP TABLE from_form AS "
-            "SELECT lexentry, other_written, rank FROM from_lang.form"
-        )
-        measured_exec("CREATE INDEX from_form_lexentry_idx ON from_form(lexentry)")
 
         expected_good_translations = scoring.TEI_TARGET_GOOD
         min_translation_score = round(
@@ -222,7 +184,7 @@ def get_translations(from_lang, to_lang):
                 good_translations, min_translation_score
             )
         )
-        translations = measured_exec(
+        translations = conn.execute(
             """
             SELECT lexentry,
                 t.written_rep, t.sense_list, t.trans_list,
@@ -271,10 +233,10 @@ def get_translations(from_lang, to_lang):
             # them instead of just the last row's lexentry.
             placeholders = ", ".join("?" * len(lexentries))
             entry["inflected_forms"] = list(
-                measured_exec(
+                conn.execute(
                     """
                 SELECT other_written, min(rank) AS rank
-                FROM from_form f
+                FROM from_lang.form
                 WHERE lexentry IN (%s)
                 GROUP BY other_written
                 ORDER BY rank;
@@ -285,11 +247,6 @@ def get_translations(from_lang, to_lang):
             )
 
             yield entry
-
-        if SHOW_TIMINGS:
-            for query, timing in query_timings.items():
-                print(query)
-                print(timing | {"avg_time": timing["total_time"] / timing["num_calls"]})
 
 
 def add_senses(entry, x, to_lang, is_suffix):
@@ -468,11 +425,13 @@ def main():
     args = parser.parse_args()
 
     include_inflected = not args.no_inflections
-    out_base = "dictionaries/tei" if include_inflected else "dictionaries/tei-noinfl"
+    out_base = dict_dir() + ("/tei" if include_inflected else "/tei-noinfl")
 
     if args.langs == ["all"]:
+        # permutations() already yields both directions of every pair, so write
+        # each directed dictionary once (write_dict_pair would build it twice).
         for from_lang, to_lang in permutations(supported_langs, 2):
-            write_dict_pair(from_lang, to_lang, include_inflected, out_base)
+            write_tei_dict(from_lang, to_lang, include_inflected, out_base)
     elif len(args.langs) == 2:
         from_lang, to_lang = args.langs
         write_dict_pair(from_lang, to_lang, include_inflected, out_base)

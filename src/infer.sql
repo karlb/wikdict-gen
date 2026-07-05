@@ -2,6 +2,11 @@
 -- of truth in src/scoring.py, substituted here by infer.py:render_sql() (plain
 -- SQL can't import Python). Do not hardcode scores in this file.
 
+-- all_trans is filled by infer.py:collect(). Without this index, each of the two
+-- self-joins below builds its own throwaway automatic index over the full table.
+CREATE INDEX IF NOT EXISTS all_trans_idx
+    ON all_trans(from_vocable, from_lang, to_lang);
+
 DROP VIEW IF EXISTS backlink_full;
 CREATE VIEW backlink_full AS
 SELECT trans.from_lang, trans.to_lang,
@@ -115,8 +120,6 @@ DROP TABLE IF EXISTS infer;
 CREATE TABLE infer AS
 SELECT from_lang, to_lang, lexentry, sense_num, nullif(sense, '') AS sense,
     from_vocable, to_vocable,
-    group_concat(source) AS sources,
-    group_concat(source_detail) AS source_details,
     sum(score) AS score,
     -- importance is a property of the word, but process.py computes it per pivot
     -- edge and falls back to 0.001 when the fuzzy written_rep match misses, so the
@@ -163,3 +166,6 @@ SELECT from_lang, to_lang, lexentry, sense_num, sense,
     from_importance, to_importance
 FROM infer
 GROUP BY from_lang, to_lang, lexentry, sense_num, sense, from_vocable;
+-- generic.py reads infer_grouped one pair at a time; without this index every
+-- pair build full-scans the whole table.
+CREATE INDEX infer_grouped_pair_idx ON infer_grouped(from_lang, to_lang);

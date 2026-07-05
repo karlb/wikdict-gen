@@ -1,15 +1,14 @@
 #!/usr/bin/env -S uv run python
-import os
 import argparse
 import sqlite3
 from contextlib import closing
 
-BASE_PATH = os.path.dirname(os.path.realpath(__file__))
+from helper import dict_dir
 
 
 def search_query(from_lang, to_lang, search_term, **kwargs):
     with closing(
-        sqlite3.connect("dictionaries/wdweb/%s-%s.sqlite3" % (from_lang, to_lang))
+        sqlite3.connect("%s/wdweb/%s-%s.sqlite3" % (dict_dir(), from_lang, to_lang))
     ) as conn:
         for r in conn.execute(
             """
@@ -67,6 +66,9 @@ if __name__ == "__main__":
     subparsers.add_parser(
         "load-store", help="bulk-load the dbnary TTL dumps into the pyoxigraph store"
     ).set_defaults(func=sparql_run.do_load_store)
+    subparsers.add_parser(
+        "infer-collect-all", help="collect all processed pairs into infer.sqlite3"
+    ).set_defaults(func=infer.collect_all)
     subparsers.add_parser("infer").set_defaults(func=infer.infer)
     subparsers.add_parser(
         "wdweb-stats", help="aggregate per-pair stats into wdweb/wikdict.sqlite3"

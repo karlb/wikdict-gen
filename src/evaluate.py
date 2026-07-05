@@ -53,6 +53,7 @@ import sqlite3
 from contextlib import closing
 
 import scoring
+from helper import dict_dir
 from infer import AggByScore
 
 # Default pairs to score: the gehen triad's pair plus a few well-covered ones.
@@ -91,6 +92,21 @@ def build_fanout(conn):
         """
     )
     conn.execute("CREATE INDEX fo_idx ON fanout(pivot_lang, target_lang, pivot_word)")
+
+
+def open_infer_db(infer_db=None):
+    """Open a built infer.sqlite3 read-only, with the specificity() UDF registered
+    and the fanout temp table built -- the shared preamble of `evaluate` and
+    `mine-gold`, so the two harnesses can't drift apart."""
+    infer_db = infer_db or f"{dict_dir()}/infer.sqlite3"
+    if not os.path.exists(infer_db):
+        raise SystemExit(f"No {infer_db}; build it with `make infer` first.")
+    conn = sqlite3.connect(f"file:{infer_db}?mode=ro", uri=True)
+    # specificity(fanout, alpha) = fanout^(-alpha); alpha=0 -> 1 (no penalty).
+    conn.create_function("specificity", 2,
+                         lambda fanout, alpha: float(fanout) ** (-alpha))
+    build_fanout(conn)
+    return conn
 
 
 def build_pred(conn, a, b, alpha, reverse_bonus=None):
@@ -327,17 +343,10 @@ REVERSE_BONUSES = [0, 5, 10, 15]  # reverse-edge corroboration strengths (0 = of
 
 def evaluate(infer_db=None, eval_pairs=None, threshold=None, fanout_alpha=0.0,
              beta=EVAL_BETA, sweep=False, experiment=False, reverse_sweep=False, **kwargs):
-    infer_db = infer_db or f"{os.environ.get('WIKDICT_DICT_DIR', 'dictionaries')}/infer.sqlite3"
-    if not os.path.exists(infer_db):
-        raise SystemExit(f"No {infer_db}; build it with `make infer` first.")
     eval_pairs = eval_pairs.split(",") if eval_pairs else DEFAULT_EVAL_PAIRS
     threshold = scoring.IS_GOOD_THRESHOLD if threshold is None else threshold
 
-    with closing(sqlite3.connect(f"file:{infer_db}?mode=ro", uri=True)) as conn:
-        # specificity(fanout, alpha) = fanout^(-alpha); alpha=0 -> 1 (no penalty).
-        conn.create_function("specificity", 2,
-                             lambda fanout, alpha: float(fanout) ** (-alpha))
-        build_fanout(conn)
+    with closing(open_infer_db(infer_db)) as conn:
         import precision_gold
 
         gold = precision_gold.load_gold()

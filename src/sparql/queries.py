@@ -94,7 +94,7 @@ translation_query = {
     # sense lookup is scoped per entry and can't go cartesian.
     "sense": r"""
         SELECT ?lexentry ?sense_num (?def_value AS ?sense)
-            (?trans_node AS ?trans_entity) (?written_trans AS ?trans)
+            (?written_trans AS ?trans)
         WHERE {
             ?trans_node dbnary:targetLanguage lexvo:%(to_lang3)s ;
                         dbnary:isTranslationOf ?lexentry ;
@@ -112,7 +112,7 @@ translation_query = {
     # binding, so migrated editions return 0 quickly instead of going cartesian.
     "sense_direct": r"""
         SELECT ?lexentry ?sense_num (?def_value AS ?sense)
-            (?trans_node AS ?trans_entity) (?written_trans AS ?trans)
+            (?written_trans AS ?trans)
         WHERE {
             ?trans_node dbnary:targetLanguage lexvo:%(to_lang3)s ;
                         dbnary:isTranslationOf ?sense_ ;
@@ -125,7 +125,7 @@ translation_query = {
     """,
     "gloss": """
         SELECT ?lexentry ("" AS ?sense_num) (?gloss AS ?sense)
-            (?trans_node AS ?trans_entity) (?written_trans AS ?trans)
+            (?written_trans AS ?trans)
         WHERE {
             ?trans_node dbnary:targetLanguage lexvo:%(to_lang3)s ;
                         dbnary:isTranslationOf ?lexentry ;
@@ -191,6 +191,7 @@ WHERE {
 
 # Column order of each raw table; the single source of truth for the raw schema
 # (create_table() builds the DDL from this). Everything is text except importance.score.
+TRANSLATION_COLUMNS = ["lexentry", "sense_num", "sense", "trans"]
 COLUMNS = {
     "form": [
         "lexentry",
@@ -212,15 +213,9 @@ COLUMNS = {
     "pronun": ["lexentry", "pronun"],
     "importance": ["vocable", "score"],
     "nym": ["f", "nym", "t_rep"],
-    "translation_sense": ["lexentry", "sense_num", "sense", "trans_entity", "trans"],
-    "translation_sense_direct": [
-        "lexentry",
-        "sense_num",
-        "sense",
-        "trans_entity",
-        "trans",
-    ],
-    "translation_gloss": ["lexentry", "sense_num", "sense", "trans_entity", "trans"],
+    "translation_sense": TRANSLATION_COLUMNS,
+    "translation_sense_direct": TRANSLATION_COLUMNS,
+    "translation_gloss": TRANSLATION_COLUMNS,
 }
 COLUMN_SQL_TYPE = {"score": "real"}
 
@@ -244,10 +239,10 @@ def create_table(conn, table_name):
     )
 
 
-def _importance_rows(reader, query, lang):
+def _importance_rows(reader, query):
     """Yield (vocable, score) where score = sqrt(translations) + sqrt(synonyms)."""
     for sol in backend.query(reader, query, union=True):
-        vocable = backend.cell(backend.get(sol, "vocable"), "vocable", lang)
+        vocable = backend.cell(backend.get(sol, "vocable"))
         synonyms = int(sol["synonym_count"].value)
         translations = int(sol["translation_count"].value)
         yield (vocable, math.sqrt(translations) + math.sqrt(synonyms))
@@ -270,13 +265,13 @@ def get_query(reader, table_name, query, **kwargs):
     print("Fetch {} (pyoxigraph)".format(table_name))
     columns = COLUMNS[table_name]
     if table_name == "importance":
-        rows = _importance_rows(reader, sparql_query, lang)
+        rows = _importance_rows(reader, sparql_query)
     elif table_name in SINGLE_EDITION:
         rows = backend.run_query(
-            reader, sparql_query, columns, lang, graph=store.edition_graph(lang)
+            reader, sparql_query, columns, graph=store.edition_graph(lang)
         )
     else:
-        rows = backend.run_query(reader, sparql_query, columns, lang, union=True)
+        rows = backend.run_query(reader, sparql_query, columns, union=True)
 
     path = f"{dict_dir()}/raw"
     os.makedirs(path, exist_ok=True)

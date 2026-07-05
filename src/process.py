@@ -62,6 +62,7 @@ def parse_sense(sense, lang):
     if sense == "":
         return None
 
+    sense = parse.remove_sense_refs(sense, lang)
     sense = parse.clean_wiki_syntax(sense)
     sense = parse.html_parser.parse(sense)
 
@@ -224,7 +225,6 @@ def make_translation(conn, lang):
         CREATE TEMPORARY TABLE t AS
         SELECT lexentry,
             parse_sense_num(sense_num) AS sense_num,
-            sense_num AS orig_sense_num,
             parse_sense(sense) AS sense,
             lang.entry.written_rep AS written_rep,
             clean_wiki_syntax(trans) AS trans,
@@ -244,8 +244,7 @@ def make_translation(conn, lang):
         DROP TABLE IF EXISTS main.translation;
         CREATE TABLE translation AS
         SELECT min(lexentry) AS lexentry, sense_num, sense, written_rep, trans,
-            max(from_importance) AS from_importance, max(to_importance) AS to_importance,
-            json_group_array(lexentry) AS all_lexentries
+            max(from_importance) AS from_importance, max(to_importance) AS to_importance
         FROM t
         WHERE trans != ''
         GROUP BY sense_num, sense, written_rep, trans;

@@ -2,8 +2,9 @@
 rows matching the raw-SQLite contract that process.py consumes.
 
 Replaces the old HTTP-to-Virtuoso layer (make_url / page_through_results). The
-namespace stripping, french gloss cleanup, datatype coercion and bad-utf8 handling
-are the same transformations the old code applied to Virtuoso's JSON results.
+namespace stripping, datatype coercion and bad-utf8 handling are the same
+transformations the old code applied to Virtuoso's JSON results. Language-specific
+cleanup (e.g. french glosses) happens at the processing layer (parse.py), not here.
 """
 
 import re
@@ -13,14 +14,13 @@ import pyoxigraph
 from . import store as store_mod
 
 namespace_re = re.compile(r"^(?:http://kaiko.getalp.org/dbnary/|http://.*#)")
-fr_sense_re = re.compile(r"^(.*?)[.]?\s*(?:\(\d+\)|\|\d+)?:?$", re.DOTALL)
 
 XSD = "http://www.w3.org/2001/XMLSchema#"
 _INT = XSD + "integer"
 _REAL = (XSD + "decimal", XSD + "double")
 
 
-def cell(term, col, lang):
+def cell(term):
     """Convert a single result term to the python value stored in the raw db."""
     if term is None:
         return None
@@ -32,13 +32,8 @@ def cell(term, col, lang):
         return int(term.value)
     if datatype in _REAL:
         return float(term.value)
-    value = term.value
-    if col == "sense" and lang and lang.startswith("fr"):
-        # remove trailing sense-number references from the french gloss
-        match = fr_sense_re.match(value)
-        value = match.group(1) if match else value
     # the input contains some badly encoded characters; replace to avoid later errors
-    return value.encode("utf-8", "replace").decode()
+    return term.value.encode("utf-8", "replace").decode()
 
 
 def get(solution, name):
@@ -65,7 +60,7 @@ def query(reader, sparql, graph=None, union=False):
     return reader.query(sparql, **kwargs)
 
 
-def run_query(reader, sparql, columns, lang, graph=None, union=False):
+def run_query(reader, sparql, columns, graph=None, union=False):
     """Yield one tuple per solution, in `columns` order (a generator, never a list)."""
     for solution in query(reader, sparql, graph=graph, union=union):
-        yield tuple(cell(get(solution, col), col, lang) for col in columns)
+        yield tuple(cell(get(solution, col)) for col in columns)

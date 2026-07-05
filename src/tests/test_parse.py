@@ -3,7 +3,6 @@
 # pylint: disable=line-too-long
 import unittest
 
-import sys
 from parse import (
     html_parser,
     clean_wiki_syntax,

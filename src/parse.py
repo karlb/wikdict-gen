@@ -37,12 +37,8 @@ class MyHTMLParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self._flush_tag()
-        self.tag_stack.append(tag)
 
     def handle_endtag(self, tag):
-        # sanity check; should be true for valid html
-        if self.tag_stack and tag == self.tag_stack[-1]:
-            self.tag_stack.pop()
         if tag == "sup":
             self.tag_data = superscript.get(self.tag_data, self.tag_data)
         elif tag == "sub":
@@ -68,7 +64,6 @@ class MyHTMLParser(HTMLParser):
         if "<" not in html and "&" not in html:  # performance optimization
             return html
         self.output = ""
-        self.tag_stack = []
         self.tag_data = ""
 
         self.feed(html)
@@ -108,12 +103,20 @@ def clean_wiki_syntax(x):
 fr_dummy_sense = re.compile(
     r"^(?:(?:traductions|sens)?.* )?[àa] (?:trier|classer)", re.IGNORECASE
 )
+fr_sense_ref = re.compile(r"^(.*?)[.]?\s*(?:\(\d+\)|\|\d+)?:?$", re.DOTALL)
 
 
 def is_dummy_sense(sense, lang):
     if lang == "fr":
         return bool(fr_dummy_sense.search(sense))
     return False
+
+
+def remove_sense_refs(sense, lang):
+    """Remove trailing sense-number references from french glosses."""
+    if lang == "fr":
+        return fr_sense_ref.match(sense).group(1)
+    return sense
 
 
 def make_inflection_cleaner(lang):

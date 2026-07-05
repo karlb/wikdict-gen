@@ -96,7 +96,26 @@ def make_display(conn, lang):
         )
 
 
+def _materialize_translation_grouped(conn):
+    """generic.translation_grouped is a view -- each evaluation re-sorts and
+    re-groups the pair's whole translation table. Materialize it into an indexed
+    temp table once per connection; every consumer below reads that copy."""
+    if conn.execute(
+        "SELECT 1 FROM temp.sqlite_master WHERE type = 'table' AND name = 'translation_grouped'"
+    ).fetchone():
+        return
+    conn.executescript(
+        """
+        CREATE TEMPORARY TABLE translation_grouped AS
+        SELECT * FROM generic.translation_grouped;
+
+        CREATE INDEX temp.translation_grouped_written_rep_idx ON translation_grouped(written_rep);
+    """
+    )
+
+
 def make_translation(conn, lang_pair):
+    _materialize_translation_grouped(conn)
     conn.executescript(
         """
         DROP TABLE IF EXISTS main.translation;
@@ -127,16 +146,7 @@ def _list_to_array(pipe_list):
 def make_translation_block(conn, lang_pair):
     """Combine all information for a bilingual dict entry in a single row"""
     conn.create_function("list_to_array", 1, _list_to_array)
-
-    # Improved speed in following queries
-    conn.executescript(
-        """
-        CREATE TEMPORARY TABLE translation_grouped AS
-        SELECT * FROM generic.translation_grouped;
-
-        CREATE INDEX temp.translation_grouped_written_rep_idx ON translation_grouped(written_rep);
-    """
-    )
+    _materialize_translation_grouped(conn)
 
     conn.executescript(
         """
@@ -368,7 +378,6 @@ def do(lang, only, sql, **kwargs):
     else:
         (from_lang, to_lang) = lang.split("-")
         attach = [
-            attach_spec("generic", f"{to_lang}-{from_lang}", "other_pair"),
             attach_spec("processed", from_lang, "lang"),
             attach_spec("processed", to_lang, "other"),
         ]
