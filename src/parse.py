@@ -63,6 +63,10 @@ class MyHTMLParser(HTMLParser):
             return None
         if "<" not in html and "&" not in html:  # performance optimization
             return html
+        # This is a reused module-level singleton run as a per-row SQLite UDF.
+        # reset() discards any data a previous, malformed value left buffered
+        # (e.g. a trailing bare '<'), which would otherwise corrupt this parse.
+        self.reset()
         self.output = ""
         self.tag_data = ""
 

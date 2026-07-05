@@ -28,6 +28,12 @@ class TestParseHTML(unittest.TestCase):
             "Gruppenformel CH₃–(CH₂)₈–COOH",
         )
 
+    def test_no_leak_between_calls(self):
+        # The parser is a reused singleton; a value with unterminated markup
+        # must not leave buffered data that corrupts the next value's parse.
+        html_parser.parse("ends with a bare <")
+        self.assertEqual(html_parser.parse("dog <sup>2</sup>"), "dog ²")
+
     def test_ref(self):
         self.assertEqual(
             html_parser.parse(
