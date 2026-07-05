@@ -259,7 +259,10 @@ def add_senses(entry, x, to_lang, is_suffix):
             assert trans, "empty translation for %r" % x
             quote = SubElement(cit, "quote")
             if is_suffix:
-                trans = trans[1:]
+                # Only strip a leading '-'; not every suffix translation carries
+                # one, and trans[1:] would eat the first real character otherwise
+                # (e.g. "-achsig -> xial" instead of "axial").
+                trans = trans.removeprefix("-")
             quote.text = trans
 
         # subsenses
@@ -283,8 +286,9 @@ def single_tei_entry(x, to_lang, include_inflected):
         x["part_of_speech"] in ("", None) and x["written_rep"].startswith("-")
     )
     if is_suffix:
-        # assert x['written_rep'].startswith('-')
-        orth.text = x["written_rep"][1:]
+        # A suffix chosen by part_of_speech need not start with '-', so strip
+        # only a leading '-' rather than the first character unconditionally.
+        orth.text = x["written_rep"].removeprefix("-")
         pos_text = "suffix"
     else:
         orth.text = x["written_rep"]
