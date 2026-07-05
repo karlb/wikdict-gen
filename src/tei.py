@@ -176,9 +176,13 @@ def get_translations(from_lang, to_lang):
 
         expected_good_translations = scoring.TEI_TARGET_GOOD
         min_translation_score = round(
-            (good_translations - 1000) / expected_good_translations * 100
+            (good_translations - scoring.TEI_CUTOFF_BUFFER)
+            / expected_good_translations
+            * scoring.TEI_CUTOFF_SCALE
         )
-        min_translation_score = max(min(min_translation_score, 100), 0)
+        min_translation_score = max(
+            min(min_translation_score, scoring.TEI_CUTOFF_SCALE), 0
+        )
         print(
             "{} good translations, min_score = {}".format(
                 good_translations, min_translation_score

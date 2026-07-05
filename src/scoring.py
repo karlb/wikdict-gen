@@ -52,5 +52,10 @@ IS_GOOD_THRESHOLD = 15
 AGG_SCORE_STEP = 20
 
 # --- TEI adaptive threshold (tei.py) -----------------------------------------
+# tei.py picks a per-pair min score so a pair with TEI_TARGET_GOOD good
+# translations lands near a 0..TEI_CUTOFF_SCALE cutoff, after reserving a
+# TEI_CUTOFF_BUFFER headroom of good translations that are always admitted.
 TEI_GOOD_SCORE = 100
 TEI_TARGET_GOOD = 45000
+TEI_CUTOFF_BUFFER = 1000
+TEI_CUTOFF_SCALE = 100
