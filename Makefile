@@ -2,7 +2,7 @@ MAKEFLAGS += --no-builtin-rules
 # Update with `uv run src/helper.py makefile > generated.mk`
 include generated.mk
 
-.PHONY: test download update tei tei-noinfl converted kobo stardict
+.PHONY: all raw raw-build test download update tei tei-noinfl converted kobo stardict
 .SECONDARY:  # keep intermediate files
 .DELETE_ON_ERROR:
 
@@ -20,8 +20,16 @@ WEB_HOST = piku.karl.berlin
 RSYNC_FLAGS = -trvz --progress -e ssh
 
 .DEFAULT_GOAL := all
-all: wdweb check
-raw: ${ALL_RAW} raw-check
+# Build, then check -- via sub-makes because as sibling prerequisites `make -j`
+# would run the checks in parallel with the build, against absent or half-written
+# databases. Same pattern as `update` and `converted` below.
+all:
+	$(MAKE) wdweb
+	$(MAKE) check
+raw:
+	$(MAKE) raw-build
+	$(MAKE) raw-check
+raw-build: ${ALL_RAW}
 processed: ${ALL_PROCESSED}
 generic: ${ALL_GENERIC}
 wdweb: ${ALL_WDWEB_PAIRS} ${ALL_WDWEB_LANGS} dictionaries/wdweb/wikdict.sqlite3
