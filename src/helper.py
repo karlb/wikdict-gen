@@ -78,14 +78,9 @@ def tei_base_name(from_lang, to_lang):
     return "%s-%s.tei" % (language_codes3[from_lang], language_codes3[to_lang])
 
 
-def make_targets(
-    lang, out_path, targets, in_path=None, only=None, sql=None, attach=(), vacuum=True
-):
-    if out_path.endswith(".sqlite3"):
-        conn = sqlite3.connect("%s/%s" % (dict_dir(), out_path))
-    else:
-        os.makedirs("%s/%s" % (dict_dir(), out_path), exist_ok=True)
-        conn = sqlite3.connect("%s/%s/%s.sqlite3" % (dict_dir(), out_path, lang))
+def make_targets(lang, out_path, targets, in_path=None, only=None, sql=None, attach=()):
+    os.makedirs("%s/%s" % (dict_dir(), out_path), exist_ok=True)
+    conn = sqlite3.connect("%s/%s/%s.sqlite3" % (dict_dir(), out_path, lang))
 
     with closing(conn):
         # Enable loading SQLite extensions (needed for spellfix1)
@@ -114,7 +109,7 @@ def make_targets(
                 print(name, flush=True, end=" ")
                 f(conn, lang)
         conn.commit()
-        if not only and vacuum:
+        if not only:
             print("analyze", flush=True, end=" ")
             conn.execute("ANALYZE main")
         print()

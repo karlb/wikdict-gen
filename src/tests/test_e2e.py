@@ -41,8 +41,7 @@ def _build_pipeline(ttl_dir):
         process.do(lang=lang, only=None, sql=None)
     for pair in PAIRS:
         process.do(lang=pair, only=None, sql=None)
-    for pair in PAIRS:
-        infer.do(lang=pair, sql=None)
+    infer.collect_all(pairs=[pair.split("-") for pair in PAIRS])
     infer.infer()
     for pair in PAIRS:
         generic.do(lang=pair, sql=None, only=None)

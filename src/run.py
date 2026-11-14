@@ -44,12 +44,11 @@ if __name__ == "__main__":
     subparsers = parser.add_subparsers(dest="cmd")
     subparsers.required = True
 
-    def stage(name, func, help="", only=True, sql=True):
+    def stage(name, func, help="", sql=True):
         p = subparsers.add_parser(name, help=help)
         p.add_argument("lang")
         p.set_defaults(func=func)
-        if only:
-            p.add_argument("--only")
+        p.add_argument("--only")
         if sql:
             p.add_argument("--sql")
 
@@ -60,7 +59,6 @@ if __name__ == "__main__":
     stage("process", process.do, help="process raw db into a new processed db")
     stage("wdweb", wdweb.do, help="generate lang db for wikdict-web")
     stage("generic", generic.do)
-    stage("infer-collect", infer.do, only=False)
 
     # Stages that take no `lang`, registered individually.
     subparsers.add_parser(
