@@ -140,7 +140,7 @@ tei_template = """
 """
 
 
-def get_translations(from_lang, to_lang):
+def get_translations(from_lang, to_lang, include_inflected):
     conn = sqlite3.connect(
         "file:%s/wdweb/%s-%s.sqlite3?mode=ro" % (dict_dir(), from_lang, to_lang),
         uri=True,
@@ -156,10 +156,11 @@ def get_translations(from_lang, to_lang):
             "ATTACH DATABASE 'file:%s/wdweb/%s.sqlite3?mode=ro' AS prod_lang"
             % (dict_dir(), from_lang)
         )
-        conn.execute(
-            "ATTACH DATABASE 'file:%s/processed/%s.sqlite3?mode=ro' AS from_lang"
-            % (dict_dir(), from_lang)
-        )
+        if include_inflected:
+            conn.execute(
+                "ATTACH DATABASE 'file:%s/processed/%s.sqlite3?mode=ro' AS from_lang"
+                % (dict_dir(), from_lang)
+            )
         good_translations = next(
             conn.execute(
                 f"""
@@ -182,6 +183,27 @@ def get_translations(from_lang, to_lang):
                 good_translations, min_translation_score
             )
         )
+
+        # One prefetch of every relevant inflected form, instead of one form
+        # query per headword group (an N+1 of ~90us x tens of thousands of
+        # groups per pair, which dominated TEI generation time).
+        forms_by_lexentry = {}
+        if include_inflected:
+            for lexentry, other_written, rank in conn.execute(
+                """
+                SELECT lexentry, other_written, min(rank) AS rank
+                FROM from_lang.form
+                WHERE lexentry IN (
+                    SELECT lexentry FROM translation WHERE translation_score >= ?
+                )
+                GROUP BY lexentry, other_written
+            """,
+                [min_translation_score],
+            ):
+                forms_by_lexentry.setdefault(lexentry, []).append(
+                    (other_written, rank)
+                )
+
         translations = conn.execute(
             """
             SELECT lexentry,
@@ -227,22 +249,26 @@ def get_translations(from_lang, to_lang):
                     )
 
             # A group can span several lexentries (same written_rep, pos,
-            # gender and pronunciation), so collect inflected forms from all of
-            # them instead of just the last row's lexentry.
-            placeholders = ", ".join("?" * len(lexentries))
-            entry["inflected_forms"] = list(
-                conn.execute(
-                    """
-                SELECT other_written, min(rank) AS rank
-                FROM from_lang.form
-                WHERE lexentry IN (%s)
-                GROUP BY other_written
-                ORDER BY rank;
-            """
-                    % placeholders,
-                    sorted(lexentries),
+            # gender and pronunciation), so merge the inflected forms of all of
+            # them: smallest non-NULL rank per form, NULL only if every
+            # occurrence is NULL (SQL min() semantics), unranked forms first
+            # (SQL "ORDER BY rank" semantics).
+            merged = {}
+            for lexentry in lexentries:
+                for other_written, rank in forms_by_lexentry.get(lexentry, ()):
+                    if other_written not in merged:
+                        merged[other_written] = rank
+                    elif rank is not None and (
+                        merged[other_written] is None or rank < merged[other_written]
+                    ):
+                        merged[other_written] = rank
+            entry["inflected_forms"] = [
+                {"other_written": ow, "rank": rank}
+                for ow, rank in sorted(
+                    merged.items(),
+                    key=lambda f: (f[1] is not None, f[1] or 0, f[0]),
                 )
-            )
+            ]
 
             yield entry
 
@@ -322,7 +348,7 @@ def get_tei_entries_as_xml(from_lang, to_lang, include_inflected):
     """
     entries_xml_text_list = []
     headwords = 0
-    for x in get_translations(from_lang, to_lang):
+    for x in get_translations(from_lang, to_lang, include_inflected):
         entry = single_tei_entry(x, to_lang, include_inflected)
 
         indent(entry, level=2)
