@@ -123,6 +123,8 @@ def make_entry(conn, lang):
         --GROUP BY 1, 2, 3,4;
         GROUP BY lexentry;
         CREATE UNIQUE INDEX entry_pkey ON entry(lexentry);
+        -- For wdweb's search_index, which looks up entries by written_rep.
+        CREATE INDEX entry_written_rep_idx ON entry(written_rep);
     """
     )
 
