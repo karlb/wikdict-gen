@@ -1,4 +1,4 @@
-from helper import make_targets, dict_dir, attach_spec
+from helper import make_targets, dict_dir, attach_spec, PIPE_SEP
 from infer import AggByScore
 import scoring
 
@@ -32,11 +32,11 @@ def translation(conn, lang):
         lang.split("-"),
     )
     conn.executescript(
-        """
+        f"""
         DROP VIEW IF EXISTS main.translation_grouped;
         CREATE VIEW translation_grouped AS
         SELECT lexentry, written_rep, min(sense_num) AS min_sense_num,
-            group_concat(sense, ' | ') AS sense_list,
+            group_concat(sense, '{PIPE_SEP}') AS sense_list,
             trans_list, max(score) AS score, max(importance) AS importance
         FROM (
             -- force order in group_concat

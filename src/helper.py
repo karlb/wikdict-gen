@@ -37,6 +37,19 @@ supported_langs = [
 ]
 
 
+# Wire format of the flat list columns (trans_list, sense_list, pronun_list)
+# that pipeline stages pass through single SQLite text values. Producers
+# (group_concat in process/generic/wdweb SQL, AggByScore in infer.py) and
+# decoders (tei.py, wdweb.py, evaluate.py) all reference this one constant --
+# a drift between them would corrupt decoding silently, not loudly.
+PIPE_SEP = " | "
+
+
+def split_pipe_list(text):
+    """Decode a PIPE_SEP-joined list column; None (SQL NULL) -> []."""
+    return text.split(PIPE_SEP) if text is not None else []
+
+
 def dict_dir():
     """Output root for all generated databases (raw/processed/infer/...).
 

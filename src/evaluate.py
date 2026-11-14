@@ -53,7 +53,7 @@ import sqlite3
 from contextlib import closing
 
 import scoring
-from helper import dict_dir
+from helper import dict_dir, PIPE_SEP
 from infer import AggByScore
 
 # Default pairs to score: the gehen triad's pair plus a few well-covered ones.
@@ -283,7 +283,7 @@ def probe(conn, alpha, threshold):
         agg = AggByScore()
         for to_vocable, s in targets:
             agg.step(to_vocable, s)
-        trans = agg.finalize().split(" | ") if agg.trans_list else []
+        trans = agg.finalize().split(PIPE_SEP) if agg.trans_list else []
         if "åka" in trans:
             aka_ok = False
         if "gå" in trans and max(s for _, s in targets) >= threshold:

@@ -7,7 +7,7 @@ import sqlite3
 
 import sqlite_spellfix
 
-from helper import make_targets, dict_dir, attach_spec, supported_langs
+from helper import make_targets, dict_dir, attach_spec, supported_langs, PIPE_SEP, split_pipe_list
 
 
 TOKENIZER = defaultdict(lambda: "unicode61", {"en": "porter"})
@@ -143,7 +143,7 @@ def _list_to_array(pipe_list):
     """Convert a pipe separated list into a json array"""
     if pipe_list is None:
         return
-    return json.dumps(pipe_list.split(" | "))
+    return json.dumps(split_pipe_list(pipe_list))
 
 
 def make_translation_block(conn, lang_pair):
@@ -152,7 +152,7 @@ def make_translation_block(conn, lang_pair):
     _materialize_translation_grouped(conn)
 
     conn.executescript(
-        """
+        f"""
         DROP TABLE IF EXISTS idioms;
         CREATE VIRTUAL TABLE main.idioms USING fts4(
             written_rep, translations, importance,
@@ -162,7 +162,7 @@ def make_translation_block(conn, lang_pair):
         SELECT written_rep,
             (
                 SELECT json_group_array (DISTINCT json_each.value)
-                FROM json_each(list_to_array(group_concat(trans_list, ' | ')))
+                FROM json_each(list_to_array(group_concat(trans_list, '{PIPE_SEP}')))
             ) AS translations,
             sum(score * importance) AS importance
         FROM translation_grouped

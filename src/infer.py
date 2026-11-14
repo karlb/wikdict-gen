@@ -4,7 +4,7 @@ import string
 from contextlib import closing
 from itertools import permutations
 
-from helper import make_targets, dict_dir, attach_spec, supported_langs
+from helper import PIPE_SEP, make_targets, dict_dir, attach_spec, supported_langs
 import scoring
 
 
@@ -82,7 +82,7 @@ class AggByScore:
             else:
                 break
             min_score += scoring.AGG_SCORE_STEP
-        return " | ".join(result)
+        return PIPE_SEP.join(result)
 
 
 def render_sql():

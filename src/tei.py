@@ -16,7 +16,7 @@ from xml.etree.ElementTree import (
 from collections import OrderedDict
 
 from languages import language_names, language_codes3
-from helper import supported_langs, dict_dir
+from helper import supported_langs, dict_dir, split_pipe_list
 import scoring
 
 
@@ -140,12 +140,6 @@ tei_template = """
 """
 
 
-def list_split(l):
-    if l is None:
-        return []
-    return l.split(" | ")
-
-
 def get_translations(from_lang, to_lang):
     conn = sqlite3.connect(
         "file:%s/wdweb/%s-%s.sqlite3?mode=ro" % (dict_dir(), from_lang, to_lang),
@@ -215,20 +209,20 @@ def get_translations(from_lang, to_lang):
                 written_rep=written_rep,
                 part_of_speech=part_of_speech,
                 gender=gender,
-                pronuns=list_split(pronun_list),
+                pronuns=split_pipe_list(pronun_list),
             )
             entry["senses"] = []
             lexentries = set()
             for t in translations_for_entry:
                 lexentries.add(t["lexentry"])
-                sense_list = list_split(t["sense_list"])
+                sense_list = split_pipe_list(t["sense_list"])
                 if not sense_list:
                     sense_list = [None]
                 for s in sense_list:
                     entry["senses"].append(
                         dict(
                             gloss=s,
-                            trans_list=list_split(t["trans_list"]),
+                            trans_list=split_pipe_list(t["trans_list"]),
                         )
                     )
 

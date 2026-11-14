@@ -1,6 +1,6 @@
 import re
 
-from helper import make_targets, attach_spec
+from helper import make_targets, attach_spec, PIPE_SEP
 from languages import language_codes3
 import parse
 
@@ -88,7 +88,7 @@ def make_entry(conn, lang):
         )
 
     conn.executescript(
-        """
+        f"""
         DROP TABLE IF EXISTS main.entry;
         CREATE TABLE entry AS
         -- Pick a single, deterministic part_of_speech when a lexentry has several
@@ -101,7 +101,7 @@ def make_entry(conn, lang):
                          THEN part_of_speech END),
                 min(part_of_speech)
             ) AS part_of_speech, gender,
-            group_concat(pronun, ' | ') AS pronun_list
+            group_concat(pronun, '{PIPE_SEP}') AS pronun_list
         FROM raw.entry
             LEFT JOIN raw.pos USING (lexentry)
             LEFT JOIN (
