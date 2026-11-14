@@ -69,6 +69,15 @@ def attach_spec(subdir, name, alias):
     return "'%s/%s/%s.sqlite3' AS %s" % (dict_dir(), subdir, name, alias)
 
 
+def tei_base_name(from_lang, to_lang):
+    """Filename of a pair's TEI dictionary (without directory), e.g. 'deu-eng.tei'.
+
+    Shared by the tei.py writer and the generated.mk emitter / kobo- and
+    stardict-target lists below: if the two sides disagree, `make kobo` and
+    `make stardict` silently build nothing."""
+    return "%s-%s.tei" % (language_codes3[from_lang], language_codes3[to_lang])
+
+
 def make_targets(
     lang, out_path, targets, in_path=None, only=None, sql=None, attach=(), vacuum=True
 ):
@@ -272,18 +281,22 @@ if __name__ == "__main__":
         check_translations()
     elif sys.argv[1] == "makefile":
         for from_lang, to_lang in permutations(supported_langs, 2):
-            print(
-                "dictionaries/kobo/dicthtml-{}.zip: dictionaries/tei/{}.tei".format(
-                    from_lang + "-" + to_lang,
-                    language_codes3[from_lang] + "-" + language_codes3[to_lang],
-                )
-            )
-            print(
-                "dictionaries/stardict/wikdict-{}: dictionaries/tei/{}.tei".format(
-                    from_lang + "-" + to_lang,
-                    language_codes3[from_lang] + "-" + language_codes3[to_lang],
-                )
-            )
+            tei = "dictionaries/tei/" + tei_base_name(from_lang, to_lang)
+            print("dictionaries/kobo/dicthtml-%s-%s.zip: %s" % (from_lang, to_lang, tei))
+            print("dictionaries/stardict/wikdict-%s-%s: %s" % (from_lang, to_lang, tei))
+    elif sys.argv[1] in ("kobo-targets", "stardict-targets"):
+        # The existence-filtered target lists for `make kobo` / `make stardict`:
+        # only pairs whose with-inflections .tei exists at the top level of
+        # dictionaries/tei (tei.py writes <5000-headword pairs to tei/small/ and
+        # skips 0-headword pairs entirely, so their .tei is absent).
+        fmt = (
+            "dictionaries/kobo/dicthtml-%s-%s.zip"
+            if sys.argv[1] == "kobo-targets"
+            else "dictionaries/stardict/wikdict-%s-%s.zip"
+        )
+        for from_lang, to_lang in permutations(supported_langs, 2):
+            if os.path.exists("dictionaries/tei/" + tei_base_name(from_lang, to_lang)):
+                print(fmt % (from_lang, to_lang))
     else:
         print("Unknown command %s" % sys.argv[1])
         sys.exit(1)

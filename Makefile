@@ -170,11 +170,11 @@ converted:
 # level of dictionaries/tei. Too-small pairs (< 5000 headwords) are written to
 # dictionaries/tei/small/ and 0-headword pairs aren't written at all, so
 # dictionaries/tei/<codes>.tei is absent for them and they are skipped here -- no
-# missing-prerequisite failure, no `make --keep-going` needed.
-# NOTE: relies on tei.py's "< 5000 -> small/" split while generated.mk points at
-# dictionaries/tei/<codes>.tei; keep the two in sync.
-kobo: $(shell awk -F': ' '/kobo\/dicthtml/{print $$1" "$$2}' generated.mk | while read tgt tei; do [ -f "$$tei" ] && echo "$$tgt"; done)
-stardict: $(shell awk -F': ' '/stardict/{print $$1" "$$2}' generated.mk | while read tgt tei; do [ -f "$$tei" ] && echo "$$tgt.zip"; done)
+# missing-prerequisite failure, no `make --keep-going` needed. The target lists,
+# the generated.mk prerequisites and tei.py's writer share helper.tei_base_name,
+# so the .tei naming can't drift.
+kobo: $(shell uv run src/helper.py kobo-targets)
+stardict: $(shell uv run src/helper.py stardict-targets)
 
 release-converted:
 	rsync $(RSYNC_FLAGS) dictionaries/kobo/*.zip $(WEB_HOST):hosts/download/dictionaries/kobo

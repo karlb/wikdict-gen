@@ -15,8 +15,8 @@ from xml.etree.ElementTree import (
 )
 from collections import OrderedDict
 
-from languages import language_names, language_codes3
-from helper import supported_langs, dict_dir, split_pipe_list
+from languages import language_names
+from helper import supported_langs, dict_dir, split_pipe_list, tei_base_name
 import scoring
 
 
@@ -388,9 +388,7 @@ def write_tei_dict(from_lang, to_lang, include_inflected, out_base):
     # write to file and add declarations
     out_dir = out_base + ("/small" if headwords < 5000 else "")
     os.makedirs(out_dir, exist_ok=True)
-    out_filename = "{}/{}-{}.tei".format(
-        out_dir, language_codes3[from_lang], language_codes3[to_lang]
-    )
+    out_filename = "{}/{}".format(out_dir, tei_base_name(from_lang, to_lang))
     with open(out_filename, "w", encoding="utf-8") as out_file:
         out_file.write(
             """
