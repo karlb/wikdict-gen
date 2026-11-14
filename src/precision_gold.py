@@ -38,12 +38,13 @@ from collections import Counter
 from contextlib import closing
 from random import Random
 
+import evaluate
 import scoring
 
-# Pairs the gold covers: all six evaluate.DEFAULT_EVAL_PAIRS (so precision and
-# held-out recall measure the same set) plus the flagship de-en. The judge is
-# reliable on these (de/en/fr/sv/it); de-sv carries the åka mechanism.
-GOLD_PAIRS = ["de-en", "de-fr", "de-sv", "fr-it", "sv-de", "fr-de", "en-sv"]
+# Pairs the gold covers: all of evaluate's eval pairs (derived, so precision and
+# held-out recall can't silently measure different sets) plus the flagship de-en.
+# The judge is reliable on these (de/en/fr/sv/it); de-sv carries the åka mechanism.
+GOLD_PAIRS = ["de-en", *evaluate.DEFAULT_EVAL_PAIRS]
 
 GOLD_PATH = os.path.join(os.path.dirname(__file__), "tests", "data", "precision_gold.tsv")
 
@@ -85,8 +86,7 @@ def _candidate_rows(conn, a, b, threshold):
     of each contributing pivot toward the target is joined from the ``fanout``
     temp table; min over a candidate's pivots is high when *every* pivot is an
     ambiguous hub (the åka signature)."""
-    import evaluate
-
+    evaluate.ensure_fanout(conn)
     evaluate.build_pred(conn, a, b, 0.0)
     conn.execute("DROP TABLE IF EXISTS cand")
     conn.execute(
@@ -130,8 +130,7 @@ def mine_candidates(conn, pairs=None):
     The partition boundary is the is_good keep threshold, so the hub/near/high
     strata are independent of SUB_FLOOR -- lowering the mining floor only *adds*
     the sub stratum, leaving the others byte-for-byte reproducible (existing labels
-    can be reused by key). The fan-out temp table must already be built
-    (evaluate.build_fanout)."""
+    can be reused by key)."""
     pairs = pairs or GOLD_PAIRS
     keep = scoring.IS_GOOD_THRESHOLD
     out = []
@@ -214,8 +213,6 @@ def confirmed_bad(path=GOLD_PATH, high_only=True):
 
 
 def mine(infer_db=None, out=None, pairs=None, **kwargs):
-    import evaluate
-
     pairs = pairs.split(",") if pairs else GOLD_PAIRS
     with closing(evaluate.open_infer_db(infer_db)) as conn:
         rows = mine_candidates(conn, pairs)

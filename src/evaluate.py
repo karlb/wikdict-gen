@@ -79,10 +79,18 @@ _FANOUT_JOIN = """
 """
 
 
-def build_fanout(conn):
+def ensure_fanout(conn):
     """Pivot fan-out toward each target language: how many target words a word
-    translates to. High fan-out == ambiguous "hub" pivot."""
-    conn.execute("DROP TABLE IF EXISTS fanout")
+    translates to. High fan-out == ambiguous "hub" pivot.
+
+    Built once per connection, and only on demand: the GROUP BY over all of
+    all_trans takes ~35s on the real DB, and the production model (alpha=0)
+    never reads it -- only alpha != 0 variants and mine-gold's stats do."""
+    try:
+        conn.execute("SELECT 1 FROM fanout LIMIT 1")
+        return
+    except sqlite3.OperationalError:
+        pass
     conn.execute(
         """
         CREATE TEMP TABLE fanout AS
@@ -96,8 +104,9 @@ def build_fanout(conn):
 
 def open_infer_db(infer_db=None):
     """Open a built infer.sqlite3 read-only, with the specificity() UDF registered
-    and the fanout temp table built -- the shared preamble of `evaluate` and
-    `mine-gold`, so the two harnesses can't drift apart."""
+    -- the shared preamble of `evaluate` and `mine-gold`, so the two harnesses
+    can't drift apart. The fanout temp table is built lazily (ensure_fanout) by
+    the consumers that read it."""
     infer_db = infer_db or f"{dict_dir()}/infer.sqlite3"
     if not os.path.exists(infer_db):
         raise SystemExit(f"No {infer_db}; build it with `make infer` first.")
@@ -105,7 +114,6 @@ def open_infer_db(infer_db=None):
     # specificity(fanout, alpha) = fanout^(-alpha); alpha=0 -> 1 (no penalty).
     conn.create_function("specificity", 2,
                          lambda fanout, alpha: float(fanout) ** (-alpha))
-    build_fanout(conn)
     return conn
 
 
@@ -128,40 +136,56 @@ def build_pred(conn, a, b, alpha, reverse_bonus=None):
     rows (indirect paths, which carry a lexentry); it never *adds* reverse-only
     targets. Caveat for held-out recall: the boosted gold a->b edges are those with a
     mirror b->a edge, so the reverse lift is an upper bound (bidirectional pairs
-    inflate it); the honest precision signal is the gap-fill gold."""
+    inflate it); the honest precision signal is the gap-fill gold.
+
+    ``pred`` depends on (pair, alpha, reverse_bonus) but not on the threshold, so
+    each build is cached in its own temp table and ``pred`` is a view re-pointed
+    at the right one -- a threshold sweep pays for a pair's multi-second build
+    once instead of once per threshold."""
     if reverse_bonus is None:
         reverse_bonus = scoring.REVERSE_CORROBORATION
-    conn.execute("DROP TABLE IF EXISTS pred")
-    conn.execute(
-        f"""
-        CREATE TEMP TABLE pred AS
-        WITH per_sense AS (
-            SELECT w.from_vocable, w.to_vocable, sum(s) AS score
-            FROM (
-                SELECT w.from_vocable, w.to_vocable, w.lexentry, w.sense_num, w.sense,
-                    {_ADJ_INDIRECT_SCORE} AS s
-                FROM with_lexentry w {_FANOUT_JOIN}
-                WHERE w.from_lang = :a AND w.to_lang = :b AND w.source = 'indirect'
-            ) w
-            GROUP BY w.from_vocable, w.to_vocable, w.lexentry, w.sense_num, w.sense
-        )
-        SELECT from_vocable, to_vocable, max(score) AS score
-        FROM per_sense GROUP BY from_vocable, to_vocable
-        """,
-        dict(a=a, b=b, alpha=alpha),
-    )
-    conn.execute("CREATE INDEX pred_idx ON pred(from_vocable, to_vocable)")
-    if reverse_bonus:
+    cache = f"pred_{a}_{b}_a{alpha}_r{reverse_bonus}".replace(".", "_")
+    if not conn.execute(
+        "SELECT 1 FROM temp.sqlite_master WHERE type = 'table' AND name = ?", [cache]
+    ).fetchone():
+        if alpha:
+            ensure_fanout(conn)
+        # At alpha=0 specificity() is identically 1: skip the fan-out join, which
+        # would triple the build time for nothing.
+        score = _ADJ_INDIRECT_SCORE if alpha else "w.score"
+        fanout_join = _FANOUT_JOIN if alpha else ""
         conn.execute(
-            """
-            UPDATE pred SET score = score + :rb
-            WHERE (from_vocable, to_vocable) IN (
-                SELECT to_vocable, from_vocable FROM with_lexentry
-                WHERE from_lang = :b AND to_lang = :a AND source = 'direct'
+            f"""
+            CREATE TEMP TABLE {cache} AS
+            WITH per_sense AS (
+                SELECT w.from_vocable, w.to_vocable, sum(s) AS score
+                FROM (
+                    SELECT w.from_vocable, w.to_vocable, w.lexentry, w.sense_num, w.sense,
+                        {score} AS s
+                    FROM with_lexentry w {fanout_join}
+                    WHERE w.from_lang = :a AND w.to_lang = :b AND w.source = 'indirect'
+                ) w
+                GROUP BY w.from_vocable, w.to_vocable, w.lexentry, w.sense_num, w.sense
             )
+            SELECT from_vocable, to_vocable, max(score) AS score
+            FROM per_sense GROUP BY from_vocable, to_vocable
             """,
-            dict(a=a, b=b, rb=reverse_bonus),
+            dict(a=a, b=b, alpha=alpha),
         )
+        conn.execute(f"CREATE INDEX {cache}_idx ON {cache}(from_vocable, to_vocable)")
+        if reverse_bonus:
+            conn.execute(
+                f"""
+                UPDATE {cache} SET score = score + :rb
+                WHERE (from_vocable, to_vocable) IN (
+                    SELECT to_vocable, from_vocable FROM with_lexentry
+                    WHERE from_lang = :b AND to_lang = :a AND source = 'direct'
+                )
+                """,
+                dict(a=a, b=b, rb=reverse_bonus),
+            )
+    conn.execute("DROP VIEW IF EXISTS pred")
+    conn.execute(f"CREATE TEMP VIEW pred AS SELECT * FROM {cache}")
 
 
 def _counts(conn, a, b, alpha, threshold, reverse_bonus=None):
@@ -260,14 +284,20 @@ def gold_report(conn, gold, alpha, threshold, reverse_bonus=None):
 def probe(conn, alpha, threshold):
     """Production-output probes (de->sv 'gehen'), like test_results.py: gå
     present with a sense scored >= threshold, åka absent from every trans_list."""
+    if alpha:
+        ensure_fanout(conn)
+    score = (
+        "w.score * CASE WHEN w.source = 'indirect' "
+        "THEN specificity(coalesce(f.fanout, 1), :alpha) ELSE 1 END"
+        if alpha
+        else "w.score"
+    )
     rows = conn.execute(
         f"""
         SELECT lexentry, sense_num, sense, to_vocable, sum(s) AS s
         FROM (
-            SELECT w.lexentry, w.sense_num, w.sense, w.to_vocable,
-                w.score * CASE WHEN w.source = 'indirect'
-                               THEN specificity(coalesce(f.fanout, 1), :alpha) ELSE 1 END AS s
-            FROM with_lexentry w {_FANOUT_JOIN}
+            SELECT w.lexentry, w.sense_num, w.sense, w.to_vocable, {score} AS s
+            FROM with_lexentry w {_FANOUT_JOIN if alpha else ""}
             WHERE w.from_lang = 'de' AND w.to_lang = 'sv' AND w.from_vocable = 'gehen'
         ) w
         GROUP BY lexentry, sense_num, sense, to_vocable
