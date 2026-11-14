@@ -1,4 +1,5 @@
 import re
+from collections import defaultdict
 
 from helper import make_targets, attach_spec, PIPE_SEP
 from languages import language_codes3
@@ -77,18 +78,20 @@ def parse_sense(sense, lang):
     return sense
 
 
-def make_entry(conn, lang):
-    if lang == "sv":
-        # Swedish has the gender attributed to the forms. Fill the gender table from there.
-        conn.executescript(
-            """
-            DROP TABLE IF EXISTS main.gender;
-            CREATE TABLE main.gender AS SELECT DISTINCT lexentry, gender FROM raw.form;
-        """
-        )
+# Where entry gender comes from: usually the lexical entry, but Swedish puts it
+# on the inflected forms.
+GENDER_SQL = defaultdict(
+    lambda: "SELECT lexentry, gender FROM raw.gender",
+    {"sv": "SELECT DISTINCT lexentry, gender FROM raw.form"},
+)
 
+
+def make_entry(conn, lang):
     conn.executescript(
         f"""
+        DROP TABLE IF EXISTS main.gender;
+        CREATE TABLE main.gender AS {GENDER_SQL[lang]};
+
         DROP TABLE IF EXISTS main.entry;
         CREATE TABLE entry AS
         -- Pick a single, deterministic part_of_speech when a lexentry has several
@@ -109,7 +112,7 @@ def make_entry(conn, lang):
                     CASE
                         WHEN min(gender) == max(gender) THEN gender
                     END AS gender
-                FROM gender
+                FROM main.gender
                 GROUP BY lexentry
             ) USING (lexentry)
             LEFT JOIN raw.pronun USING (lexentry)
