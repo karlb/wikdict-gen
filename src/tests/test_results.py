@@ -9,6 +9,20 @@ import scoring
 INFER_DB = "dictionaries/infer.sqlite3"
 
 
+def _matching_rows(conn, tuples, columns="*"):
+    """infer_grouped rows matching any (from_lang, to_lang, from_vocable, trans)
+    tuple, where trans matches as a substring of trans_list."""
+    where = " OR ".join(
+        "(from_lang = ? AND to_lang = ? "
+        "AND from_vocable = ? AND trans_list LIKE '%' || ? || '%')"
+        for _ in tuples
+    )
+    return conn.execute(
+        "SELECT " + columns + " FROM infer_grouped WHERE " + where,
+        list(chain(*tuples)),
+    ).fetchall()
+
+
 @unittest.skipUnless(
     os.path.exists(INFER_DB), "needs a built " + INFER_DB + " (run `make infer`)"
 )
@@ -20,16 +34,7 @@ class TestInferResults(unittest.TestCase):
 
         conn = sqlite3.connect(INFER_DB)
         self.addCleanup(conn.close)
-        cur = conn.cursor()
-        where = " OR ".join(
-            "(from_lang = ? AND to_lang = ? "
-            "AND from_vocable = ? AND trans_list LIKE '%' || ? || '%')"
-            for x in dont_expect
-        )
-        cur.execute(
-            "SELECT * FROM infer_grouped WHERE " + where, list(chain(*dont_expect))
-        )
-        self.assertEqual(cur.fetchall(), [])
+        self.assertEqual(_matching_rows(conn, dont_expect), [])
 
     def test_expect(self):
         expect = [
@@ -40,18 +45,9 @@ class TestInferResults(unittest.TestCase):
 
         conn = sqlite3.connect(INFER_DB)
         self.addCleanup(conn.close)
-        cur = conn.cursor()
-        where = " OR ".join(
-            "(from_lang = ? AND to_lang = ? "
-            "AND from_vocable = ? AND trans_list LIKE '%' || ? || '%')"
-            for x in expect
+        found = _matching_rows(
+            conn, expect, "from_lang, to_lang, from_vocable, trans_list, score"
         )
-        cur.execute(
-            "SELECT from_lang, to_lang, from_vocable, trans_list, score "
-            "FROM infer_grouped WHERE " + where,
-            list(chain(*expect)),
-        )
-        found = cur.fetchall()
 
         def best_match(ex):
             matches = [f for f in found if f[:3] == ex[:3] and ex[3] in f[3]]
