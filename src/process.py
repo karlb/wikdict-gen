@@ -170,14 +170,12 @@ def make_importance(conn, lang):
     conn.executescript(
         """
         DROP TABLE IF EXISTS main.importance;
+        -- raw.importance is one row per vocable (the SPARQL query GROUPs BY it);
+        -- the unique index below guards that assumption.
         CREATE TABLE importance AS
-        -- The input data should already be distinct, but Virtuoso fails to do
-        -- a proper GROUP BY for some texts like 'eng/??', so we need to group
-        -- here, again.
-        SELECT vocable, avg(score) AS score
+        SELECT vocable, score
         FROM raw.importance
-        WHERE substr(vocable, 0, 4) = '%(lang3)s'
-        GROUP BY vocable;
+        WHERE substr(vocable, 0, 4) = '%(lang3)s';
 
         -- When searching in two languages, the more popular one will have
         -- the higher importance scores for words. To show at least some
