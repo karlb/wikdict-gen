@@ -3,7 +3,7 @@
 **Date:** 2026-06-27. Produced by a 17-agent analysis (4 diverse-lens ideators →
 consolidation → adversarial judges that verified each idea against the real
 `dictionaries/infer.sqlite3` (45 GB) and the raw/processed DBs), followed by a
-hands-on data dig. Read the **caveat on idea #1** before acting on it.
+hands-on data dig. Conclusions: precision is at a data ceiling; reverse-edge corroboration shipped.
 
 ## Bottom line
 
@@ -21,15 +21,16 @@ consensus is that **recall is the bottleneck**, not precision.
 
 ## Tested — empirical results (2026-06-27, run 2)
 
-Ran prompt-01's Step-0 gate and prototyped the related precision ideas on the built
+Ran a no-rebuild feasibility gate for #1 and prototyped the related precision ideas on the built
 `infer.sqlite3` (no rebuild). Three pillar claims were independently re-derived by a
 4-agent verification pass. **Every pivot-side precision mechanism fails; the only clean
 lever points at recall.**
 
 **#1 sense-tightened backlink — DEAD (not "partly viable").** Augmenting the backlink
 join with pivot `lexentry` (± NULL-guarded `sense_num`) demotes **0 / 32** confirmed-bad
-FPs and wrongly demotes **1 / 633** correct gap-fills. The reason is deeper than the
-gloss-model caveat below: the `+` credit *already* requires a gloss-string match
+FPs and wrongly demotes **1 / 633** correct gap-fills. Gloss-model pivots (English: one
+lexentry, NULL `sense_num` per edge) can't be tightened at all, and even sense-model
+ones gain nothing: the `+` credit *already* requires a gloss-string match
 (`back_sense = t2.sense`), and a matched gloss almost always sits within one pivot
 lexentry — so lexentry-coupling is **redundant**, a no-op even on sense-model pivots.
 The real sense-model FPs (`bedauern→sörja` via `fr+:regretter`, `pl+:żałować`) are
@@ -90,9 +91,9 @@ corroboration term — gated on first fixing the harness so it is measurable (`a
 stops dropping `direct_reverse`; `evaluate.build_pred`/`pred` become reverse-aware). This
 is the "make `pred` reverse-aware" meta-finding below, now justified by measured headroom.
 
-### IMPLEMENTED — reverse-edge corroboration (2026-06-27, branch `reverse-edge-corroboration`)
+### IMPLEMENTED — reverse-edge corroboration (2026-06-27, merged to master)
 
-Built and validated end-to-end (no production rebuild; the source change is staged):
+Built and validated end-to-end (no production rebuild):
 
 - **`scoring.REVERSE_CORROBORATION = 10`** — a flat bonus added to an A→B infer row
   when the target carries a stated reverse edge (B→A).
@@ -134,14 +135,14 @@ sense/gloss cluster.
 reverse-**only** gap-fills (B→A stated, no forward path) — blocked by the `is_good`
 lexentry rule, since those edges have a null lexentry. The population is large (full DB,
 reverse-only / is_good): **de-en +69.8 %, fr-de +65.2 %, sv-de +48.3 %, de-fr +45.4 %,
-de-sv +36.9 %, en-sv +25.3 %, fr-it +3.4 % (+44.3 % overall)**. But Step 0 of
-`prompt-02-reverse-only-headroom.md` was run and the **precision gate FAILED** — see
+de-sv +36.9 %, en-sv +25.3 %, fr-it +3.4 % (+44.3 % overall)**. But a precision
+gate was run and **FAILED** — see
 "Tested — reverse-ONLY precision" below. The corroboration above (reverse edge *plus* a
 forward path) remains the safe, measured subset; the reverse-*only* tail is not shippable.
 
 ### Tested — reverse-ONLY precision (2026-06-27, run 3) — GATE FAILED
 
-Ran `prompt-02`'s Step 0 on the built `infer.sqlite3` (no rebuild). Sampled **25
+Measured on the built `infer.sqlite3` (no rebuild). Sampled **25
 reverse-only gap-fills per gold pair (175 total)**, uniform within each pair's
 `sources='direct_reverse'` population, and labelled each correct/incorrect with an
 independent 3-lens LLM judge (neutral / adversarial / sense-range, mirroring
@@ -185,8 +186,8 @@ sense-granularity ceiling as the pivot-side FPs — a single uncorroborated edge
 feature (computable from our own dbnary) that separates the correct minor sense from the
 leak.
 
-**Plumbing finding (independent of precision):** `prompt-02`'s **design (a) is wrong**.
-`infer.lexentry` is a *source*-side identity, and `tei.py` does
+**Plumbing finding (independent of precision):** carrying the target's lexentry on
+reverse-only rows would break output. `infer.lexentry` is a *source*-side identity, and `tei.py` does
 `JOIN prod_lang.entry e USING (lexentry)` (an INNER join to the source entry table). Giving
 a reverse-only row the *target*'s B-side lexentry would never match a source entry → those
 rows silently drop out of TEI → Kobo/StarDict. `wdweb.py` LEFT-joins (tolerant, but loses
@@ -230,9 +231,7 @@ round-trip to the specific pivot **entry/sense** that produces the output edge �
 match `back.lexentry`/`sense_num` to `t2.lexentry`/`sense_num` (both pivot-language
 prefixed, so comparable) instead of the fragile gloss string. Re-weights existing
 edges only (no fan-out retention cliff), same-pivot-language so it can't no-op,
-measurable on the existing harness. **See the caveat below — a data dig shows this is
-only partially viable.** Stand-alone implementation prompt:
-`prompt-01-sense-tightened-backlink.md`.
+measurable on the existing harness.
 
 ### Tier 2 — promising, with guards (the best nym ideas live here)
 
@@ -270,39 +269,6 @@ penalty in disguise.
 | Weaken backlink exponent (²→1.5) | "Improvement" is a measurement artifact — monotonic-up can't move the frozen gold's precision; equivalent to an unvetted threshold drop |
 | Rarity-adaptive floor | The floor only touches NULL-backlink (least-validated) pivots — boosts the *weakest* evidence |
 
-## Caveat on #1 (from the hands-on data dig — superseded by the test above)
-
-> **Update:** #1 was subsequently *tested* and is dead — see "Tested — empirical
-> results". The test shows the failure is broader than this caveat predicted: the
-> tightening is a no-op even on sense-model pivots (it is redundant with the existing
-> gloss match), not merely on the gloss-model ones described below. Keep this caveat for
-> the gloss-model mechanism detail.
-
-`#1` assumes the pivot's `lexentry`/`sense_num` can separate the walk-sense from the
-travel-sense of a pivot like `go`. The data defeats this **for gloss-model pivot
-editions (English and others)**:
-
-- `eng/go` has a single verb lexentry `eng/go__Verb__1`; **all** verb translations
-  (`gehen`, `åka`, `gå`, `fara`, `resa`, …) sit under it.
-- Its `sense_num` is **NULL** on every translation edge. A `back.sense_num =
-  t2.sense_num` equality join would be NULL=NULL (false in SQL) → it would **zero the
-  backlink of every gloss-model pivot**, a catastrophic recall loss (the same failure
-  mode that sank the cross-language `lexentry`-compare variant).
-- The gloss *already* matches and *legitimately* conflates them: en→sv `go → åka` and
-  en→de `go → gehen` both carry the identical gloss **"to move through space"**.
-  Wiktionary itself files `gehen` and `åka` under the same English sense.
-
-So #1 can only help FPs routed through **sense-model editions (fr/de/pl, which carry
-real `sense_num`)**, not gloss-model ones — and `åka`/`champ→Weide`/`tribu→Volk` are
-all English-pivot cases it can't touch. This is why the prompt's **Step 0 is a
-no-rebuild feasibility gate**: measure the discrimination before paying for a rebuild.
-
-The corollary: the genuine residual FPs are correlated low-corroboration (2-pivot,
-near-threshold) cases where the same broad pivot sense is echoed across editions —
-exactly where the reverted fan-out penalty lifted precision (0.91→0.97) but dropped
-67 % of *correct* gap-fills. Precision is near a data-imposed ceiling; recall is the
-more promising frontier.
-
 ## Meta-finding — harness blind spots (worth fixing first)
 
 Several ideas are **unmeasurable or unshippable by construction** because of
@@ -326,5 +292,4 @@ adversarial verdicts (1 judge hit the schema retry cap; that idea, "synonym-cons
 reweight", reduces to #4's salvageable additive half — its pivot-side downweight is the
 reverted fan-out penalty). All quantitative claims were verified against the built DB
 and raw/processed SQLite. Rebuild/A-B recipe: 5-language subset (de/en/fr/it/sv) re-run
-of the `infer` step only — see the `prompt-01` file and the project memory
-`scoring-ab-rebuild-recipe`.
+of the `infer` step only — see the project memory `scoring-ab-rebuild-recipe`.

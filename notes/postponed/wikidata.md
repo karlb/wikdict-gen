@@ -1,6 +1,6 @@
 # Wikidata lexemes vs. DBnary as WikDict's data source
 
-**Bottom line:** Wikidata lexemes **cannot replace DBnary today** — they yield about **11% of DBnary's translation volume overall**, ~9% for a flagship pair like de‑en, and effectively nothing for ~15 of your 25 languages. But two things make this more interesting than a flat "no": (1) a Wikidata‑based pipeline would be **radically simpler** (a 560 MB weekly dump streamed straight into SQLite, no Virtuoso, ~80% of wikdict‑gen unchanged), and (2) Wikidata is a genuinely **useful CC0 supplement right now** — for a third of your language pairs it adds material volume, and for 90 pairs it already exceeds your current direct‑translation counts. The right move is a hybrid, not a migration.
+**Bottom line:** Wikidata lexemes **cannot replace DBnary today** — they yield about **11% of DBnary's translation volume overall**, ~9% for a flagship pair like de‑en, and effectively nothing for ~15 of your 25 languages. But two things make this more interesting than a flat "no": (1) a Wikidata‑based pipeline would be **radically simpler** (a 560 MB weekly dump streamed straight into SQLite, no triple store, ~80% of wikdict‑gen unchanged), and (2) Wikidata is a genuinely **useful CC0 supplement right now** — for a third of your language pairs it adds material volume, and for 90 pairs it already exceeds your current direct‑translation counts. The right move is a hybrid, not a migration.
 
 All Wikidata numbers are live SPARQL counts from 2026‑06‑12; DBnary from the 2026‑06‑01 extraction; per‑pair comparison against your local Nov 2025 build. 12 of 14 load‑bearing claims were independently re‑verified; the two corrections were minor (a commit‑count and an edition‑history detail), neither changing the conclusion.
 
@@ -29,7 +29,7 @@ The killer is **per‑language sense coverage**. Only ~9 of your 25 languages ha
 
 ### Per-pair yield: the full 650-pair comparison
 
-This is the most decision‑relevant result, and it's now measured across **all 650 pairs** (written to `notes/wikidata_vs_dbnary_per_pair.tsv` in your repo), not just spot checks:
+This is the most decision‑relevant result, and it's now measured across **all 650 pairs** (written to `notes/postponed/wikidata_vs_dbnary_per_pair.tsv` in your repo), not just spot checks:
 
 - **218 of 650 pairs (33.5%)** have Wikidata pivot yield ≥25% of the DBnary count; 152 are ≥50%; **90 pairs exceed DBnary outright.** Median ratio across all pairs: 10.5%.
 - **But Wikidata never reaches 25% on any large pair.** All 36 pairs with ≥50k DBnary rows sit at ≤19% (it‑en is the best at 19%; de‑en 9.4%; de‑fr 7.2%).
@@ -41,7 +41,7 @@ So: **useless where you're strongest, genuinely additive where you're weakest.**
 
 The pipeline impact is the pleasant surprise. Your minimal data contract is "everything from `process.py` onward reads only the raw SQLite dbs," so the source is swappable below that line.
 
-- **Access:** the weekly `latest-lexemes.json.gz` is **562 MiB** (or 432 MB bz2). Stream it line‑by‑line into your existing raw `{lang}.sqlite3` / `{from}-{to}.sqlite3` tables. **No triple store, no SPARQL, no Docker, no 600 per‑pair SPARQL extractions** — pair tables become SQL joins over one senses table. The entire `src/sparql/` (~443 lines) + `virtuoso/` (~111 lines + Docker) layer is replaced by one `lexeme_dump_to_raw.py` (~300–500 lines, mostly Q‑id→lexinfo/OLiA mapping tables).
+- **Access:** the weekly `latest-lexemes.json.gz` is **562 MiB** (or 432 MB bz2). Stream it line‑by‑line into your existing raw `{lang}.sqlite3` / `{from}-{to}.sqlite3` tables. **No triple store, no SPARQL, no 600 per‑pair SPARQL extractions** — pair tables become SQL joins over one senses table. The entire `src/sparql/` layer (pyoxigraph store + queries) is replaced by one `lexeme_dump_to_raw.py` (~300–500 lines, mostly Q‑id→lexinfo/OLiA mapping tables).
 - **~80% of the Python survives unchanged** (process.py, infer.py + infer.sql, generic.py, wdweb.py, tei.py, helper.py, run.py), provided the converter honors your value conventions: synthesized `vocable` as `'{iso3}/{lemma}'` (so the two `substr`/`replace` parsers keep working), lexinfo POS names, Feminine/Masculine/Neuter/CommonGender, OLiA feature names for the de/en/sv inflection tables, `sense_num` as `'01'`.
 - **Prototype effort: ~5–8 person‑days** for 2–3 languages; ~2–3 more weeks to productionize all 25 (language‑Q‑id policy for no/zh/ku/variants, lemma‑variant handling, pivot‑precision QC).
 
@@ -73,7 +73,7 @@ The pipeline impact is the pleasant surprise. Your minimal data contract is "eve
 
 **DBnary is healthy but carries two risks worth noting:**
 - **Bus factor ≈ 1.** Gilles Sérasset authored ~90% of all commits and 75 of 83 in the last year. No announced succession. (Upside: he's responsive — he added **Danish in Oct 2024 specifically at WikDict's request**, and added Czech and Estonian editions in 2025–26.)
-- **Per‑edition extractor breakage.** This is the steady‑state cost of template scraping: **Indonesian translations collapsed to 47** (a community format change, broken ~6 months, open issue #166), and **Estonian's 290k translations are currently stuck under a malformed graph URI** `<.../dbnary/>` instead of `<.../dbnary/est>` — which your `virtuoso/` graph‑name conventions would silently miss.
+- **Per‑edition extractor breakage.** This is the steady‑state cost of template scraping: **Indonesian translations collapsed to 47** (a community format change, broken ~6 months, open issue #166) (Estonian's malformed graph URI from 2026‑06 is resolved; et ships since 2026‑11.)
 
 ## Recommendation
 
@@ -83,8 +83,6 @@ Treat Wikidata lexemes as an **enrichment source now and a replacement candidate
 2. **Add P5137‑pivot pairs as one more candidate inside `infer.sql`'s scoring** to lift the long‑tail pairs where Wikidata beats you (the 218 pairs ≥25%), and to populate the currently‑empty en‑ku / bg‑mg.
 3. **Optionally ship a small CC0‑only dictionary line** from lexemes alone (~11k pairs for de‑en today) for downstream users who can't accept share‑alike. Cheap by‑product of the prototype.
 4. **Don't** move any DBnary‑derived content under CC0 — you don't hold the rights.
-
-Two loose ends this surfaced, independent of the Wikidata question: your license strings in `src/helper.py:163` and `:171` (and wikdict.com/about) still say **"CC BY‑SA 3.0"**, but Wiktionary upgraded to 4.0 in June 2023 — probably should read 4.0. And it's worth deciding whether to query‑workaround DBnary's malformed Estonian graph URI before any et regeneration.
 
 ### Caveat on what wasn't verified
 The one load‑bearing assumption I could *not* close is the **precision** of P5137‑pivot pairs — I measured quantity across all 650 pairs but not quality (the sampling agent hit a session limit). Concept‑pivoting can produce synonym cross‑products and register/granularity mismatches, just like your existing score‑10 indirect translations. Before relying on pivot pairs even as an `infer.sql` enrichment, sample ~100 de‑en pivots against your local `processed/de-en.sqlite3` and eyeball the failure modes. If you want, I can run that precision check now using the local dictionaries and the live query service.
