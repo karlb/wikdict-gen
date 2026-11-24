@@ -16,6 +16,7 @@ supported_langs = [
     "el",
     "en",
     "es",
+    "et",
     "fi",
     "fr",
     "ga",
