@@ -113,6 +113,9 @@ fr_sense_ref = re.compile(r"^(.*?)[.]?\s*(?:\(\d+\)|\|\d+)?:?$", re.DOTALL)
 
 
 def is_dummy_sense(sense, lang):
+    # Placeholder definitions like "..." (common in et)
+    if not sense.strip(".… "):
+        return True
     if lang == "fr":
         return bool(fr_dummy_sense.search(sense))
     return False

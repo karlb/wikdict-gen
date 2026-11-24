@@ -96,6 +96,7 @@ class TestParseCleanup(unittest.TestCase):
         for d in dummies:
             self.assertEqual(is_dummy_sense(d, "fr"), True, d)
         self.assertEqual(is_dummy_sense("Le sense", "fr"), False)
+        self.assertEqual(is_dummy_sense("...", "et"), True)
         # the dummy-sense detector is French-only: the same text is not stripped
         # for other languages.
         self.assertEqual(is_dummy_sense("à trier", "de"), False)
