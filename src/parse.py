@@ -71,6 +71,10 @@ class MyHTMLParser(HTMLParser):
         self.tag_data = ""
 
         self.feed(html)
+        # Text after a bare '&' ('AT&T') stays buffered until close(). Flush it,
+        # but not a leftover incomplete tag ('x<br'): close() would emit that as text.
+        if not self.rawdata.startswith("<"):
+            self.close()
 
         self._flush_tag()
         return self.output
