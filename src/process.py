@@ -103,8 +103,7 @@ def make_entry(conn, lang):
                 min(CASE WHEN part_of_speech NOT IN ('abbreviation', 'letter')
                          THEN part_of_speech END),
                 min(part_of_speech)
-            ) AS part_of_speech, gender,
-            group_concat(pronun, '{PIPE_SEP}') AS pronun_list
+            ) AS part_of_speech, gender, pronun_list
         FROM raw.entry
             LEFT JOIN raw.pos USING (lexentry)
             LEFT JOIN (
@@ -115,7 +114,13 @@ def make_entry(conn, lang):
                 FROM main.gender
                 GROUP BY lexentry
             ) USING (lexentry)
-            LEFT JOIN raw.pronun USING (lexentry)
+            -- Aggregated per lexentry before joining: joined raw, each IPA would
+            -- repeat once per POS row.
+            LEFT JOIN (
+                SELECT lexentry, group_concat(pronun, '{PIPE_SEP}') AS pronun_list
+                FROM raw.pronun
+                GROUP BY lexentry
+            ) USING (lexentry)
         -- Actually, I only want to group by lexentry. But by combinding this
         -- grouping with a unique index, we'll get an error if the result is
         -- ambiguous.
