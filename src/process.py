@@ -236,10 +236,11 @@ def make_translation(conn, lang):
             lang.entry.written_rep AS written_rep,
             clean_wiki_syntax(trans) AS trans,
             coalesce(to_imp.rel_score, 0.001) AS to_importance,
-            from_imp.rel_score AS from_importance
+            -- Abbreviations have no importance row; don't drop their translations.
+            coalesce(from_imp.rel_score, 0.001) AS from_importance
         FROM raw.translation
             JOIN lang.entry USING (lexentry)
-            JOIN lang.rel_importance from_imp USING (vocable)
+            LEFT JOIN lang.rel_importance from_imp USING (vocable)
             LEFT JOIN other_lang.rep_importance to_imp ON (trans = to_imp.written_rep)
     """
     )
