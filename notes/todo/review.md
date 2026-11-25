@@ -2,19 +2,6 @@
 
 Only unfixed items, as of 2026-11-24.
 
-## Silent data loss (fix first)
-
-- **`src/parse.py` — `parse()` never calls `close()`.** `HTMLParser` buffers a tail
-  starting at a trailing `&`/incomplete entity until `close()`, so it is dropped
-  (`'the symbol &'` en-de sense, 16 de forms → `''`). Caveat: one de-en sense relies on
-  the buffering to truncate an unterminated `<ref name="WP>`; keep ref-stripping intact.
-- **`src/process.py:242` — INNER `JOIN lang.rel_importance from_imp`** drops vocables
-  without an importance row (773 of 135,297 de-en direct translations). Use LEFT JOIN +
-  `coalesce(..., 0.001)` like the to-side.
-- **`src/process.py:104-121` — pronunciation cartesian.** `entry` LEFT JOINs `raw.pos`
-  and `raw.pronun`, so multi-POS entries repeat each IPA per POS (4,510 de entries).
-  Pre-dedup pronun in a subquery like gender.
-
 ## Checks that can't fail
 
 - **`Makefile` `check`** ends in `; true`; **`raw-check`** in `|| true` (also swallows
