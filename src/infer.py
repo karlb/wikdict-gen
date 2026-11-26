@@ -52,6 +52,42 @@ def collect_all(pairs=None, **kwargs):
             )
             conn.commit()
             conn.execute("DETACH DATABASE processed")
+        merge_stress(conn)
+        conn.commit()
+
+
+STRESS_MARKS = str.maketrans("", "", "\u0301\u0300")  # combining acute, grave
+
+
+def strip_stress(word):
+    return word.translate(STRESS_MARKS)
+
+
+def merge_stress(conn):
+    """Key targets on their unstressed form.
+
+    Some editions mark stress (en: ве́чер), others and the headwords don't
+    (вечер), so one word shipped twice and pivot joins on it failed.
+    Stressed forms that map to a single plain form are stripped here and
+    restored for display in infer.sql; ambiguous ones (за́мок/замо́к) stay.
+    """
+    conn.create_function("strip_stress", 1, strip_stress, deterministic=True)
+    conn.executescript(
+        """
+        DROP TABLE IF EXISTS stressed;
+        CREATE TABLE stressed AS
+        SELECT to_lang AS lang, strip_stress(to_vocable) AS plain,
+            min(to_vocable) AS stressed
+        FROM all_trans
+        WHERE instr(to_vocable, char(769)) OR instr(to_vocable, char(768))
+        GROUP BY 1, 2
+        HAVING count(DISTINCT to_vocable) = 1;
+        CREATE UNIQUE INDEX stressed_idx ON stressed(lang, plain);
+
+        UPDATE all_trans SET to_vocable = strip_stress(to_vocable)
+        WHERE (to_lang, to_vocable) IN (SELECT lang, stressed FROM stressed);
+    """
+    )
 
 
 class AggByScore:

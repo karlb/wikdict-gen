@@ -157,6 +157,15 @@ WHERE EXISTS (
 );
 
 
+-- Show the stressed form of targets that infer.py:merge_stress keyed on the
+-- plain one.
+UPDATE infer SET to_vocable = (
+    SELECT stressed FROM stressed s
+    WHERE s.lang = infer.to_lang AND s.plain = infer.to_vocable
+)
+WHERE (to_lang, to_vocable) IN (SELECT lang, plain FROM stressed);
+
+
 DROP TABLE IF EXISTS infer_grouped;
 CREATE TABLE infer_grouped AS
 SELECT from_lang, to_lang, lexentry, sense_num, sense,

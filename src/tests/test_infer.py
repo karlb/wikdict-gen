@@ -57,5 +57,43 @@ class TestRenderSql(unittest.TestCase):
         self.assertIn(f"{scoring.DIRECT_SCORE} AS score", sql)
 
 
+class TestStress(unittest.TestCase):
+    def test_stress_variants_merge(self):
+        """ве́чер (en edition) and вечер (de edition) ship once, stressed."""
+        import infer
+
+        conn = sqlite3.connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute(
+            """CREATE TABLE all_trans(from_lang, to_lang, lexentry, sense_num,
+            sense, from_vocable, to_vocable, from_importance, to_importance)"""
+        )
+        conn.executemany(
+            "INSERT INTO all_trans VALUES (?, ?, ?, NULL, '', ?, ?, 1, 1)",
+            [
+                ("de", "ru", "deu/Abend", "Abend", "вечер"),
+                ("de", "en", "deu/Abend", "Abend", "evening"),
+                ("en", "ru", "eng/evening", "evening", "ве́чер"),
+                ("en", "ru", "eng/castle", "castle", "за́мок"),
+                ("en", "ru", "eng/lock", "lock", "замо́к"),
+            ],
+        )
+        infer.merge_stress(conn)
+        conn.create_aggregate("agg_by_score", 2, AggByScore)
+        conn.executescript(infer.render_sql())
+        rows = dict(conn.execute(
+            "SELECT from_vocable, trans_list FROM infer_grouped "
+            "WHERE from_lang = 'de' AND to_lang = 'ru'"
+        ).fetchall())
+        self.assertEqual(rows, {"Abend": "ве́чер"})
+        # Ambiguous plain form: both stressed variants are kept as they are.
+        self.assertEqual(
+            sorted(r for (r,) in conn.execute(
+                "SELECT to_vocable FROM infer WHERE from_lang = 'en' AND to_lang = 'ru'"
+            )),
+            ["ве́чер", "за́мок", "замо́к"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
