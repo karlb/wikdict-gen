@@ -4,6 +4,7 @@ import os
 import sqlite3
 from contextlib import closing
 from datetime import date
+from urllib.parse import quote
 from xml.sax.saxutils import escape
 
 from helper import dict_dir
@@ -24,10 +25,15 @@ sitemap_index_tmpl = """
 
 def make_sitemap(pair):
     with closing(
-        sqlite3.connect("%s/generic/%s.sqlite3" % (dict_dir(), pair))
+        sqlite3.connect(
+            "file:%s/generic/%s.sqlite3?mode=ro" % (dict_dir(), pair), uri=True
+        )
     ) as conn:
         rows = conn.execute(
-            "SELECT written_rep FROM translation WHERE importance > 4 ORDER BY importance * score DESC LIMIT 100;"
+            """
+            SELECT written_rep FROM translation WHERE importance > 4
+            GROUP BY written_rep ORDER BY max(importance * score) DESC LIMIT 100
+            """
         ).fetchall()
     sorted_pair = "-".join(sorted(pair.split("-")))
     urls = "".join(
@@ -36,7 +42,7 @@ def make_sitemap(pair):
             <loc>https://www.wikdict.com/{}/{}</loc>
             <changefreq>monthly</changefreq>
         </url>
-        """.format(sorted_pair, escape(written_rep))
+        """.format(sorted_pair, escape(quote(written_rep)))
         for (written_rep,) in rows
     )
     filename = "sitemap/{}.xml".format(pair)
@@ -62,7 +68,7 @@ def make_sitemap_index(sitemaps):
 def main():
     os.makedirs("sitemap", exist_ok=True)
     with closing(
-        sqlite3.connect("%s/wdweb/wikdict.sqlite3" % dict_dir())
+        sqlite3.connect("file:%s/wdweb/wikdict.sqlite3?mode=ro" % dict_dir(), uri=True)
     ) as main_db:
         main_db.row_factory = sqlite3.Row
         cur = main_db.cursor()
