@@ -136,10 +136,12 @@ release-download:
 	rsync $(RSYNC_FLAGS) dictionaries/processed/??.sqlite3 $(WEB_HOST):hosts/download/dictionaries/sqlite/2_$(shell date +%Y-%m)
 	ssh $(WEB_HOST) ln -sfT 2_$(shell date +%Y-%m) hosts/download/dictionaries/sqlite/2
 
+# --delete drops pairs that vanished or moved to/from small/. Safe because the
+# tei/kobo/stardict build targets start from an empty directory.
 release-tei:
-	rsync $(RSYNC_FLAGS) dictionaries/tei/* $(WEB_HOST):hosts/download/dictionaries/tei/recommended
+	rsync $(RSYNC_FLAGS) --delete dictionaries/tei/ $(WEB_HOST):hosts/download/dictionaries/tei/recommended
 release-tei-noinfl:
-	rsync $(RSYNC_FLAGS) dictionaries/tei-noinfl/* $(WEB_HOST):hosts/download/dictionaries/tei/no-infl
+	rsync $(RSYNC_FLAGS) --delete dictionaries/tei-noinfl/ $(WEB_HOST):hosts/download/dictionaries/tei/no-infl
 
 dictionaries/kobo/dicthtml-%.zip:
 	pyglossary $< $@ --write-format Kobo
@@ -159,8 +161,10 @@ dictionaries/stardict/%:
 # is what kobo/stardict consume; tei-noinfl writes an inflection-free variant to
 # dictionaries/tei-noinfl (see release-tei-noinfl).
 tei:
+	rm -rf dictionaries/tei
 	uv run src/tei.py all
 tei-noinfl:
+	rm -rf dictionaries/tei-noinfl
 	uv run src/tei.py all --no-inflections
 
 # One-call build: generate the (with-inflections) TEI first, then convert it to
@@ -172,6 +176,7 @@ tei-noinfl:
 # inherited so the pyglossary conversions still run in parallel. Same pattern as
 # the `update` target above.
 converted:
+	rm -rf dictionaries/kobo dictionaries/stardict
 	$(MAKE) tei
 	$(MAKE) kobo stardict
 
@@ -186,5 +191,5 @@ kobo: $(shell uv run src/helper.py kobo-targets)
 stardict: $(shell uv run src/helper.py stardict-targets)
 
 release-converted:
-	rsync $(RSYNC_FLAGS) dictionaries/kobo/*.zip $(WEB_HOST):hosts/download/dictionaries/kobo
-	rsync $(RSYNC_FLAGS) dictionaries/stardict/*.zip $(WEB_HOST):hosts/download/dictionaries/stardict
+	rsync $(RSYNC_FLAGS) --delete --include='*.zip' --exclude='*' dictionaries/kobo/ $(WEB_HOST):hosts/download/dictionaries/kobo
+	rsync $(RSYNC_FLAGS) --delete --include='*.zip' --exclude='*' dictionaries/stardict/ $(WEB_HOST):hosts/download/dictionaries/stardict
