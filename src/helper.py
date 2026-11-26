@@ -66,8 +66,10 @@ def attach_spec(subdir, name, alias):
 
     Returns the spec without the ``ATTACH DATABASE`` keyword -- make_targets
     prepends that. dict_dir() is resolved here, matching per-call resolution.
+    Read-only, so a missing input errors instead of being created empty (which
+    `make` would then take as an up-to-date target).
     """
-    return "'%s/%s/%s.sqlite3' AS %s" % (dict_dir(), subdir, name, alias)
+    return "'file:%s/%s/%s.sqlite3?mode=ro' AS %s" % (dict_dir(), subdir, name, alias)
 
 
 def tei_base_name(from_lang, to_lang):
@@ -81,7 +83,7 @@ def tei_base_name(from_lang, to_lang):
 
 def make_targets(lang, out_path, targets, in_path=None, only=None, sql=None, attach=()):
     os.makedirs("%s/%s" % (dict_dir(), out_path), exist_ok=True)
-    conn = sqlite3.connect("%s/%s/%s.sqlite3" % (dict_dir(), out_path, lang))
+    conn = sqlite3.connect("%s/%s/%s.sqlite3" % (dict_dir(), out_path, lang), uri=True)
 
     with closing(conn):
         # Enable loading SQLite extensions (needed for spellfix1)
