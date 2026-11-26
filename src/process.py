@@ -232,8 +232,19 @@ def make_translation(conn, lang):
     conn.create_function(
         "clean_wiki_syntax", 1, parse.clean_wiki_syntax, deterministic=True
     )
+    # zh.wiktionary's 釋義 pages link each word of a Russian phrase separately,
+    # so dbnary emits one "translation" per word (в, и, на). Keep only entries
+    # with a single Russian word.
+    junk_filter = ""
+    if lang == "zh-ru":
+        junk_filter = """
+        WHERE lexentry NOT IN (
+            SELECT lexentry FROM raw.translation
+            WHERE lexentry GLOB '*__釋義__*'
+            GROUP BY lexentry HAVING count(*) > 1
+        )"""
     conn.executescript(
-        """
+        f"""
         CREATE TEMPORARY TABLE t AS
         SELECT lexentry,
             parse_sense_num(sense_num) AS sense_num,
@@ -247,6 +258,7 @@ def make_translation(conn, lang):
             JOIN lang.entry USING (lexentry)
             LEFT JOIN lang.rel_importance from_imp USING (vocable)
             LEFT JOIN other_lang.rep_importance to_imp ON (trans = to_imp.written_rep)
+        {junk_filter}
     """
     )
     # The outer query removes duplicates in the case of different lexentries
