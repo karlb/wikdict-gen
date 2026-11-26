@@ -39,6 +39,8 @@ def make_raw_pair(from_lang, to_lang, only):
     for name, q in queries.items():
         if not only or only == name:
             sparql.get_query(reader, name, q, from_lang=from_lang, to_lang=to_lang)
+    if only:
+        return  # the merge below needs all three tables, and consumes them
 
     with closing(
         sqlite3.connect(f"{dict_dir()}/raw/{from_lang}-{to_lang}.sqlite3")
