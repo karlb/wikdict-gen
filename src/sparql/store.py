@@ -1,10 +1,9 @@
 """Embedded pyoxigraph store: bulk-load dbnary TTL dumps and open them for querying.
 
 Replaces the Virtuoso/Docker setup. A single writer builds an on-disk RocksDB store
-from every edition's dumps, loaded into the *default* graph so queries see the union
-of all editions (reproducing Virtuoso's ``default-graph-uri=""``). Raw extraction
-opens the store read-only, which takes no lock, so ``make -j`` can run many readers
-concurrently.
+from every edition's dumps, each edition in its own named graph (``edition_graph``);
+cross-edition queries see their union. Raw extraction opens the store read-only,
+which takes no lock, so ``make -j`` can run many readers concurrently.
 """
 
 import bz2
