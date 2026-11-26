@@ -243,6 +243,19 @@ def make_translation(conn, lang):
             WHERE lexentry GLOB '*__釋義__*'
             GROUP BY lexentry HAVING count(*) > 1
         )"""
+    source = "raw.translation"
+    if from_lang == "bg":
+        # bg.wiktionary lists synonyms in one translation ("soil, earth").
+        source = "raw_trans"
+        rows = conn.execute("SELECT * FROM raw.translation").fetchall()
+        conn.execute(
+            f"CREATE TEMPORARY TABLE {source} AS SELECT * FROM raw.translation WHERE 0"
+        )
+        conn.executemany(
+            f"INSERT INTO {source} VALUES (?, ?, ?, ?)",
+            ((lex, sn, sense, part.strip())
+             for lex, sn, sense, trans in rows for part in re.split("[,;]", trans)),
+        )
     conn.executescript(
         f"""
         CREATE TEMPORARY TABLE t AS
@@ -254,7 +267,7 @@ def make_translation(conn, lang):
             coalesce(to_imp.rel_score, 0.001) AS to_importance,
             -- Abbreviations have no importance row; don't drop their translations.
             coalesce(from_imp.rel_score, 0.001) AS from_importance
-        FROM raw.translation
+        FROM {source}
             JOIN lang.entry USING (lexentry)
             LEFT JOIN lang.rel_importance from_imp USING (vocable)
             LEFT JOIN other_lang.rep_importance to_imp ON (trans = to_imp.written_rep)
