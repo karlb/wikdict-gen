@@ -38,8 +38,9 @@ test:
 	uv run -m unittest discover -s src
 
 # On-demand: measure the translation-scoring model (held-out precision/recall).
-# Not a build gate; reads the built dictionaries/infer.sqlite3.
-evaluate: dictionaries/infer.sqlite3
+# Not a build gate; reads the built dictionaries/infer.sqlite3. Deliberately no
+# prerequisite: a stale infer.sqlite3 would be rebuilt, and that recipe starts with rm -f.
+evaluate:
 	uv run src/run.py evaluate --sweep
 
 clean:
