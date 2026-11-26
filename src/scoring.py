@@ -3,7 +3,7 @@
 The inference pipeline scores each candidate translation, combines the scores of
 the different paths that reach the same target, then keeps the good ones. Every
 constant of that model lives here so the model is legible in one place and a
-change can be measured (see ``src/evaluate.py``) instead of eyeballed.
+change can be measured (see ``src/heldout.py``) instead of eyeballed.
 
 The per-target combine is a plain ``sum(score)`` over a target's paths (see
 infer.sql): corroboration from many pivots is evidence *for* a translation, so
@@ -16,7 +16,7 @@ Where each constant is used:
 - ``generic.py`` uses ``IS_GOOD_THRESHOLD`` for ``is_good``.
 - ``tei.py`` uses ``TEI_GOOD_SCORE`` / ``TEI_TARGET_GOOD`` for its adaptive cutoff.
 
-Changing the model means changing it here and re-running ``src/run.py evaluate``.
+Changing the model means changing it here and re-running ``src/run.py heldout``.
 """
 
 # --- Edge weights: the raw score of a single translation path ----------------
@@ -46,7 +46,7 @@ INDIRECT_FLOOR = 1
 # generic.py: score >= this AND has a lexentry => is_good. Lowered 20 -> 15 after
 # the precision gold's uniform [15,20) sample measured ~92% correct: admitting
 # that band lifts held-out recall (0.142 -> 0.149) with gold precision and the
-# gehen->åka probes unchanged, so combined F0.5 rises 0.438 -> 0.450 (evaluate.py).
+# gehen->åka probes unchanged, so combined F0.5 rises 0.438 -> 0.450 (the former evaluate.py).
 IS_GOOD_THRESHOLD = 15
 # AggByScore diversity gate: each kept translation raises the bar for the next.
 AGG_SCORE_STEP = 20

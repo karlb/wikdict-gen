@@ -37,8 +37,7 @@ if __name__ == "__main__":
     import wdweb
     import infer
     import generic
-    import evaluate
-    import precision_gold
+    import heldout
 
     parser = argparse.ArgumentParser()
     subparsers = parser.add_subparsers(dest="cmd")
@@ -73,8 +72,7 @@ if __name__ == "__main__":
     ).set_defaults(func=wdweb.build_stats)
 
     # Subcommands with bespoke arguments keep their own registration.
-    evaluate.add_subparsers(subparsers)
-    precision_gold.add_subparsers(subparsers)
+    heldout.add_subparsers(subparsers)
 
     search = subparsers.add_parser("search")
     search.add_argument("from_lang")

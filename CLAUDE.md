@@ -66,34 +66,20 @@ combined F0.5 fell. Change a constant here, then re-run
 the harness.
 
 ### Evaluating the scoring model
-`src/evaluate.py` measures a scoring change instead of eyeballing it. It holds out
-each language pair's human-curated direct translations, lets inference reproduce
-them through the other languages as pivots, and reports recall at the `is_good`
-threshold (plus the `gehen → gå`/`gehen → åka` probes). It reads a built
-`dictionaries/infer.sqlite3` and needs no rebuild.
-
-Held-out reconstruction measures *recall* well but counts every gap-fill (no
-direct edge — the translations inference exists to produce) as a false positive,
-so it is blind to precision. **`src/precision_gold.py`** supplies the missing
-half: a checked-in gold of inferred-only gap-fills
-(`src/tests/data/precision_gold.tsv`), labelled correct/incorrect by an
-independent LLM judge and hand-spot-checked, so it is independent of the dbnary
-edges we infer from. When that gold is present, `evaluate` combines the two —
-held-out → recall, gold → precision — into one F0.5 objective, and also reports
-how many labelled-correct gap-fills a variant *retains* (the guardrail against
-dropping good translations).
+`src/heldout.py` measures a scoring change instead of eyeballing it. For each pair it
+hides every evaluated word's direct translations, ships what `generic.translation`
+would ship from the pivot evidence, and scores that against the hidden edges.
+Because the hidden edges miss many correct synonyms, rows it counts as wrong are
+corrected by a one-time labelled sample per score band
+(`src/tests/data/heldout_fp_labels.tsv`: ok / wrong sense / wrong). The decision
+number is `value` = ok − 1·sense − 5·wrong: a variant ships only if it raises
+value (`heldout.compare(base, variant)`). Limits: reverse-evidence changes can't
+be measured, and a change adding a new kind of evidence needs its own labelled
+sample of the rows it adds or removes.
 ```bash
-uv run src/run.py evaluate              # combined held-out recall + gold precision
-uv run src/run.py evaluate --sweep      # sweep the is_good threshold
-uv run src/run.py evaluate --experiment # production vs fan-out (polysemy) variants
-uv run src/run.py mine-gold --out cand.tsv  # (re)sample gap-fills to label for the gold
-make evaluate                           # the --sweep run
+uv run src/run.py heldout extract   # cache from infer.sqlite3 (~3 min, rebuilt when stale)
+uv run src/run.py heldout eval      # per-pair report (~40 s)
 ```
-The gold's labels are a frozen artifact (relabelling needs model access); mining
-is reproducible and decoupled from it. The confirmed-bad rows are the
-known-false-positive list (`precision_gold.confirmed_bad()`). A scoring change
-ships only if it improves the combined objective and
-keeps the probes green.
 
 ### Key Components
 

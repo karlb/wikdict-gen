@@ -1,0 +1,401 @@
+stratum	in_word_gold	label_a	label_b	pair	word	sense	target	score
+fb2-15	0	ok	ok	bg-en	военен		martial	11.0
+fb2-15	0	ok	ok	bg-it	люспа		scaglia	11.0
+fb2-15	0	wrong	wrong	ca-es	helicòpter	Vehicle aeri amb rotors	autogiro	10.0
+fb2-15	0	sense	sense	cs-de	procházet	probírat	durchmachen	2.5
+fb2-15	0	ok	ok	de-cs	Atomwaffe	Militär: Waffe, die ihre Explosionsenergie aus kernphysikalischen Prozessen (Kernfusion oder -spaltung) gewinnt	atomová zbraň	2.2
+fb2-15	0	ok	ok	de-el	Besessenheit	Religion: (stark) ausgeprägter Erregungszustand, der als „Inbesitznahme“ der betroffenen Person durch eine übernatürliche Kraft gedeutet wird, die in der Regel in der christlichen Theologie auf das Eindringen eines Dämons, eines Geistes oder einer Gottheit zurückgeführt wird	δαιμονισμός	10.0
+fb2-15	0	ok	ok	de-es	Hausfreund	Geliebter einer verheirateten Frau	chichisbeo	12.5
+fb2-15	0	ok	ok	de-ja	Grundstein	der erste, beim Bau eines Gebäudes symbolisch gesetzte Stein	礎石	10.0
+fb2-15	0	unsure	unsure	de-nl	Luftspiegelung	optischer Effekt, der durch die Ablenkung von Lichtstrahlen an unterschiedlich warmen Luftschichten verursacht wird, wodurch Landschaften oder Gegenstände gespiegelt werden	luchtweerspiegeling	12.5
+fb2-15	0	ok	ok	de-pt	Migration	Geschichte, Politik, Soziologie: Wanderung von Menschen oder ganzen Volksgruppen	migração	11.0
+fb2-15	0	ok	ok	en-de	dissemination	act of disseminating	Ausbreitung	11.1
+fb2-15	0	sense	sense	en-de	lingual	related to the tongue	sprachlich	10.0
+fb2-15	0	ok	ok	en-de	welt	raised mark on the body	Striemen	12.2
+fb2-15	0	ok	ok	en-el	about	on every side of	τριγύρω	12.5
+fb2-15	0	ok	ok	en-fi	slap in the face	slap in the face or on the cheek	korvapuusti	2.5
+fb2-15	0	wrong	wrong	en-ja	extreme	excessive, or far beyond the norm	極めて	10.0
+fb2-15	0	ok	ok	en-la	infirmary	place where sick or injured people are cared for, especially a small hospital	valetudinarium	11.1
+fb2-15	0	ok	ok	en-nl	chyme	partly digested food passed from the stomach to the duodenum	chymus	10.0
+fb2-15	1	sense	sense	en-nl	doormat	someone that is over-submissive to other's wishes	deurmat	10.0
+fb2-15	1	ok	ok	en-nl	hatch	An opening in a wall at window height for the purpose of serving food or other items. A pass through.	luik	2.5
+fb2-15	1	wrong	wrong	en-pl	anticommunist	opposed to communism	antykomunista	2.5
+fb2-15	0	ok	ok	en-pl	drunkenness	state of being drunk	nietrzeźwość	10.0
+fb2-15	0	ok	ok	en-ru	far right	extreme right wing	ультраправые	2.5
+fb2-15	0	ok	ok	es-en	advertir	Dirigir la atención u observar, reparar en algo.	notice	10.0
+fb2-15	0	ok	ok	es-en	suficientemente	Bastante.	enough	3.5
+fb2-15	0	ok	ok	es-en	teravoltio		tera-volt	10.0
+fb2-15	0	unsure	unsure	es-it	rodaje	Acción de filmar una película.	filmazione	2.5
+fb2-15	0	ok	ok	es-pl	medievo	Historia| Edad de la periodización convencional de la historia occidental, comprendida entre el siglo V —con la caída del Imperio Romano de Occidente— y el XV —con el descubrimiento de América, la caída del Imperio Romano de Oriente, la invención de la imprenta y el fin de la Guerra de los Cien Años	średniowiecze	11.0
+fb2-15	0	ok	ok	fi-en	määrätä	#{asettaa|asettaa}# #{määräävä|määräävästi}# #{ohjeistaa|ohjeistaen}#	decree	11.0
+fb2-15	0	wrong	wrong	fi-fr	ääneen	käyttäen #{puhe|puhe}##{ääni|ääntä}# kuuluvasti	fort	3.5
+fb2-15	0	wrong	wrong	fi-ru	miehekäs	#{maskuliininen|maskuliininen}#, #{mies|miehelle}# tyypillinen	мужеподобный	10.0
+fb2-15	0	ok	ok	fr-de	pionnière	Femme	Pionier	2.5
+fb2-15	0	ok	ok	fr-en	caïque vautourin		Vulturine Parrot	10.0
+fb2-15	0	ok	ok	fr-en	entremetteur		pimp	10.0
+fb2-15	0	ok	ok	fr-es	pédalo		bicicleta acuática	10.0
+fb2-15	0	wrong	wrong	fr-es	sulfurique		sulfúreo	10.0
+fb2-15	0	ok	ok	fr-fi	allégresse		iloisuus	10.0
+fb2-15	0	ok	ok	fr-fi	piété	Attachement aux devoirs et aux pratiques de la religion	hurskaus	10.0
+fb2-15	0	ok	ok	fr-it	pacificateur		paciere	10.0
+fb2-15	1	ok	ok	fr-nl	verser		gieten	10.0
+fb2-15	0	ok	ok	fr-no	assassinat		mord	3.6
+fb2-15	0	ok	ok	it-es	intrecciare		trenzar	11.0
+fb2-15	0	ok	ok	ku-fr	alole		dédale	11.0
+fb2-15	0	ok	ok	ku-zh	îsawîtî		基督教	2.0
+fb2-15	0	ok	ok	nl-en	niettemin		yet	10.0
+fb2-15	1	ok	ok	nl-es	ruw	2. grof, onbesuisd	áspero	12.5
+fb2-15	0	ok	ok	nl-fr	vloeken	1. uitroepen van vloekwoorden, beledigende taal gebruiken	blasphémer	12.0
+fb2-15	0	ok	ok	pt-es	justo	apertado (principalmente em se falando de peças de roupa)	ajustado	2.5
+fb2-15	0	sense	sense	ru-id	взять	схватить, захватить, поднять с пола или снять с поверхности	bawa	2.5
+fb2-15	0	ok	ok	ru-tr	шепелявить		peltek konuşmak	11.0
+fb2-15	0	ok	ok	sv-de	säd	sädesvätska	Samen	11.0
+fb2-15	1	sense	sense	sv-en	avleda	bilda avledning	divert	12.5
+fb2-15	0	ok	ok	sv-fi	moskovit	invånare i (medeltida furstendömet) Moskva, Moskvariket, Ryssland	moskovalainen	12.5
+fb2-15	0	wrong	wrong	sv-it	avbilda		copiare	2.5
+fb2-15	0	ok	ok	sv-it	riva	riva hårt	grattugiare	10.0
+fb2-15	0	ok	ok	sv-ru	sedan	efter någonting	затем	8.7
+fb2-15	0	ok	ok	tr-fi	kasiyer		kassamyyjä	10.6
+fb2-15	0	ok	ok	tr-fr	değişmez		immuable	12.5
+fb2-15	0	ok	ok	zh-fr	懲罰		peine	5.0
+fb2-15	0	ok	ok	zh-la	太陽/翻譯		sol	7.0
+fb<2	0	ok	ok	ca-la	picada	Ferida	ictus	1.0
+fb<2	0	wrong	wrong	cs-fr	nepřístojný		assorti	1.0
+fb<2	0	ok	ok	cs-fr	polívka	tekutý pokrm	bouillon	1.0
+fb<2	0	ok	ok	da-sv	hige	ønske	längta	1.0
+fb<2	0	wrong	wrong	de-bg	entgegen	beschreibt eine Gegenrichtung: gegenan	до	1.0
+fb<2	0	wrong	wrong	de-en	Silbergeschirr	Geschirr aus Silber	silver cutlery	1.0
+fb<2	0	wrong	wrong	de-fr	übersiedeln	intransitiv, veraltet auch reflexiv: den Wohnsitz (dauerhaft oder nur vorübergehend) wechseln und sich an einem anderen Ort niederlassen.	inciter	1.0
+fb<2	0	wrong	wrong	de-it	packend	anhaltendes Interesse durch positive Emotionen erzeugend	commovente	0.0
+fb<2	0	wrong	wrong	de-sv	fladern	erzgebirgisch: kräftig werfen; sich schnell bewegen	affär	0.0
+fb<2	0	ok	ok	el-en	επιβλέπω		keep watch	1.0
+fb<2	0	wrong	wrong	en-bg	exploit	heroic or extraordinary deed	изпълнение	0.2
+fb<2	0	wrong	wrong	en-bg	insert	put in between or into	добавям	1.1
+fb<2	0	ok	ok	en-bg	unclean	ritually or ceremonially impure or unfit	нечист	1.0
+fb<2	0	wrong	wrong	en-cs	alignment	The process of adjusting a mechanism such that its parts are aligned; the condition of having its parts so adjusted.	zastavení	1.0
+fb<2	0	wrong	sense	en-cs	monopole	antenna	monopol	0.0
+fb<2	0	ok	ok	en-cs	passageway	covered walkway	průchod	1.1
+fb<2	0	wrong	wrong	en-de	impracticable	impassable	unbereitbar	0.0
+fb<2	0	wrong	wrong	en-de	one-liner	short joke	Zug	1.0
+fb<2	0	ok	ok	en-el	straw man	person of lesser importance	μαριονέτα	0.0
+fb<2	0	ok	ok	en-es	point of articulation	point of contact	punto de articulación	1.0
+fb<2	0	wrong	wrong	en-es	zany	ludicrously or incongruously comical	alienado	0.0
+fb<2	0	wrong	wrong	en-fi	story arc	narrative line within a fictional plot	kehykset	1.0
+fb<2	0	wrong	wrong	en-fi	transaction	finance: transfer of funds into, out of, or from an account	prosessi	1.0
+fb<2	0	wrong	wrong	en-id	incidental	occurring by chance	tiba-tiba	0.0
+fb<2	0	wrong	wrong	en-it	baby bump	noticeable abdominal swelling in a pregnant woman	panegirico	1.0
+fb<2	0	ok	ok	en-it	bustling	full of noisy activity	animato	0.0
+fb<2	0	ok	ok	en-nl	pry	to peer closely and curiously, especially at something closed or not public	begluren	1.0
+fb<2	0	wrong	wrong	en-pt	untie	to resolve	decidir	0.0
+fb<2	0	wrong	wrong	en-ru	goods wagon	railway wagon	вагон	0.0
+fb<2	0	wrong	wrong	en-ru	procrastinate	put off; delay something	вверх	1.0
+fb<2	0	wrong	wrong	en-ru	profusely	in great quantity or abundance; in a profuse manner	исключительный	0.0
+fb<2	0	ok	ok	en-ru	safeguard	something that serves as a guard or protection; a defense	защита	0.0
+fb<2	0	ok	ok	et-en	ööseks jääma	(Kellegi juures või kuskil) ööbima.	pass the night	1.0
+fb<2	0	sense	sense	fi-de	väännös	toisen kielen #{sana|sana}#, jonka kirjoitusasu tai ääntäminen on #{mukauttaa|mukautettu}# omaan kieleen	Kontorsion	1.0
+fb<2	0	wrong	wrong	fi-sv	motti	#{vihollisjoukko|vihollisjoukon}# #{saarto|saarto}#	gryt	1.0
+fb<2	0	wrong	wrong	fr-ca	minoritaire		minoria	0.0
+fb<2	0	ok	sense	fr-da	attendrir		blødgøres	1.0
+fb<2	0	wrong	wrong	fr-en	voisé		soft	0.0
+fb<2	0	ok	ok	fr-es	bye-bye		adiós	0.0
+fb<2	0	wrong	wrong	fr-fi	aveuglement		sokaiseva	1.0
+fb<2	0	ok	ok	fr-it	irrecevable		inaccettabile	0.0
+fb<2	0	ok	ok	it-la	imminente	minaccioso	minax	1.0
+fb<2	0	wrong	wrong	ja-de	いれる		anfangen	1.0
+fb<2	0	wrong	wrong	ku-fi	heqaniyet		aiheellisesti	1.0
+fb<2	0	unsure	unsure	ku-tr	xêr nedan		rahatsız etmek	1.0
+fb<2	0	ok	ok	nl-en	klad	1. vlek	stain	1.0
+fb<2	0	ok	ok	nl-es	inbinden	3. minder heftig tekeergaan	amainar	0.0
+fb<2	0	ok	ok	nl-es	vast	2. niet los te krijgen, muurvast	atascado	1.0
+fb<2	0	wrong	wrong	nl-fr	er	2. als locatief deel van een voornaamwoordelijk bijwoord vervangt het een persoonlijk voornaamwoord: het, ze	alors	1.0
+fb<2	0	ok	ok	nl-fr	oordeel	1. een mening, een opinie	avis	0.0
+fb<2	0	unsure	unsure	pl-la	augmentatyw	(językoznawstwo, językoznawczy) forma słowa wskazująca na większość, intensywność lub potęgę cechy wyrazu podstawowego	auctivus	1.0
+fb<2	0	wrong	wrong	pl-ru	aktorski	dotyczący aktorów lub aktorstwa	пьеса	0.0
+fb<2	0	ok	ok	pt-id	partida	uma sessão de jogo ou torneio	pertandingan	0.6
+fb<2	0	ok	ok	ru-en	спокуха		easy	1.1
+fb<2	0	wrong	wrong	ru-es	беспредметный		inconsistente	1.0
+fb<2	0	sense	sense	ru-fr	усмирить	заставить повиноваться, прекратить мятеж, бунт и т. п.	apprivoiser	1.0
+fb<2	0	wrong	wrong	ru-pl	клерикальный	связанный, соотносящийся по значению с существительными клерикализм, клерикал	biurowy	0.0
+fb<2	0	ok	ok	sv-da	flinga	tunt, platt, litet föremål	flage	1.1
+fb<2	0	ok	ok	sv-ga	ännu	hittills	go dtí seo	0.0
+fb<2	0	wrong	wrong	zh-tr	靶心	標靶的中心點	göz yumurta	1.0
+g15-30/1	0	ok	ok	ca-de	glucèmia		Blutzucker	20.0
+g15-30/1	0	ok	ok	ca-fr	xerrac	Serra amb mànec	scie égoïne	20.0
+g15-30/1	0	sense	sense	cs-de	manžel	sezdaný pár	Gatte	22.9
+g15-30/1	0	ok	ok	cs-en	marmeláda	sladká směs	marmalade	20.0
+g15-30/1	0	ok	ok	cs-en	sprint	jiný závod	dash	20.0
+g15-30/1	0	ok	ok	cs-fr	tenista	hráč tenisu	joueur de tennis	22.5
+g15-30/1	0	ok	ok	cs-sv	barevný	mající různé barvy	färgglad	20.0
+g15-30/1	0	ok	ok	cs-zh	buňka	základní stavební jednotka organismů	细胞	20.0
+g15-30/1	0	ok	ok	de-cs	Schufterei	anstrengendes Arbeiten	makačka	20.0
+g15-30/1	1	sense	sense	de-el	Erde	Physik, Elektronik: eine leitende Verbindung zur Erde [2]	γη	20.0
+g15-30/1	0	sense	sense	de-en	Taille	Steuerwesen historisch: in England und Frankreich erhobene Vasallensteuer	midriff	20.0
+g15-30/1	0	ok	ok	de-es	Blumenbeet	Gartenbau: ein mit Blumen bepflanztes Beet	parterre	15.0
+g15-30/1	0	ok	ok	de-es	Freudenhaus	Gebäude, in welchem sexuelle Dienstleistungen gegen Bezahlung angeboten werden	prostíbulo	22.8
+g15-30/1	1	sense	sense	de-es	surfen	Hilfsverb haben und sein: auf einem Surfbrett, das mit einem Segel ausgerüstet ist, stehend segeln; Windsurfing betreiben	navegar	21.0
+g15-30/1	0	ok	ok	de-fr	Himmelfahrt	das In-den-Himmel-Kommen	ascension	21.0
+g15-30/1	1	ok	ok	de-fr	verbrennen	intransitiv, Hilfsverb sein: durch Feuer zerstört werden	brûler	22.5
+g15-30/1	0	ok	ok	de-ga	Bakterie	Biologie: sich teilendes, einzelliges, prokaryotisches Lebewesen ohne Zellkern	baictéar	22.5
+g15-30/1	0	ok	ok	de-it	Schneeballschlacht	eine spielerische Rauferei im Schnee, bei der man sich gegenseitig mit Schneebällen bewirft	lotta di palle di neve	20.0
+g15-30/1	0	ok	ok	de-pl	Bezahlung	die Handlung, etwas zu bezahlen	zapłata	15.0
+g15-30/1	1	ok	sense	de-pt	riechen	intransitiv: unangenehmen Geruch verbreiten	cheirar	21.0
+g15-30/1	0	ok	ok	de-sv	Cyberspace	simulierte virtuelle Umgebung, die Benutzer betreten können	cyberrymd	20.0
+g15-30/1	0	sense	sense	en-cs	case	law: lawsuit	pád	20.0
+g15-30/1	0	ok	ok	en-cs	click	intransitive: click the left button of a mouse	klikat	20.0
+g15-30/1	1	sense	sense	en-de	act	display of behaviour	Handlung	22.5
+g15-30/1	1	ok	ok	en-es	combustion	similar process where two chemicals are combined	combustión	21.0
+g15-30/1	1	sense	sense	en-es	ring	group of people (for illicit purposes)	anillo	20.0
+g15-30/1	0	ok	ok	en-fi	nozzle	inlet or outlet pipe	suutin	20.0
+g15-30/1	0	ok	ok	en-fi	plantation	large farm	plantaasi	20.0
+g15-30/1	0	ok	sense	en-fr	pool	supply of resources	cagnotte	20.0
+g15-30/1	0	ok	ok	en-nl	unfold	To undo a folding	ontplooien	20.0
+g15-30/1	0	ok	ok	en-no	bull	adult male animal	tyr	20.0
+g15-30/1	0	ok	ok	es-pl	evaluar	Examinar algo y establecer, determinar, estimar o señalar su valor, rendimiento, tamaño, impacto, progreso, importancia, méritos, etc.	oceniać	20.3
+g15-30/1	0	ok	ok	es-ru	cagar		какать	20.0
+g15-30/1	0	ok	ok	et-bg	ike	Härgade etterakendamisel kasutatav veopuu.	ярем	21.0
+g15-30/1	0	ok	ok	fi-ca	aarnikotka	#{taruolento|taruolento}#, jolla on #{leijona|leijonan}# ruumis, #{kotka|kotkan}# pää ja etujalat sekä kohollaan oleva #{siipi|siipi}# (joskus siivet) ja päässä #{korva|korvat}#	griu	22.5
+g15-30/1	0	ok	ok	fr-de	phonogramme		Phonogramm	20.0
+g15-30/1	1	sense	sense	fr-id	caractère	Empreinte, marque, figure tracée sur une surface quelconque avec une plume, un burin, un ciseau ou de toute autre manière, et à laquelle on attribue une signification. Note : Se dit particulièrement des lettres et autres figures dont on se sert dans l’écriture ou dans l’impression	watak	20.0
+g15-30/1	0	ok	ok	fr-id	magnétisme	(Magnétisme) Partie de la physique qui regroupe les propriétés des aimants et des champs magnétiques	magnetisme	20.0
+g15-30/1	0	ok	ok	fr-ja	disparaître		きえる	20.0
+g15-30/1	0	ok	ok	fr-nl	Sophocle		Sophocles	20.0
+g15-30/1	0	ok	ok	fr-ru	fève		боб садовый	20.0
+g15-30/1	0	ok	ok	fr-zh	chinois traditionnel		繁體中文	20.0
+g15-30/1	0	sense	sense	it-de	macchinista	marina	Lokomotivführer	20.0
+g15-30/1	0	ok	ok	ku-pt	mû		cabelo	16.5
+g15-30/1	1	sense	sense	nl-fr	mast	5. varkensvoer	mât	20.0
+g15-30/1	0	ok	ok	nl-fr	paardenstaart	2. haardracht	queue-de-cheval	20.0
+g15-30/1	0	ok	ok	nl-fr	slagroom		crème chantilly	21.0
+g15-30/1	0	ok	ok	no-el	milt	organ som bryter ned røde blodceller	σπλήνας	20.0
+g15-30/1	0	ok	ok	pl-it	okiennica	rozchylane na boki zamknięcie okna w postaci skrzydła, służące do zabezpieczania lub zacieniania okna od zewnątrz;	scuro	21.0
+g15-30/1	0	ok	ok	pl-it	pośmiewisko	obiekt kpin i szyderstw	zimbello	20.0
+g15-30/1	0	ok	ok	pl-nl	powierzchnia	określony obszar, o ograniczonych rozmiarach	oppervlak	21.0
+g15-30/1	0	ok	ok	pt-de	míope		myop	22.5
+g15-30/1	0	ok	ok	pt-de	vigilância		Wachsamkeit	22.0
+g15-30/1	0	ok	ok	pt-et	quente		kuum	21.6
+g15-30/1	0	sense	sense	pt-fr	projeção	previsão, prognóstico	saillie	20.0
+g15-30/1	0	ok	ok	ru-de	подмастерье	помощник мастера-ремесленника, выполняющий несложную работу	Lehrling	21.0
+g15-30/1	0	ok	wrong	ru-en	выполнять	осуществлять	achieve	20.0
+g15-30/1	0	wrong	ok	ru-en	принуждение		enforcement	21.0
+g15-30/1	0	sense	sense	sv-de	junta	sammankomst av en mindre grupp människor, förening, sällskap	Junta	20.0
+g15-30/1	0	ok	ok	sv-pt	fart	1.+2. hastighet	rapidez	22.5
+g15-30/2+	0	ok	ok	bg-pl	плувам		płynąć	22.5
+g15-30/2+	0	ok	ok	ca-cs	esforç		námaha	21.0
+g15-30/2+	0	ok	ok	ca-de	concloure		schließen	20.0
+g15-30/2+	1	sense	sense	ca-fi	xinès	Individu	kiina	20.0
+g15-30/2+	0	ok	ok	ca-it	mapa		mappa	21.8
+g15-30/2+	0	ok	ok	ca-la	malson		incubō	20.0
+g15-30/2+	0	ok	ok	ca-ru	estil		манера	20.0
+g15-30/2+	0	ok	sense	ca-zh	creu	Símbol format per dues línies	十字架	20.0
+g15-30/2+	0	ok	ok	da-nl	afsky		afkeer	22.5
+g15-30/2+	0	ok	ok	de-cs	Hügel	Erhebung auf der Erdoberfläche unter etwa 300 Meter Höhe, meist von gerundeter Form	pahorek	22.5
+g15-30/2+	0	ok	ok	de-en	Poliklinik	Krankenhaus, das in der Regel nur ambulante Untersuchung und Behandlung anbietet	policlinic	20.0
+g15-30/2+	0	sense	sense	de-en	Taille	Steuerwesen historisch: in England und Frankreich erhobene Vasallensteuer	waistline	20.0
+g15-30/2+	1	sense	sense	de-en	übertreiben	intransitiv: zu viel einer Sache tun	overstate	21.0
+g15-30/2+	0	ok	ok	de-fi	Ideologie	eine Anschauung, oft auch Weltanschauung, eine bestimmte Meinung, ein Ergebnis eines Diskurses, eine Idee; eine Denkweise über Mensch und Gesellschaft, die zu bestimmten Zielen, Ergebnissen führen und diese unterstützen soll, eine politische und soziale Theorie, ein System von Anschauungen, Begriffen und anderen ideellen Komponenten, welches einen gesellschaftlichen Standpunkt darstellt	aate	20.0
+g15-30/2+	0	ok	ok	de-fr	zu Mittag essen	das Mittagessen zu sich nehmen	dîner	22.5
+g15-30/2+	0	sense	sense	de-id	träumen	intransitiv: im Schlaf einen Traum haben	memimpikan	20.0
+g15-30/2+	0	ok	ok	de-nl	Atem	der aus den Lungen abgegebene Luftstrom, hauptsächlich Stickstoff, Sauerstoff, Kohlendioxid und Wasserdampf	asem	21.0
+g15-30/2+	0	unsure	ok	de-pt	Port-au-Prince	Hauptstadt von Haiti	Porto do Príncipe	20.0
+g15-30/2+	0	ok	ok	el-la	Γενεύη		Genāva	20.0
+g15-30/2+	1	wrong	wrong	en-de	shoe	to put horseshoes on a horse	Schuh	20.0
+g15-30/2+	0	wrong	sense	en-fr	act	formal record of something done	pièce	20.0
+g15-30/2+	0	sense	sense	en-fr	period	interval of time	règles	20.0
+g15-30/2+	0	ok	ok	en-la	trumpet	brass instrument	tuba	20.0
+g15-30/2+	0	wrong	wrong	es-en	cabeza		caput	20.0
+g15-30/2+	0	ok	ok	es-ja	lago	Geografía| Cuerpo de agua, generalmente dulce, de tamaño considerable, que se encuentra separado del mar.	みずうみ	20.0
+g15-30/2+	0	ok	ok	es-sv	Sirio		Hundstjärnan	20.0
+g15-30/2+	0	ok	ok	fi-en	apostoli	Raamatussa mainittu Jeesuksen #{opetuslapsi|opetuslapsi}#	Apostle	21.0
+g15-30/2+	0	ok	ok	fi-en	kyläpöllönen	#{pöllöset|Pöllösten }# suvun #{pöllölintu|pöllölintu}#, . Aikaisempi nimitys #{kääpiösarvipöllö|kääpiösarvipöllö}#	Eurasian scops owl	20.0
+g15-30/2+	0	ok	wrong	fi-fr	pakkanen	säätila, jossa #{lämpötila|lämpötila}# on veden jäätymispisteen alapuolella	froid	22.1
+g15-30/2+	0	wrong	wrong	fi-la	niska	#{kaula|kaulan}# takaosa; #{ruumiinosa|ruumiinosa}# selkäpuolella #{pää|pään}# ja #{vartalo|vartalon}# välillä	collum	20.0
+g15-30/2+	0	ok	ok	fi-nl	omistaja	#{henkilö|henkilö}# tai muu #{taho|taho}#, joka #{omistaa|omistaa}# jotakin, #{omistusoikeus|omistusoikeuden}# #{haltija|haltija}#	eigenares	20.0
+g15-30/2+	0	wrong	wrong	fr-cs	loin	Se trouvant à une grande distance	zdaleka	20.0
+g15-30/2+	0	wrong	wrong	fr-de	désert		menschenleer	20.0
+g15-30/2+	0	ok	ok	fr-es	sincérité		franqueza	20.6
+g15-30/2+	0	ok	ok	fr-fi	porte-parole		tiedottaja	20.0
+g15-30/2+	0	ok	ok	fr-it	cône	Botanique	strobilo	24.0
+g15-30/2+	0	sense	sense	fr-ja	russe	Relatif à la Russie, à ses habitants	ロシア人	22.5
+g15-30/2+	1	ok	ok	fr-nl	colonie	Population installée loin de son lieu d’origine pour y prospérer, et qui maintient des liens privilégiés avec la métropole	nederzetting	20.0
+g15-30/2+	0	ok	ok	fr-pt	papillon	Nage	estilo borboleta	20.0
+g15-30/2+	0	ok	ok	it-fi	architettura		rakennustaide	20.0
+g15-30/2+	0	ok	ok	lt-en	Nyderlandai	Nyderlandai	Holland	27.5
+g15-30/2+	0	sense	sense	lt-ru	taip	lt	так	22.0
+g15-30/2+	0	ok	ok	nl-it	volgend	1. dat later komt	prossimo	23.0
+g15-30/2+	0	wrong	ok	nl-sv	Mexico	1. een land in Amerika, officieel de Verenigde Mexicaanse Staten grenzend aan de Verenigde Staten, Belize en Guatemala, de Grote Oceaan en de Golf van Mexico	Mexico	21.0
+g15-30/2+	1	sense	sense	nl-sv	Russisch	1. een Slavische taal die gesproken wordt in Rusland	rysk	26.5
+g15-30/2+	0	ok	ok	pl-cs	brezent	gruba, nieprzemakalna tkanina, używana do wyrobu namiotów, plandek, plecaków itp.;	plachtovina	20.0
+g15-30/2+	0	ok	ok	pl-de	plastik	(potocznie, potoczny) tworzywo sztuczne	Plast	21.6
+g15-30/2+	0	ok	ok	pl-el	Charków	(geografia, geograficzny) miasto w północno-wschodniej części Ukrainy;	Χάρκοβ	20.0
+g15-30/2+	0	wrong	wrong	pl-en	udo	(anatomia, anatomiczny) część nogi pomiędzy kolanem a biodrem;	femur	20.0
+g15-30/2+	0	ok	ok	pl-la	wolny	mogący postępować zgodnie z własną wolą	libera	21.0
+g15-30/2+	1	wrong	sense	pl-sv	chorwacki	(językoznawstwo, językoznawczy) jedna z czterech uregulowanych odmian języka serbsko-chorwackiego, ze statusem języka urzędowego w Chorwacji i BiH;	kroatisk	20.0
+g15-30/2+	0	ok	sense	pt-de	siciliano	a língua desse povo	sizilianisch	21.0
+g15-30/2+	0	ok	ok	pt-es	experiência	algo que se viveu, que se vivenciou	vivencia	20.0
+g15-30/2+	0	ok	ok	pt-sv	lactose		mjölksocker	21.0
+g15-30/2+	0	ok	ok	pt-sv	protoindo-europeu	língua hipotética	protoindoeuropeiska	20.0
+g15-30/2+	0	ok	ok	ru-de	покупать		einkaufen	20.0
+g15-30/2+	0	sense	sense	ru-en	дар	подарок	talent	22.0
+g15-30/2+	0	sense	sense	sv-fr	häst	hästdjur	cavalier	23.5
+g15-30/2+	0	ok	ok	sv-ru	absorption	uppsugning	поглощение	20.0
+g15-30/2+	0	ok	ok	tr-ga	ev		baile	22.0
+g30+/1	1	ok	ok	ca-de	baix	De mida inferior	niedrig	43.0
+g30+/1	0	sense	sense	ca-et	camp	Esports: meitat d'un camp de joc	põld	30.0
+g30+/1	0	ok	ok	ca-ja	guix	Barreta per a escriure a la pissarra	チョーク	32.5
+g30+/1	0	ok	ok	da-it	misteldrossel		tordela	32.0
+g30+/1	0	ok	ok	da-nl	dampskib		stoomboot	30.0
+g30+/1	1	ok	ok	de-cs	Mond	ursprünglich: der die Erde umkreisende Mond, der Erdmond, natürlicher Satellit, Trabant der Erde	měsíc	52.9
+g30+/1	1	sense	sense	de-en	Bedeutung	Relevanz einer Information, Handlung oder Sache	meaning	56.0
+g30+/1	0	ok	ok	de-en	Endemie	Medizin: gehäuftes Auftreten einer Krankheit, das regional begrenzt, aber zeitlich unbegrenzt ist	endemic	31.0
+g30+/1	0	ok	ok	de-en	Treue	Beibehaltung einer Lebenseinstellung oder eines Zustandes	fidelity	64.5
+g30+/1	0	ok	ok	de-fr	irakisch	den Irak, die Iraker betreffend, zum Irak gehörend	iraquien	30.0
+g30+/1	0	ok	ok	de-la	Hütte	Architektur: "kleines und bautechnisch einfaches Gebäude, das häufig von den späteren Nutzern in Eigenarbeit aus lokal verfügbaren, möglicherweise auch vergänglichen oder losen zusammengefügten Materialien errichtet wird"	casa	32.5
+g30+/1	1	ok	sense	de-tr	Gesetz	Regel, die durch Beobachtung und empirische Verallgemeinerung entstanden ist	kanun	32.5
+g30+/1	1	sense	sense	de-tr	Kunst	die Fähigkeit, eine bestimmte Tätigkeit sachgerecht auszuführen	sanat	40.6
+g30+/1	1	sense	sense	el-fi	πρίγκιπας	τίτλος ευγενείας και ονομασία του ανώτατου άρχοντα ενός κρατιδίου (πριγκιπάτου)	prinssi	31.0
+g30+/1	0	ok	ok	el-fr	γατόψαρο		silure	30.0
+g30+/1	1	sense	sense	en-bg	curve	gentle bend	крива	40.0
+g30+/1	0	ok	ok	en-fr	acquit	to declare or find innocent or not guilty	acquitter	43.5
+g30+/1	1	sense	sense	en-fr	duck	female duck	canard	65.0
+g30+/1	1	wrong	wrong	en-fr	outside	on the outside of	dehors	42.5
+g30+/1	0	ok	ok	en-ga	Azerbaijan	country in the Caucasus	Asarbaiseáin	60.0
+g30+/1	0	ok	ok	en-la	youth	quality or state of being young	adulescentia	31.1
+g30+/1	0	ok	ok	en-pl	deposit	money placed in an account	lokata	30.0
+g30+/1	1	sense	ok	en-ru	word	the word of God	слово	32.2
+g30+/1	0	ok	ok	es-el	molino		μύλος	90.0
+g30+/1	0	ok	ok	es-el	platino		πλατίνα	61.0
+g30+/1	0	ok	ok	es-fr	carterista	Ladrón especializado en hurtar sin violencia carteras y dinero de los bolsillos o bolsos.	pickpocket	33.5
+g30+/1	0	ok	ok	es-fr	cualitativo	Relacionado con la cualidad o perteneciente a ella.	qualitatif	30.0
+g30+/1	0	ok	ok	et-fi	juuksed	Inimese peas kasvavad karvad.	tukka	43.0
+g30+/1	0	ok	ok	fi-cs	hymyillä	laittaa kasvonsa #{hymy|hymyyn}# vetämällä suutaan tai suupieliään; pitää hymyä kasvoillaan; olla hymyssäsuin, hymyssä huulin, hymyssä silmin; olla hymyn virneessä	usmívat se	30.0
+g30+/1	0	ok	ok	fr-ca	allô	Ouverture de conversation téléphonique	hola	32.5
+g30+/1	0	ok	ok	fr-el	blanc	blanc (sens général)	άσπρος	92.5
+g30+/1	0	ok	ok	fr-fi	trot		ravi	31.0
+g30+/1	0	ok	ok	fr-ru	emballer	Mettre en balle des objets en vue du transport	упаковывать	30.0
+g30+/1	0	ok	ok	fr-sv	carême	(Christianisme) Temps d’abstinence et de jeûne qui comprend quarante-six jours entre le mardi gras et le jour de Pâques, et pendant lequel un certain nombre de jeûnes, d’abstinences et d’autres privations sont ordonnées par l’Église	påskfastan	30.0
+g30+/1	0	ok	ok	fr-zh	gingembre		姜	30.0
+g30+/1	0	ok	ok	it-en	pialla	strumenti di falegnameria	plane	30.0
+g30+/1	0	ok	ok	ja-en	魔法		witchcraft	33.0
+g30+/1	0	ok	ok	ja-es	ベリーズ		Belice	87.0
+g30+/1	0	ok	ok	ja-ga	アメリカ合衆国	北米にある国の名前	Stáit Aontaithe Mheiriceá	38.9
+g30+/1	0	ok	ok	ja-no	燃料	光・熱・動力などを得るため燃焼させる材料。	brensel	32.0
+g30+/1	0	ok	ok	nl-cs	Pools	1. een taal die in Polen gesproken wordt	polština	80.0
+g30+/1	1	sense	sense	no-es	frukt	Verknad, godt resultat	fruta	33.0
+g30+/1	0	ok	ok	pl-de	aceton	(chemia, chemiczny) związek organiczny, najprostszy przedstawiciel grupy ketonów o wzorze C3H6O, bezbarwna, łatwopalna i toksyczna ciecz o ostrym zapachu, wykorzystywany w syntezie chemicznej i jako rozpuszczalnik;	Aceton	41.0
+g30+/1	0	ok	ok	pl-el	Stany Zjednoczone Ameryki	(geografia, geograficzny) (politologia, polityka, politologiczny, polityczny) państwo w Ameryce Północnej ze stolicą w Waszyngtonie;	Ηνωμένες Πολιτείες της Αμερικής	33.5
+g30+/1	0	ok	ok	pl-el	niedopałek	niedopalona pozostałość papierosa lub innego przedmiotu	αποτσίγαρο	33.5
+g30+/1	1	ok	ok	pl-en	mały	występujący w niewielkiej ilości lub liczbie (zwykle z domyślną cechą)	little	32.2
+g30+/1	0	ok	ok	pl-fr	Bośniak	mieszkaniec Bośni, obywatel Bośni i Hercegowiny	Bosnien	43.5
+g30+/1	0	ok	ok	pl-it	dobry wieczór	uprzejme powitanie używane wieczorem	buona sera	61.0
+g30+/1	0	ok	ok	pl-ja	okrutny	nie znający litości, nieludzki, charakteryzujący się okrucieństwem	残酷	30.0
+g30+/1	0	ok	ok	pt-sv	catarata	patologia dos olhos que consiste na opacidade parcial ou total do cristalino ou de sua cápsula	katarakt	33.0
+g30+/1	0	sense	sense	ru-en	жертва	человек, пострадавший или погибший от чего-либо	sacrifice	40.0
+g30+/1	0	ok	ok	ru-ga	полночь	середина ночи, 0 часов 0 минут	meán oíche	30.0
+g30+/1	0	ok	ok	sv-de	höstack	stack av hö	Heuschober	40.0
+g30+/1	0	ok	ok	sv-fr	huggorm	art	vipère	53.5
+g30+/1	0	ok	ok	sv-id	ven	(anatomi) blodkärl som för blodet tillbaka till hjärtat	pembuluh balik	30.0
+g30+/1	0	ok	ok	sv-la	fråga	begäran om information	quaestio	52.5
+g30+/1	1	sense	sense	sv-pt	barn	avkomling	criança	73.0
+g30+/1	0	ok	ok	tr-cs	buzdolabı		chladnička	44.6
+g30+/1	0	ok	ok	tr-es	yaşlı		viejo	35.0
+g30+/1	0	ok	ok	tr-fi	mürekkep balığı		seepia	32.5
+g30+/2+	1	wrong	wrong	ca-cs	francès	Llengua originària de França	francouzský	33.0
+g30+/2+	0	ok	ok	ca-la	França	Estat europeu	Francia	101.0
+g30+/2+	1	wrong	wrong	ca-la	fred	Sensació experimentada en baixar la temperatura	frigidus	40.0
+g30+/2+	0	ok	ok	cs-de	trolejbus	silniční elektrické vozidlo	Trolleybus	30.0
+g30+/2+	0	ok	ok	da-de	august		Ernting	33.5
+g30+/2+	0	ok	ok	da-en	kande		jug	31.0
+g30+/2+	0	ok	ok	da-it	urfugl		gallo forcello	31.0
+g30+/2+	0	ok	ok	da-pt	hurtig		veloz	40.0
+g30+/2+	0	ok	ok	de-el	Insel	Geografie: vollständig von Wasser umgebenes Stück Land, das nicht als Kontinent gilt	νήσος	70.0
+g30+/2+	1	sense	ok	de-en	jeder	ein Einzelner (eine Einzelne, ein Einzelnes) einer Gruppe je für sich	every	30.0
+g30+/2+	0	ok	ok	de-es	Apotheker	Fachmann für Arzneimittel; typischerweise Inhaber oder auch Angestellter einer Apotheke	boticario	35.0
+g30+/2+	1	ok	sense	de-fi	Mutter	weiblicher Elternteil, der seine Kinder aufzieht und versorgt; Frau, welche ein oder mehrere Kinder geboren hat	emo	30.0
+g30+/2+	0	ok	ok	de-ja	Brille	vor den Augen getragenes Gestell mit Bügeln und zwei geschliffenen oder gefärbten als Sehhilfe oder dem Augenschutz dienenden Gläsern	めがね	30.0
+g30+/2+	0	ok	ok	de-pl	Brustwarze	kreisförmige Erhebung auf der Brust, die sich in Form und Farbe von der umgebenden Haut abhebt	brodawka sutkowa	48.1
+g30+/2+	1	sense	sense	de-ru	Eis	kurz für: Speiseeis, eine gefrorene Süßspeise	лёд	30.0
+g30+/2+	0	ok	ok	de-ru	Homosexualität	sexuelles Interesse für das gleiche Geschlecht	гомосексуализм	40.0
+g30+/2+	0	ok	sense	el-fr	αβοκάντο		avocatier	34.0
+g30+/2+	0	ok	ok	el-ja	δέντρο		樹木	35.0
+g30+/2+	0	ok	ok	el-pl	κορίτσι		dziewczynka	31.0
+g30+/2+	0	ok	ok	en-da	beer	alcoholic drink made of malt	bajer	41.0
+g30+/2+	1	sense	sense	en-es	cell	small group of people forming part of a larger organization	celda	40.0
+g30+/2+	0	ok	ok	en-es	hood	covering for the head attached to a larger garment such as a jacket or cloak	capuchón	30.0
+g30+/2+	1	sense	sense	en-ru	bench	sports: where players sit when not playing	лавка	40.0
+g30+/2+	1	sense	sense	en-sv	knot	nautical unit of speed	knut	45.6
+g30+/2+	0	ok	ok	es-cs	hacha		sekyra	70.6
+g30+/2+	0	ok	ok	es-it	anunciar		annunciare	30.0
+g30+/2+	0	ok	ok	es-sv	esfera		kula	40.0
+g30+/2+	0	ok	ok	et-es	poiss	Meessoost laps.	muchacho	54.0
+g30+/2+	0	ok	ok	et-fr	kalkun		dinde	32.0
+g30+/2+	0	ok	ok	et-id	kuld	Keemiline element järjenumbriga 79, kollane väärismetall.	mas	40.0
+g30+/2+	0	ok	ok	fi-en	lahna	#{särkikalat|särkikalojen}# heimon sivuilta litistynyt korkearakenteinen makean veden ja murtoveden #{kala|kala}# ()	carp bream	40.0
+g30+/2+	0	ok	ok	fi-en	lumikko	#{kärpät|kärppien}# sukuun kuuluva #{näätäeläimet|näätäeläinten}# laji , josta elää Suomessa kaksi kokonsa ja ulkonäkönsä puolesta toisistaan eroavaa #{alalaji|alalajia}#	least weasel	31.1
+g30+/2+	0	ok	ok	fi-tr	artikkeli	monissa #{kieli|kielissä}# #{nomini|nominin}#, monesti vain substantiivin, yhteydessä oleva pikku #{sana|sana}#, josta selviää, onko nomini epämääräisessä vai määräisessä muodossa sekä nominin mahdollinen #{suku|suku}#	artikel	30.0
+g30+/2+	1	ok	ok	fr-de	erreur	Faute, méprise	Irrtum	39.5
+g30+/2+	0	ok	ok	fr-ru	chaleur	Qualité de ce qui est chaud	жара	32.5
+g30+/2+	0	ok	ok	fr-sv	contrebasse	Instrument à cordes	basfiol	50.0
+g30+/2+	0	ok	ok	fr-zh	chercher	Se donner du mouvement, du soin ou de la peine pour trouver quelqu’un ou quelque chose	搜索	30.0
+g30+/2+	0	ok	ok	it-ja	uccello	(zoologia), (ornitologia) volatile	とり	40.0
+g30+/2+	0	ok	ok	lt-cs	daiktavardis	kalbos dalis	substantivum	40.0
+g30+/2+	0	wrong	wrong	lt-da	chloras	lt	chlor	30.0
+g30+/2+	0	ok	ok	lt-fr	priežastis	lt	raison	32.5
+g30+/2+	0	wrong	wrong	nl-el	neon	1. een chemisch element en een kleurloos edelgas	νέο	30.0
+g30+/2+	0	ok	ok	nl-fr	worst	1. een toegebonden eind darm of vlies dat gevuld is met vleeswaar	saucisson	42.5
+g30+/2+	0	ok	ok	nl-sv	kaars	1. een staaf of klomp van brandbaar materiaal met een lont	stearinljus	40.0
+g30+/2+	0	ok	ok	pl-zh	napój	(spożywczy) (kulinaria, kulinarny, kulinarnie) płyn przeznaczony do picia;	飲料	40.0
+g30+/2+	0	ok	ok	pt-nl	apetite	vontade de comer	appetijt	40.0
+g30+/2+	0	ok	ok	pt-tr	literatura		literatür	51.0
+g30+/2+	1	ok	ok	ru-es	карта	чертёж, план	carta	32.5
+g30+/2+	0	ok	ok	ru-id	яйцо	вместилище, в котором образуется и развивается зародыш птиц, пресмыкающихся и клоачных; совокупность белка и желтка в оболочке (обычно овальной формы в твёрдой и хрупкой скорлупе)	telor	30.0
+g30+/2+	0	sense	wrong	ru-it	нос	часть лица; орган обоняния	muso	32.1
+g30+/2+	0	ok	ok	ru-nl	глаз	орган зрения	kijker	30.0
+g30+/2+	0	sense	sense	sv-da	syster	syskon	nonne	31.0
+g30+/2+	0	ok	ok	sv-fi	brunbjörn	Ursos arctos	ruskeakarhu	40.0
+g30+/2+	0	ok	ok	sv-it	råd	instruktion, rekommendation	suggerimento	30.0
+g30+/2+	0	ok	ok	sv-ja	kanel	krydda	肉桂	30.0
+g30+/2+	0	ok	ok	sv-nl	höst	årstid mellan sommar och vinter	najaar	70.0
+g30+/2+	0	wrong	wrong	sv-pt	syster	syskon	soror	50.0
+g30+/2+	0	ok	ok	tr-fr	motosiklet		moto	64.0
+g30+/2+	0	ok	ok	tr-pt	baykuş		bufo	40.0
+g30+/2+	0	ok	ok	zh-de	彗星	天體	Schweifstern	32.0
+hit	1	ok	ok	ca-de	Eslovàquia	República Eslovaca	Slowakei	51.0
+hit	1	ok	ok	cs-it	uplynulý	minulý	passato	10.0
+hit	1	ok	ok	cs-ru	dráp	ostrý výrůstek z rohoviny na konci prstů živočichů	коготь	21.0
+hit	1	ok	ok	da-el	biografi		βιογραφία	52.0
+hit	1	ok	ok	da-fi	kakao	drik	kaakao	64.5
+hit	1	ok	ok	de-ca	trinken	orale Aufnahme einer Flüssigkeit	beure	102.5
+hit	1	ok	ok	de-fi	Vakuum	Technik: (fast) luftleerer Raum	tyhjiö	40.0
+hit	1	ok	ok	de-fr	Kakao	mit Kakao [2] hergestelltes Getränk	cacao	53.5
+hit	1	ok	ok	de-fr	Sievert	Maßeinheit der Äquivalentdosis, entspricht einem Joule pro Kilogramm	sievert	20.0
+hit	1	ok	ok	en-bg	deadly nightshade	deadly nightshade; Atropa belladonna	беладона	12.5
+hit	1	ok	ok	en-ca	outdoor	situated in the open air	a l'aire lliure	0.0
+hit	1	ok	ok	en-da	fatherly	characteristic of what is considered the ideal behaviour pertaining to fatherhood	faderlig	0.0
+hit	1	ok	ok	en-de	cone	anything shaped like a cone	Konus	20.0
+hit	1	ok	ok	en-it	bored	suffering from boredom	annoiato	11.0
+hit	1	ok	ok	en-it	foreword	an introductory section	prefazione	15.6
+hit	1	sense	sense	en-pl	vegetable	a person whose brain has been damaged	warzywo	22.5
+hit	1	ok	ok	en-ru	lurid	ghastly, pale or wan in appearance	бледный	0.0
+hit	1	ok	ok	es-el	agilidad	La capacidad o cualidad de ser ágil (veloz, de movimiento fácil y suelto), ya sea física o mentalmente.	ευκινησία	10.0
+hit	1	ok	ok	fi-de	aavikoituminen	#{aavikko|aavikoksi}# muuttuminen ja siihen suuntaan kehittyminen	Desertifikation	21.0
+hit	1	ok	ok	fi-en	Joulusaari	#{Australia|Australian}# hallinnossa oleva #{saari|saari}# #{Intian valtameri|Intian valtameressä}#	Christmas Island	40.0
+hit	1	ok	ok	fi-it	hyvästi	#{jäähyväiset|jäähyväiset}#	addio	1.1
+hit	1	ok	ok	fr-nl	grange		schuur	27.5
+hit	1	ok	ok	fr-nl	mot de passe	(Informatique) Code alphanumérique ou phrase, moyen d’authentification, qu’il faut donner pour accéder dans un endroit protégé ou pour utiliser une ressource ou un service dont l’accès est limité et protégé	wachtwoord	31.1
+hit	1	ok	ok	ja-no	いわ		klippe	4.0
+hit	1	ok	ok	ku-lt	çem		upė	60.2
+hit	1	ok	ok	ku-nl	pûnijîn		denken	7.0
+hit	1	ok	ok	nl-de	honderdduizend	1. het getal 100.000, een tiende deel van een miljoen	einhunderttausend	2.5
+hit	1	ok	ok	nl-fr	nieuw	5. in originele staat	nouveau	91.0
+hit	1	ok	ok	nl-ja	taalklank	1.	音素	2.0
+hit	1	ok	ok	pl-ru	jeden za drugim	pojedynczo i bez przerw	один за другим	3.5
+hit	1	ok	ok	pt-da	paquife	(Heráldica) folhagem ornamental que sai do elmo e se estende pelo escudo	hjelmklæde	10.0
+hit	1	wrong	ok	pt-it	alvéola		ballerina bianca	11.0
+hit	1	ok	ok	pt-ru	corvo	(ornitologia) pássaro de bico e plumagem pretos	ворон	30.0
+hit	1	ok	ok	ru-no	Пафос		Pafos	10.0
+hit	1	ok	ok	sv-de	omloppsbana	den väg eller bana ett föremål färdas utmed i samband med omlopp kring ett annat föremål	Umlaufbahn	22.5
+hit	1	ok	ok	sv-ga	Egypten		Éigipt	70.0
+hit	1	ok	ok	sv-no	Ukraina		Ukraina	70.0
+hit	1	ok	ok	tr-fr	bahar		printemps	18.6
+hit	1	ok	ok	zh-cs	爪哇	印度尼西亞島嶼名	Jáva	2.0
+hit	1	ok	ok	zh-en	簽證	入境許可	visa	11.0

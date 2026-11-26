@@ -37,11 +37,12 @@ wdweb: ${ALL_WDWEB_PAIRS} ${ALL_WDWEB_LANGS} dictionaries/wdweb/wikdict.sqlite3
 test:
 	uv run -m unittest discover -s src
 
-# On-demand: measure the translation-scoring model (held-out precision/recall).
+# On-demand: measure the translation-scoring model (src/heldout.py).
 # Not a build gate; reads the built dictionaries/infer.sqlite3. Deliberately no
 # prerequisite: a stale infer.sqlite3 would be rebuilt, and that recipe starts with rm -f.
 evaluate:
-	uv run src/run.py evaluate --sweep
+	uv run src/run.py heldout extract
+	uv run src/run.py heldout eval
 
 clean:
 	rm -fr dictionaries
