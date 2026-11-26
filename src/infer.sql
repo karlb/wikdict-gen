@@ -32,8 +32,36 @@ FROM backlink_full
 GROUP BY from_lang, to_lang, from_vocable, to_vocable, back_sense;
 
 
-DROP TABLE IF EXISTS indirect;
-CREATE TABLE indirect AS
+DROP VIEW IF EXISTS direct;
+CREATE VIEW direct AS
+SELECT from_lang, to_lang, 'direct' AS source,
+    null AS source_detail,
+    from_vocable, to_vocable,
+    lexentry, sense_num, sense,
+    ${direct_score} AS score,
+    from_importance, to_importance
+FROM all_trans;
+
+
+DROP VIEW IF EXISTS direct_reverse;
+CREATE VIEW direct_reverse AS
+SELECT to_lang AS from_lang, from_lang AS to_lang, 'direct_reverse' AS source,
+    null AS source_detail,
+    to_vocable AS from_vocable, from_vocable AS to_vocable,
+    null AS lexentry, null AS sense_num, null AS sense,
+    ${reverse_score} AS score,
+    from_importance, to_importance
+FROM all_trans;
+
+
+-- Direct rows plus the pivot-inferred (source = 'indirect') rows. The indirect
+-- query is inlined: a separate `indirect` table only duplicated these rows
+-- (~12 GB). Query them here instead (indexed): WHERE source = 'indirect'.
+DROP TABLE IF EXISTS indirect;  -- left over by older builds
+DROP TABLE IF EXISTS with_lexentry;
+CREATE TABLE with_lexentry AS
+SELECT * FROM direct
+UNION ALL
 SELECT t1.from_lang, t2.to_lang, 'indirect' AS source,
     t1.to_lang || CASE
             WHEN backlink_score = 1 THEN '+'
@@ -66,35 +94,6 @@ FROM all_trans t1
 WHERE t1.from_lang != t2.to_lang
 GROUP BY t1.from_lang, t2.to_lang, t1.from_vocable, t2.to_vocable, t1.to_lang,
     t1.lexentry, t1.sense_num, t1.sense;
-
-
-DROP VIEW IF EXISTS direct;
-CREATE VIEW direct AS
-SELECT from_lang, to_lang, 'direct' AS source,
-    null AS source_detail,
-    from_vocable, to_vocable,
-    lexentry, sense_num, sense,
-    ${direct_score} AS score,
-    from_importance, to_importance
-FROM all_trans;
-
-
-DROP VIEW IF EXISTS direct_reverse;
-CREATE VIEW direct_reverse AS
-SELECT to_lang AS from_lang, from_lang AS to_lang, 'direct_reverse' AS source,
-    null AS source_detail,
-    to_vocable AS from_vocable, from_vocable AS to_vocable,
-    null AS lexentry, null AS sense_num, null AS sense,
-    ${reverse_score} AS score,
-    from_importance, to_importance
-FROM all_trans;
-
-
-DROP TABLE IF EXISTS with_lexentry;
-CREATE TABLE with_lexentry AS
-SELECT * FROM direct
-UNION ALL
-SELECT * FROM indirect;
 CREATE INDEX w_lex_idx  ON with_lexentry(from_lang, to_lang, from_vocable, to_vocable);
 
 
