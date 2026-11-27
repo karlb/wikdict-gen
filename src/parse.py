@@ -85,7 +85,7 @@ html_parser = MyHTMLParser()
 
 bold_and_italics = re.compile(r"'{2,3}")
 noise_at_start = re.compile(r"^[:\|] ?")
-double_brackets = re.compile(r"\[\[(?:[-\w# ]+\|)?([\w !]+)\]\]")
+double_brackets = re.compile(r"\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]")
 braces_nocat = re.compile(r"\|(?:\d+ )?{{.*nocat=1")
 # A dbnary workaround (issue #25): strip leftover templates. Consume any trailing
 # '}' too, otherwise a closed template like "{{tpl|x}}" leaves a dangling "}}".
@@ -108,6 +108,22 @@ def clean_wiki_syntax(x):
     # remove when https://bitbucket.org/serasset/dbnary/issues/25 is fixed
     x = braces_notclosed.sub("", x)
     return x.strip()
+
+
+invisible = re.compile("[\u00ad\u200b\u200e\u200f\u2060\ufeff]")  # not ZWNJ/ZWJ (ku)
+usage_label = re.compile(r"^\([^)]*\)\s+[-–—]\s+")  # "(батерия) - charge"
+ru_grammar = re.compile(r"\s{2,}(?:-\s*\w{0,4}|=|\))\s*$")  # "Alkohol  -s"
+de_article = re.compile(r"^(?:der|die|das)\s+(?=[A-ZÄÖÜ]\S*$)")
+
+
+def clean_translation(x, from_lang, to_lang):
+    x = clean_wiki_syntax(html_parser.parse(x))
+    if from_lang == "ru":
+        x = ru_grammar.sub("", x)
+    x = usage_label.sub("", " ".join(invisible.sub("", x).split()))
+    if from_lang == "bg" and to_lang == "de":  # "der Hund"
+        x = de_article.sub("", x)
+    return x
 
 
 fr_dummy_sense = re.compile(

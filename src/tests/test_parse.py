@@ -6,6 +6,7 @@ import unittest
 from parse import (
     html_parser,
     clean_wiki_syntax,
+    clean_translation,
     is_dummy_sense,
     make_inflection_cleaner,
 )
@@ -78,6 +79,8 @@ class TestParseCleanup(unittest.TestCase):
             ("[[античен|Антична]]", "Антична"),
             ("[[falsch positiv|falsch positives]]", "falsch positives"),
             ("[[[[gå]] av]]", "gå av"),
+            ("[[уда́рить]]", "уда́рить"),
+            ("[[d'accord]] [[uima-allas]]", "d'accord uima-allas"),
         ]:
             with self.subTest(wiki):
                 self.assertEqual(clean_wiki_syntax(wiki), out)
@@ -119,6 +122,27 @@ class TestParseCleanup(unittest.TestCase):
         # left behind as visible garbage.
         self.assertEqual(clean_wiki_syntax("a {{tpl|x}} b"), "a  b")
         self.assertEqual(clean_wiki_syntax("{{tpl}} tail"), "tail")
+
+
+class TestCleanTranslation(unittest.TestCase):
+    def test_clean(self):
+        for args, out in [
+            (("deposito\u200b  armi", "en", "it"), "deposito armi"),
+            (("(батерия) - charge", "bg", "en"), "charge"),
+            (("(to) be", "en", "en"), "(to) be"),
+            (("(9Z)-octadecenoic acid", "fr", "en"), "(9Z)-octadecenoic acid"),
+            (("S<u>ö</u>hne  =", "ru", "de"), "Söhne"),
+            (("Alkohol  -s", "ru", "de"), "Alkohol"),
+            (("Alkohol  -s", "en", "de"), "Alkohol -s"),
+            (("(неприятна) - der  Gestank", "bg", "de"), "Gestank"),
+            (("der Alte Fritz", "bg", "de"), "der Alte Fritz"),
+            (("das Asthma", "bg", "en"), "das Asthma"),
+            (("das Seine", "en", "de"), "das Seine"),
+            (("گه\u200cنج", "es", "ku"), "گه\u200cنج"),
+            (("Kopf&shy;schmerz", "fi", "de"), "Kopfschmerz"),
+        ]:
+            with self.subTest(args):
+                self.assertEqual(clean_translation(*args), out)
 
 
 class TestCleanInflection(unittest.TestCase):

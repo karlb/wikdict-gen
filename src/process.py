@@ -222,16 +222,17 @@ def make_importance(conn, lang):
 
 
 def make_translation(conn, lang):
-    (from_lang, _) = lang.split("-")
+    (from_lang, to_lang) = lang.split("-")
 
     def parse_sense_with_lang(x):
         return parse_sense(x, from_lang)
 
+    def clean_translation(x):
+        return parse.clean_translation(x, from_lang, to_lang)
+
     conn.create_function("parse_sense_num", 1, parse_sense_num, deterministic=True)
     conn.create_function("parse_sense", 1, parse_sense_with_lang, deterministic=True)
-    conn.create_function(
-        "clean_wiki_syntax", 1, parse.clean_wiki_syntax, deterministic=True
-    )
+    conn.create_function("clean_translation", 1, clean_translation, deterministic=True)
     # zh.wiktionary's 釋義 pages link each word of a Russian phrase separately,
     # so dbnary emits one "translation" per word (в, и, на). Keep only entries
     # with a single Russian word.
@@ -253,8 +254,10 @@ def make_translation(conn, lang):
         )
         conn.executemany(
             f"INSERT INTO {source} VALUES (?, ?, ?, ?)",
+            # Unescape first: "&#768;" contains ';'.
             ((lex, sn, sense, part.strip())
-             for lex, sn, sense, trans in rows for part in re.split("[,;]", trans)),
+             for lex, sn, sense, trans in rows
+             for part in re.split("[,;]", parse.html_parser.parse(trans))),
         )
     conn.executescript(
         f"""
@@ -263,14 +266,14 @@ def make_translation(conn, lang):
             parse_sense_num(sense_num) AS sense_num,
             parse_sense(sense) AS sense,
             lang.entry.written_rep AS written_rep,
-            clean_wiki_syntax(trans) AS trans,
+            clean AS trans,
             coalesce(to_imp.rel_score, 0.001) AS to_importance,
             -- Abbreviations have no importance row; don't drop their translations.
             coalesce(from_imp.rel_score, 0.001) AS from_importance
-        FROM {source}
+        FROM (SELECT *, clean_translation(trans) AS clean FROM {source})
             JOIN lang.entry USING (lexentry)
             LEFT JOIN lang.rel_importance from_imp USING (vocable)
-            LEFT JOIN other_lang.rep_importance to_imp ON (trans = to_imp.written_rep)
+            LEFT JOIN other_lang.rep_importance to_imp ON (clean = to_imp.written_rep)
         {junk_filter}
     """
     )
