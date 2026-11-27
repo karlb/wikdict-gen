@@ -19,10 +19,9 @@ def translation(conn, lang):
         SELECT lang_trans.*
         FROM lang_trans
         WHERE (
-            -- Keep if it's good or there are no good translations for this
-            -- vocable. This skips bad translations for vocables where there
-            -- is at least one lexentry with a good translation
-            is_good OR written_rep NOT IN (
+            -- Keep if it's good, or if the vocable has no good translation and
+            -- it scores at least FALLBACK_MIN_SCORE.
+            is_good OR score >= {scoring.FALLBACK_MIN_SCORE} AND written_rep NOT IN (
                 SELECT written_rep
                 FROM lang_trans
                 WHERE is_good
@@ -65,6 +64,7 @@ def simple_translation(conn, lang):
             FROM infer
             WHERE (from_lang, to_lang) = ('{from_lang}', '{to_lang}')  -- interpolate langs for perf reasons
             GROUP BY from_vocable, to_vocable
+            HAVING max(score) >= {scoring.FALLBACK_MIN_SCORE}
             ORDER BY from_vocable, coalesce(min(sense_num), '999'), max(score) DESC
         ) LEFT JOIN lang.rep_importance ri ON (from_vocable = ri.written_rep)
         GROUP BY from_vocable

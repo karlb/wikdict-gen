@@ -13,7 +13,7 @@ Where each constant is used:
 - ``src/infer.sql`` reads the edge weights via ``string.Template`` substitution
   done in ``infer.py:render_sql()`` (plain SQL can't import Python).
 - ``AggByScore`` (``infer.py``) uses ``AGG_SCORE_STEP``.
-- ``generic.py`` uses ``IS_GOOD_THRESHOLD`` for ``is_good``.
+- ``generic.py`` uses ``IS_GOOD_THRESHOLD`` for ``is_good`` and ``FALLBACK_MIN_SCORE``.
 - ``tei.py`` uses ``TEI_GOOD_SCORE`` / ``TEI_TARGET_GOOD`` for its adaptive cutoff.
 
 Changing the model means changing it here and re-running ``src/run.py heldout``.
@@ -48,6 +48,11 @@ INDIRECT_FLOOR = 1
 # that band lifts held-out recall (0.142 -> 0.149) with gold precision and the
 # gehen->åka probes unchanged, so combined F0.5 rises 0.438 -> 0.450 (the former evaluate.py).
 IS_GOOD_THRESHOLD = 15
+# generic.py ships non-good translations only for words without a good one, and
+# only from this score up. Below it are single pivot paths without a good
+# backlink (scores 0 and 1): ~39% wrong in a labelled sample of real fallback
+# rows, vs ~4% at 2..15.
+FALLBACK_MIN_SCORE = 2
 # AggByScore diversity gate: each kept translation raises the bar for the next.
 AGG_SCORE_STEP = 20
 
