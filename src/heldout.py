@@ -149,7 +149,8 @@ def load(pair):
     return rows, gold
 
 
-def ship(rows, is_good_threshold=scoring.IS_GOOD_THRESHOLD, group_filter=None, **_):
+def ship(rows, is_good_threshold=scoring.IS_GOOD_THRESHOLD,
+         fallback_min_score=scoring.FALLBACK_MIN_SCORE, group_filter=None, **_):
     """generic.translation over rows: {group key: (good, [(tv, score)])} of the kept
     groups, in trans_list order."""
     groups = defaultdict(lambda: defaultdict(float))
@@ -166,6 +167,8 @@ def ship(rows, is_good_threshold=scoring.IS_GOOD_THRESHOLD, group_filter=None, *
         for tv in sorted(targets):  # infer_grouped's stored step order
             agg.step(tv, targets[tv])
         good = max(targets.values()) >= is_good_threshold and key[0] is not None
+        if not good and max(targets.values()) < fallback_min_score:
+            continue
         tl = [t for t in agg.finalize().split(PIPE_SEP) if t]
         out[key] = (good, [(tv, targets[tv]) for tv in tl])
         if good:
@@ -174,7 +177,9 @@ def ship(rows, is_good_threshold=scoring.IS_GOOD_THRESHOLD, group_filter=None, *
 
 
 def stratum(good, score, slot):
-    """Calibration stratum of a shipped target."""
+    """Calibration stratum of a shipped target. good: its group has a lexentry and
+    reaches production's IS_GOOD_THRESHOLD (not a variant's, which would relabel
+    the same rows)."""
     if not good:
         return "fb<2" if score < 2 else "fb2-15"
     return ("g15-30" if score < 30 else "g30+") + ("/1" if slot == 0 else "/2+")
@@ -203,8 +208,9 @@ def metrics(shipped, gold, shares):
              gold_sense=sum(map(len, gold.values())),
              gold_word=sum(map(len, word_gold.values())), **dict.fromkeys(LABELS, 0.0))
     word_shipped = defaultdict(set)
-    for key, (good, tl) in shipped.items():
+    for key, (_, tl) in shipped.items():
         g = gold.get(key)
+        good = key[0] is not None and tl[0][1] >= scoring.IS_GOOD_THRESHOLD
         m["shipped"] += len(tl)
         word_shipped[key[3]] |= {tv for tv, _ in tl}
         if g is None:  # no gold edges in this sense: unlabelled
@@ -250,7 +256,7 @@ def _eval_pair(pair):
 
 def evaluate(adjust=None, pairs=None, ship_params=None, workers=6):
     """{pair: counts} from the cache. adjust(rows, pair) -> rows may change scores and
-    add/drop rows. ship_params: is_good_threshold, agg_score_step,
+    add/drop rows. ship_params: is_good_threshold, fallback_min_score, agg_score_step,
     group_filter(key, {tv: score}) -> {tv: score}."""
     if stale():
         raise SystemExit("Stale cache; run `heldout extract`.")
