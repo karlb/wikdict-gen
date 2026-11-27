@@ -412,7 +412,7 @@ def write_tei_dict(from_lang, to_lang, include_inflected, out_base):
     )
 
     # write to file and add declarations
-    out_dir = out_base + ("/small" if headwords < 5000 else "")
+    out_dir = out_base + ("/small" if headwords < 4000 else "")
     os.makedirs(out_dir, exist_ok=True)
     out_filename = "{}/{}".format(out_dir, tei_base_name(from_lang, to_lang))
     with open(out_filename, "w", encoding="utf-8") as out_file:

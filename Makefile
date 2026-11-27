@@ -182,7 +182,7 @@ converted:
 	$(MAKE) kobo stardict
 
 # Build kobo/stardict only for pairs whose with-inflections .tei exists at the top
-# level of dictionaries/tei. Too-small pairs (< 5000 headwords) are written to
+# level of dictionaries/tei. Too-small pairs (< 4000 headwords) are written to
 # dictionaries/tei/small/ and 0-headword pairs aren't written at all, so
 # dictionaries/tei/<codes>.tei is absent for them and they are skipped here -- no
 # missing-prerequisite failure, no `make --keep-going` needed. The target lists,

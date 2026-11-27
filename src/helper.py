@@ -285,7 +285,7 @@ if __name__ == "__main__":
     elif sys.argv[1] in ("kobo-targets", "stardict-targets"):
         # The existence-filtered target lists for `make kobo` / `make stardict`:
         # only pairs whose with-inflections .tei exists at the top level of
-        # dictionaries/tei (tei.py writes <5000-headword pairs to tei/small/ and
+        # dictionaries/tei (tei.py writes <4000-headword pairs to tei/small/ and
         # skips 0-headword pairs entirely, so their .tei is absent).
         fmt = (
             "dictionaries/kobo/dicthtml-%s-%s.zip"
