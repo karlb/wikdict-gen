@@ -35,9 +35,10 @@ REVERSE_SCORE = 2
 # gate (generic.py) confines the lift to forward rows and leaves reverse-only edges
 # non-good. 0 disables it. See notes/suggestions/inference-improvement-ideas.md.
 REVERSE_CORROBORATION = 10
-# Per-pivot indirect cap: round(backlink_score^2 * INDIRECT_MULTIPLIER, 1), so a
+# Per-pivot indirect cap: round(backlink_score * INDIRECT_MULTIPLIER, 1), so a
 # perfectly back-linked pivot contributes at most this much. One indirect row is
-# produced per pivot *language*.
+# produced per pivot *language*. Linear, not squared, since 2026-11-27: rows it adds
+# were ~9% wrong in two labelled samples (230 rows); heldout +86k value.
 INDIRECT_MULTIPLIER = 10
 # Min indirect score when no backlink validates the pivot at all.
 INDIRECT_FLOOR = 1
@@ -49,9 +50,9 @@ INDIRECT_FLOOR = 1
 # gehen->åka probes unchanged, so combined F0.5 rises 0.438 -> 0.450 (the former evaluate.py).
 IS_GOOD_THRESHOLD = 15
 # generic.py ships non-good translations only for words without a good one, and
-# only from this score up. Below it are single pivot paths without a good
-# backlink (scores 0 and 1): ~39% wrong in a labelled sample of real fallback
-# rows, vs ~4% at 2..15.
+# only from this score up. Below it are single pivot paths with no or a weak
+# (< 0.2) backlink: ~39% wrong in a labelled sample of real fallback rows, vs ~4%
+# at 2..15. Raising it lost value at every backlink exponent (heldout sweep).
 FALLBACK_MIN_SCORE = 2
 # AggByScore diversity gate: each kept translation raises the bar for the next.
 # Groups below IS_GOOD_THRESHOLD use the smaller FALLBACK_AGG_STEP, so a fallback

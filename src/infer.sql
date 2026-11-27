@@ -70,7 +70,7 @@ SELECT t1.from_lang, t2.to_lang, 'indirect' AS source,
         END || ':' || t1.to_vocable AS source_detail,
     t1.from_vocable, t2.to_vocable,
     t1.lexentry, t1.sense_num, t1.sense,
-    coalesce(round(max(backlink_score * backlink_score) * ${indirect_mult}, 1), ${indirect_floor}) AS score,
+    coalesce(round(max(backlink_score) * ${indirect_mult}, 1), ${indirect_floor}) AS score,
     t1.from_importance, t2.to_importance
 FROM all_trans t1
     JOIN all_trans t2 ON (
