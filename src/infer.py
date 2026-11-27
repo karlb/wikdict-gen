@@ -101,12 +101,15 @@ class AggByScore:
         result = []
         min_score = 0
         trans_list = sorted(self.trans_list, key=lambda x: -x[1])
+        step = scoring.AGG_SCORE_STEP
+        if trans_list and trans_list[0][1] < scoring.IS_GOOD_THRESHOLD:
+            step = scoring.FALLBACK_AGG_STEP
         for trans, score in trans_list:
             if score >= min_score:
                 result.append(trans)
             else:
                 break
-            min_score += scoring.AGG_SCORE_STEP
+            min_score += step
         return PIPE_SEP.join(result)
 
 

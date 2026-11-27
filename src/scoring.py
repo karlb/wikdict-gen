@@ -12,7 +12,7 @@ there is deliberately no decay/penalty on extra paths.
 Where each constant is used:
 - ``src/infer.sql`` reads the edge weights via ``string.Template`` substitution
   done in ``infer.py:render_sql()`` (plain SQL can't import Python).
-- ``AggByScore`` (``infer.py``) uses ``AGG_SCORE_STEP``.
+- ``AggByScore`` (``infer.py``) uses ``AGG_SCORE_STEP`` and ``FALLBACK_AGG_STEP``.
 - ``generic.py`` uses ``IS_GOOD_THRESHOLD`` for ``is_good`` and ``FALLBACK_MIN_SCORE``.
 - ``tei.py`` uses ``TEI_GOOD_SCORE`` / ``TEI_TARGET_GOOD`` for its adaptive cutoff.
 
@@ -54,7 +54,11 @@ IS_GOOD_THRESHOLD = 15
 # rows, vs ~4% at 2..15.
 FALLBACK_MIN_SCORE = 2
 # AggByScore diversity gate: each kept translation raises the bar for the next.
-AGG_SCORE_STEP = 20
+# Groups below IS_GOOD_THRESHOLD use the smaller FALLBACK_AGG_STEP, so a fallback
+# group can ship a second target from 10. Measured on heldout (2026-11-27):
+# step 20 -> 15 +11.5k value; fallback step 10 +97k, its added rows ~12% wrong.
+AGG_SCORE_STEP = 15
+FALLBACK_AGG_STEP = 10
 
 # --- TEI adaptive threshold (tei.py) -----------------------------------------
 # tei.py picks a per-pair min score so a pair with TEI_TARGET_GOOD good

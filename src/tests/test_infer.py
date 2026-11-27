@@ -46,6 +46,12 @@ class TestAggByScore(unittest.TestCase):
             self.agg(("a", 100), ("b", step), ("c", step - 1)), "a | b"
         )
 
+    def test_fallback_step(self):
+        # Groups below the is_good threshold use the smaller fallback step.
+        step = scoring.FALLBACK_AGG_STEP
+        self.assertEqual(self.agg(("a", 12), ("b", step)), "a | b")
+        self.assertEqual(self.agg(("a", 12), ("b", step - 1)), "a")
+
 
 class TestRenderSql(unittest.TestCase):
     def test_no_leftover_placeholders(self):
