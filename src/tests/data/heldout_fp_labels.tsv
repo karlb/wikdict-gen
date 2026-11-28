@@ -179,66 +179,66 @@ g15-30/1	0	ok	wrong	ru-en	выполнять	осуществлять	achieve	20
 g15-30/1	0	wrong	ok	ru-en	принуждение		enforcement	21.0
 g15-30/1	0	sense	sense	sv-de	junta	sammankomst av en mindre grupp människor, förening, sällskap	Junta	20.0
 g15-30/1	0	ok	ok	sv-pt	fart	1.+2. hastighet	rapidez	22.5
-g15-30/2+	0	ok	ok	bg-pl	плувам		płynąć	22.5
-g15-30/2+	0	ok	ok	ca-cs	esforç		námaha	21.0
-g15-30/2+	0	ok	ok	ca-de	concloure		schließen	20.0
-g15-30/2+	1	sense	sense	ca-fi	xinès	Individu	kiina	20.0
-g15-30/2+	0	ok	ok	ca-it	mapa		mappa	21.8
-g15-30/2+	0	ok	ok	ca-la	malson		incubō	20.0
-g15-30/2+	0	ok	ok	ca-ru	estil		манера	20.0
-g15-30/2+	0	ok	sense	ca-zh	creu	Símbol format per dues línies	十字架	20.0
-g15-30/2+	0	ok	ok	da-nl	afsky		afkeer	22.5
-g15-30/2+	0	ok	ok	de-cs	Hügel	Erhebung auf der Erdoberfläche unter etwa 300 Meter Höhe, meist von gerundeter Form	pahorek	22.5
-g15-30/2+	0	ok	ok	de-en	Poliklinik	Krankenhaus, das in der Regel nur ambulante Untersuchung und Behandlung anbietet	policlinic	20.0
-g15-30/2+	0	sense	sense	de-en	Taille	Steuerwesen historisch: in England und Frankreich erhobene Vasallensteuer	waistline	20.0
-g15-30/2+	1	sense	sense	de-en	übertreiben	intransitiv: zu viel einer Sache tun	overstate	21.0
-g15-30/2+	0	ok	ok	de-fi	Ideologie	eine Anschauung, oft auch Weltanschauung, eine bestimmte Meinung, ein Ergebnis eines Diskurses, eine Idee; eine Denkweise über Mensch und Gesellschaft, die zu bestimmten Zielen, Ergebnissen führen und diese unterstützen soll, eine politische und soziale Theorie, ein System von Anschauungen, Begriffen und anderen ideellen Komponenten, welches einen gesellschaftlichen Standpunkt darstellt	aate	20.0
-g15-30/2+	0	ok	ok	de-fr	zu Mittag essen	das Mittagessen zu sich nehmen	dîner	22.5
-g15-30/2+	0	sense	sense	de-id	träumen	intransitiv: im Schlaf einen Traum haben	memimpikan	20.0
-g15-30/2+	0	ok	ok	de-nl	Atem	der aus den Lungen abgegebene Luftstrom, hauptsächlich Stickstoff, Sauerstoff, Kohlendioxid und Wasserdampf	asem	21.0
-g15-30/2+	0	unsure	ok	de-pt	Port-au-Prince	Hauptstadt von Haiti	Porto do Príncipe	20.0
-g15-30/2+	0	ok	ok	el-la	Γενεύη		Genāva	20.0
-g15-30/2+	1	wrong	wrong	en-de	shoe	to put horseshoes on a horse	Schuh	20.0
-g15-30/2+	0	wrong	sense	en-fr	act	formal record of something done	pièce	20.0
-g15-30/2+	0	sense	sense	en-fr	period	interval of time	règles	20.0
-g15-30/2+	0	ok	ok	en-la	trumpet	brass instrument	tuba	20.0
-g15-30/2+	0	wrong	wrong	es-en	cabeza		caput	20.0
-g15-30/2+	0	ok	ok	es-ja	lago	Geografía| Cuerpo de agua, generalmente dulce, de tamaño considerable, que se encuentra separado del mar.	みずうみ	20.0
-g15-30/2+	0	ok	ok	es-sv	Sirio		Hundstjärnan	20.0
-g15-30/2+	0	ok	ok	fi-en	apostoli	Raamatussa mainittu Jeesuksen #{opetuslapsi|opetuslapsi}#	Apostle	21.0
-g15-30/2+	0	ok	ok	fi-en	kyläpöllönen	#{pöllöset|Pöllösten }# suvun #{pöllölintu|pöllölintu}#, . Aikaisempi nimitys #{kääpiösarvipöllö|kääpiösarvipöllö}#	Eurasian scops owl	20.0
-g15-30/2+	0	ok	wrong	fi-fr	pakkanen	säätila, jossa #{lämpötila|lämpötila}# on veden jäätymispisteen alapuolella	froid	22.1
-g15-30/2+	0	wrong	wrong	fi-la	niska	#{kaula|kaulan}# takaosa; #{ruumiinosa|ruumiinosa}# selkäpuolella #{pää|pään}# ja #{vartalo|vartalon}# välillä	collum	20.0
-g15-30/2+	0	ok	ok	fi-nl	omistaja	#{henkilö|henkilö}# tai muu #{taho|taho}#, joka #{omistaa|omistaa}# jotakin, #{omistusoikeus|omistusoikeuden}# #{haltija|haltija}#	eigenares	20.0
-g15-30/2+	0	wrong	wrong	fr-cs	loin	Se trouvant à une grande distance	zdaleka	20.0
-g15-30/2+	0	wrong	wrong	fr-de	désert		menschenleer	20.0
-g15-30/2+	0	ok	ok	fr-es	sincérité		franqueza	20.6
-g15-30/2+	0	ok	ok	fr-fi	porte-parole		tiedottaja	20.0
-g15-30/2+	0	ok	ok	fr-it	cône	Botanique	strobilo	24.0
-g15-30/2+	0	sense	sense	fr-ja	russe	Relatif à la Russie, à ses habitants	ロシア人	22.5
-g15-30/2+	1	ok	ok	fr-nl	colonie	Population installée loin de son lieu d’origine pour y prospérer, et qui maintient des liens privilégiés avec la métropole	nederzetting	20.0
-g15-30/2+	0	ok	ok	fr-pt	papillon	Nage	estilo borboleta	20.0
-g15-30/2+	0	ok	ok	it-fi	architettura		rakennustaide	20.0
-g15-30/2+	0	ok	ok	lt-en	Nyderlandai	Nyderlandai	Holland	27.5
-g15-30/2+	0	sense	sense	lt-ru	taip	lt	так	22.0
-g15-30/2+	0	ok	ok	nl-it	volgend	1. dat later komt	prossimo	23.0
-g15-30/2+	0	wrong	ok	nl-sv	Mexico	1. een land in Amerika, officieel de Verenigde Mexicaanse Staten grenzend aan de Verenigde Staten, Belize en Guatemala, de Grote Oceaan en de Golf van Mexico	Mexico	21.0
-g15-30/2+	1	sense	sense	nl-sv	Russisch	1. een Slavische taal die gesproken wordt in Rusland	rysk	26.5
-g15-30/2+	0	ok	ok	pl-cs	brezent	gruba, nieprzemakalna tkanina, używana do wyrobu namiotów, plandek, plecaków itp.;	plachtovina	20.0
-g15-30/2+	0	ok	ok	pl-de	plastik	(potocznie, potoczny) tworzywo sztuczne	Plast	21.6
-g15-30/2+	0	ok	ok	pl-el	Charków	(geografia, geograficzny) miasto w północno-wschodniej części Ukrainy;	Χάρκοβ	20.0
-g15-30/2+	0	wrong	wrong	pl-en	udo	(anatomia, anatomiczny) część nogi pomiędzy kolanem a biodrem;	femur	20.0
-g15-30/2+	0	ok	ok	pl-la	wolny	mogący postępować zgodnie z własną wolą	libera	21.0
-g15-30/2+	1	wrong	sense	pl-sv	chorwacki	(językoznawstwo, językoznawczy) jedna z czterech uregulowanych odmian języka serbsko-chorwackiego, ze statusem języka urzędowego w Chorwacji i BiH;	kroatisk	20.0
-g15-30/2+	0	ok	sense	pt-de	siciliano	a língua desse povo	sizilianisch	21.0
-g15-30/2+	0	ok	ok	pt-es	experiência	algo que se viveu, que se vivenciou	vivencia	20.0
-g15-30/2+	0	ok	ok	pt-sv	lactose		mjölksocker	21.0
-g15-30/2+	0	ok	ok	pt-sv	protoindo-europeu	língua hipotética	protoindoeuropeiska	20.0
-g15-30/2+	0	ok	ok	ru-de	покупать		einkaufen	20.0
-g15-30/2+	0	sense	sense	ru-en	дар	подарок	talent	22.0
-g15-30/2+	0	sense	sense	sv-fr	häst	hästdjur	cavalier	23.5
-g15-30/2+	0	ok	ok	sv-ru	absorption	uppsugning	поглощение	20.0
-g15-30/2+	0	ok	ok	tr-ga	ev		baile	22.0
+g20-30/2+	0	ok	ok	bg-pl	плувам		płynąć	22.5
+g20-30/2+	0	ok	ok	ca-cs	esforç		námaha	21.0
+g20-30/2+	0	ok	ok	ca-de	concloure		schließen	20.0
+g20-30/2+	1	sense	sense	ca-fi	xinès	Individu	kiina	20.0
+g20-30/2+	0	ok	ok	ca-it	mapa		mappa	21.8
+g20-30/2+	0	ok	ok	ca-la	malson		incubō	20.0
+g20-30/2+	0	ok	ok	ca-ru	estil		манера	20.0
+g20-30/2+	0	ok	sense	ca-zh	creu	Símbol format per dues línies	十字架	20.0
+g20-30/2+	0	ok	ok	da-nl	afsky		afkeer	22.5
+g20-30/2+	0	ok	ok	de-cs	Hügel	Erhebung auf der Erdoberfläche unter etwa 300 Meter Höhe, meist von gerundeter Form	pahorek	22.5
+g20-30/2+	0	ok	ok	de-en	Poliklinik	Krankenhaus, das in der Regel nur ambulante Untersuchung und Behandlung anbietet	policlinic	20.0
+g20-30/2+	0	sense	sense	de-en	Taille	Steuerwesen historisch: in England und Frankreich erhobene Vasallensteuer	waistline	20.0
+g20-30/2+	1	sense	sense	de-en	übertreiben	intransitiv: zu viel einer Sache tun	overstate	21.0
+g20-30/2+	0	ok	ok	de-fi	Ideologie	eine Anschauung, oft auch Weltanschauung, eine bestimmte Meinung, ein Ergebnis eines Diskurses, eine Idee; eine Denkweise über Mensch und Gesellschaft, die zu bestimmten Zielen, Ergebnissen führen und diese unterstützen soll, eine politische und soziale Theorie, ein System von Anschauungen, Begriffen und anderen ideellen Komponenten, welches einen gesellschaftlichen Standpunkt darstellt	aate	20.0
+g20-30/2+	0	ok	ok	de-fr	zu Mittag essen	das Mittagessen zu sich nehmen	dîner	22.5
+g20-30/2+	0	sense	sense	de-id	träumen	intransitiv: im Schlaf einen Traum haben	memimpikan	20.0
+g20-30/2+	0	ok	ok	de-nl	Atem	der aus den Lungen abgegebene Luftstrom, hauptsächlich Stickstoff, Sauerstoff, Kohlendioxid und Wasserdampf	asem	21.0
+g20-30/2+	0	unsure	ok	de-pt	Port-au-Prince	Hauptstadt von Haiti	Porto do Príncipe	20.0
+g20-30/2+	0	ok	ok	el-la	Γενεύη		Genāva	20.0
+g20-30/2+	1	wrong	wrong	en-de	shoe	to put horseshoes on a horse	Schuh	20.0
+g20-30/2+	0	wrong	sense	en-fr	act	formal record of something done	pièce	20.0
+g20-30/2+	0	sense	sense	en-fr	period	interval of time	règles	20.0
+g20-30/2+	0	ok	ok	en-la	trumpet	brass instrument	tuba	20.0
+g20-30/2+	0	wrong	wrong	es-en	cabeza		caput	20.0
+g20-30/2+	0	ok	ok	es-ja	lago	Geografía| Cuerpo de agua, generalmente dulce, de tamaño considerable, que se encuentra separado del mar.	みずうみ	20.0
+g20-30/2+	0	ok	ok	es-sv	Sirio		Hundstjärnan	20.0
+g20-30/2+	0	ok	ok	fi-en	apostoli	Raamatussa mainittu Jeesuksen #{opetuslapsi|opetuslapsi}#	Apostle	21.0
+g20-30/2+	0	ok	ok	fi-en	kyläpöllönen	#{pöllöset|Pöllösten }# suvun #{pöllölintu|pöllölintu}#, . Aikaisempi nimitys #{kääpiösarvipöllö|kääpiösarvipöllö}#	Eurasian scops owl	20.0
+g20-30/2+	0	ok	wrong	fi-fr	pakkanen	säätila, jossa #{lämpötila|lämpötila}# on veden jäätymispisteen alapuolella	froid	22.1
+g20-30/2+	0	wrong	wrong	fi-la	niska	#{kaula|kaulan}# takaosa; #{ruumiinosa|ruumiinosa}# selkäpuolella #{pää|pään}# ja #{vartalo|vartalon}# välillä	collum	20.0
+g20-30/2+	0	ok	ok	fi-nl	omistaja	#{henkilö|henkilö}# tai muu #{taho|taho}#, joka #{omistaa|omistaa}# jotakin, #{omistusoikeus|omistusoikeuden}# #{haltija|haltija}#	eigenares	20.0
+g20-30/2+	0	wrong	wrong	fr-cs	loin	Se trouvant à une grande distance	zdaleka	20.0
+g20-30/2+	0	wrong	wrong	fr-de	désert		menschenleer	20.0
+g20-30/2+	0	ok	ok	fr-es	sincérité		franqueza	20.6
+g20-30/2+	0	ok	ok	fr-fi	porte-parole		tiedottaja	20.0
+g20-30/2+	0	ok	ok	fr-it	cône	Botanique	strobilo	24.0
+g20-30/2+	0	sense	sense	fr-ja	russe	Relatif à la Russie, à ses habitants	ロシア人	22.5
+g20-30/2+	1	ok	ok	fr-nl	colonie	Population installée loin de son lieu d’origine pour y prospérer, et qui maintient des liens privilégiés avec la métropole	nederzetting	20.0
+g20-30/2+	0	ok	ok	fr-pt	papillon	Nage	estilo borboleta	20.0
+g20-30/2+	0	ok	ok	it-fi	architettura		rakennustaide	20.0
+g20-30/2+	0	ok	ok	lt-en	Nyderlandai	Nyderlandai	Holland	27.5
+g20-30/2+	0	sense	sense	lt-ru	taip	lt	так	22.0
+g20-30/2+	0	ok	ok	nl-it	volgend	1. dat later komt	prossimo	23.0
+g20-30/2+	0	wrong	ok	nl-sv	Mexico	1. een land in Amerika, officieel de Verenigde Mexicaanse Staten grenzend aan de Verenigde Staten, Belize en Guatemala, de Grote Oceaan en de Golf van Mexico	Mexico	21.0
+g20-30/2+	1	sense	sense	nl-sv	Russisch	1. een Slavische taal die gesproken wordt in Rusland	rysk	26.5
+g20-30/2+	0	ok	ok	pl-cs	brezent	gruba, nieprzemakalna tkanina, używana do wyrobu namiotów, plandek, plecaków itp.;	plachtovina	20.0
+g20-30/2+	0	ok	ok	pl-de	plastik	(potocznie, potoczny) tworzywo sztuczne	Plast	21.6
+g20-30/2+	0	ok	ok	pl-el	Charków	(geografia, geograficzny) miasto w północno-wschodniej części Ukrainy;	Χάρκοβ	20.0
+g20-30/2+	0	wrong	wrong	pl-en	udo	(anatomia, anatomiczny) część nogi pomiędzy kolanem a biodrem;	femur	20.0
+g20-30/2+	0	ok	ok	pl-la	wolny	mogący postępować zgodnie z własną wolą	libera	21.0
+g20-30/2+	1	wrong	sense	pl-sv	chorwacki	(językoznawstwo, językoznawczy) jedna z czterech uregulowanych odmian języka serbsko-chorwackiego, ze statusem języka urzędowego w Chorwacji i BiH;	kroatisk	20.0
+g20-30/2+	0	ok	sense	pt-de	siciliano	a língua desse povo	sizilianisch	21.0
+g20-30/2+	0	ok	ok	pt-es	experiência	algo que se viveu, que se vivenciou	vivencia	20.0
+g20-30/2+	0	ok	ok	pt-sv	lactose		mjölksocker	21.0
+g20-30/2+	0	ok	ok	pt-sv	protoindo-europeu	língua hipotética	protoindoeuropeiska	20.0
+g20-30/2+	0	ok	ok	ru-de	покупать		einkaufen	20.0
+g20-30/2+	0	sense	sense	ru-en	дар	подарок	talent	22.0
+g20-30/2+	0	sense	sense	sv-fr	häst	hästdjur	cavalier	23.5
+g20-30/2+	0	ok	ok	sv-ru	absorption	uppsugning	поглощение	20.0
+g20-30/2+	0	ok	ok	tr-ga	ev		baile	22.0
 g30+/1	1	ok	ok	ca-de	baix	De mida inferior	niedrig	43.0
 g30+/1	0	sense	sense	ca-et	camp	Esports: meitat d'un camp de joc	põld	30.0
 g30+/1	0	ok	ok	ca-ja	guix	Barreta per a escriure a la pissarra	チョーク	32.5
@@ -553,3 +553,123 @@ fb2-10/2+	0	wrong	wrong	es-de	derrota	Milicia| Retirada desordenada de un ejérc
 fb2-10/2+	0	wrong	wrong	ku-en	xezal		stag	5.0
 fb2-10/2+	0	wrong	wrong	pl-ru	konserwatysta	(politologia, polityka, politologiczny, polityczny) członek partii konserwatywnej lub jej sympatyk	тори	5.0
 fb2-10/2+	0	wrong	wrong	sv-fi	fallgrop	fallgrop	riski	5.0
+g15-20/2+	0	ok	ok	bg-tr	демонстрация		nümayiş	15.0
+g15-20/2+	0	ok	ok	bg-tr	яребица		keklik	15.0
+g15-20/2+	0	ok	ok	ca-es	sumar	Comptar quantitats	adicionar	15.0
+g15-20/2+	0	ok	ok	ca-fi	espantaocells		linnunpelätti	19.3
+g15-20/2+	0	ok	ok	ca-sv	activitat		sysselsättning	15.0
+g15-20/2+	0	ok	ok	cs-de	Novozélanďan	obyvatel Nového Zélandu	Neuseeländerin	15.0
+g15-20/2+	0	ok	ok	cs-es	křtít	provádět křest	cristianar	15.0
+g15-20/2+	0	ok	ok	cs-ja	sůl	látka k úpravě pokrmů	しお	16.0
+g15-20/2+	0	ok	ok	de-cs	Erfolg	das Erreichen selbst gesetzter Ziele	zdar	17.5
+g15-20/2+	0	ok	ok	de-cs	Wagen	Schienenfahrzeug, das entweder von einer Lok gezogen wird oder einen eigenen Antrieb besitzt	vagón	17.5
+g15-20/2+	0	ok	ok	de-el	Rechner	hochtechnologische Rechenmaschine	κομπιούτερ	15.0
+g15-20/2+	0	ok	ok	de-es	rotes Blutkörperchen	Blutkörperchen für den Sauerstofftransport	hematíe	15.0
+g15-20/2+	0	ok	ok	de-sv	Kasten	norddeutsch: verschließbarer, quaderförmiger Behälter	lår	15.0
+g15-20/2+	0	ok	ok	de-tr	Zehe	tendenziell mehr mittel- und süddeutsch: der einem Finger entsprechende Teil des Fußes	parmak	17.0
+g15-20/2+	0	ok	ok	el-es	ΗΠΑ		EE. UU.	17.5
+g15-20/2+	0	ok	ok	el-fr	ατμός		vapeur d'eau	15.0
+g15-20/2+	0	ok	ok	en-de	sandwich	dish	Butterbrot	16.1
+g15-20/2+	0	ok	ok	en-es	industry	businesses of the same type	sector	15.0
+g15-20/2+	0	ok	ok	en-es	offend	to hurt the feelings	insultar	19.9
+g15-20/2+	0	ok	ok	en-fr	postcard	rectangular piece of thick paper to be mailed without an envelope	carte	15.0
+g15-20/2+	0	ok	ok	en-la	anus	lower opening of the digestive tract	culus	15.8
+g15-20/2+	0	ok	ok	en-sv	Hedwig	female given name	Hedwig	15.0
+g15-20/2+	0	ok	ok	es-ja	sur	Geografía| Punto cardinal del horizonte, exactamente donde se encuentra el Sol a mediodía (en el hemisferio norte), marcado a 180° con respecto al Norte en una brújula. Convencionalmente se ubica en l	南方	17.0
+g15-20/2+	0	ok	ok	et-es	mis	Kasutatakse küsiva asesõnana mitteelusolendite kohta.	cuál	18.3
+g15-20/2+	0	ok	ok	et-fr	Elevandiluurannik		Côte d’Ivoire	15.0
+g15-20/2+	0	ok	ok	fi-cs	myötätunto	tietoisuus toisen kärsimyksestä ja #{halu|halu}# #{toimia|toimia}# sen helpottamiseksi	soucit	16.0
+g15-20/2+	0	ok	ok	fr-de	forgeron	(Artisanat) Artisan qui travaille le fer au marteau, après l’avoir fait chauffer à la forge	Schmiedin	15.0
+g15-20/2+	0	ok	ok	fr-de	sémantique	Étude de la signification des mots	Bedeutungslehre	15.0
+g15-20/2+	0	ok	ok	fr-es	anxiété	inquiétude	angustia	16.0
+g15-20/2+	0	ok	ok	fr-ja	jeter	Lancer avec la main ou de quelque autre manière	投じる	15.0
+g15-20/2+	0	ok	ok	fr-ru	prairie	Formation végétale composée de plantes herbacées	луг	16.0
+g15-20/2+	0	ok	ok	ku-en	losemî		leukaemia	18.0
+g15-20/2+	0	ok	ok	nl-ca	lelietje-van-dalen	1. bepaald soort kleine tot 30 centimeter hoge vaste plant, Convallaria majalis	muguet	15.0
+g15-20/2+	0	ok	ok	nl-en	heuvel	1. verhoging in het landschap die wat lager is dan een berg	hillock	16.0
+g15-20/2+	0	ok	ok	nl-es	wandelen	1. een wandeling maken	pasearse	15.0
+g15-20/2+	0	ok	ok	nl-sv	pagina		blad	16.0
+g15-20/2+	0	ok	ok	pl-bg	śmigłowiec	(lotnictwo, lotniczy) statek powietrzny z wirnikiem umieszczonym nad kadłubem, poruszającym się w płaszczyźnie równoległej do ziemi	вертолет	15.0
+g15-20/2+	0	ok	ok	pl-de	olcha	(dendrologia, drzewoznawstwo, dendrologiczny, drzewoznawczy) Alnus Mill., drzewo z rodziny brzozowatych, rosnące na terenach podmokłych;	Erlenbaum	15.0
+g15-20/2+	0	ok	ok	pl-es	chlew	pomieszczenie lub wydzielone miejsce przeznaczone dla świń;	porqueriza	16.0
+g15-20/2+	0	ok	ok	pl-fr	dyskutować	prowadzić dyskusję	débattre	15.3
+g15-20/2+	0	ok	ok	pl-it	piłkarzyki	gra zręcznościowa przypominająca futbol, rozgrywana w specjalnej skrzynce z figurkami piłkarzy na ruchomych prętach;	calcetto	15.0
+g15-20/2+	0	ok	ok	ru-de	таксидермия		Tierpräparation	15.0
+g15-20/2+	0	ok	ok	sv-pt	ukrainare	man från Ukraina	ucraniana	15.0
+g15-20/2+	0	ok	ok	zh-ca	薰衣草	唇形科植物	lavanda	16.0
+g15-20/2+	0	ok	ok	zh-en	地窖	貯存物品的地下室	basement	19.0
+g15-20/2+	0	ok	sense	pl-fr	redaktor	pracownik redakcji, który zajmuje się redagowaniem tekstów, opracowywaniem audycji radiowych lub programów telewizyjnych	éditeur	15.0
+g15-20/2+	0	sense	sense	cs-sv	funkce	zobrazení (v matematice)	uppgift	15.0
+g15-20/2+	0	sense	sense	en-es	fat	specialized animal tissue	manteca	15.0
+g15-20/2+	0	wrong	ok	de-bg	Kugelschreiber	Stift, dessen Farbe über eine bewegliche Kugel abgegeben wird	писалка	19.3
+g15-20/2+	0	wrong	wrong	ca-en	muntanya		hill	15.0
+g15-20/2+	0	wrong	wrong	de-fi	Lawine	von Bergen ins Tal gleitende oder stürzende große Massen von Eis oder Schnee	maanvyöry	15.0
+g15-20/2+	0	wrong	wrong	fr-it	sécurité		certezza	15.0
+g15-20/2+	0	wrong	wrong	ru-pt	и		mais	15.0
+g15-20/2+	1	ok	ok	cs-nl	dospělý	dorostlý	volwassene	16.0
+g15-20/2+	1	ok	ok	en-fi	element	simplest or essential part or principle of anything	elementti	17.0
+g15-20/2+	1	ok	ok	en-fi	system	(physiology) set of body organs having a particular function	systeemi	15.0
+g15-20/2+	1	ok	ok	fi-fr	albanialainen	#{Albania|Albaniasta}# peräisin oleva tai Albaniaan liittyvä	Albanais	15.0
+g15-20/2+	1	ok	ok	sv-pl	revolutionär		rewolucyjny	15.0
+g15-20/2+	1	sense	sense	de-ru	Geist	göttliches Wesen, übernatürliches Wesen	душа	18.3
+g15-20/2+	1	sense	sense	en-pl	straw	dried stalks considered collectively	słomka	15.0
+g<15/2+	0	ok	ok	ca-es	floc	Porció de neu	ampo	10.0
+g<15/2+	0	ok	ok	ca-pt	carabassa	Fruit	jerimum	12.0
+g<15/2+	0	ok	ok	ca-pt	lletra	Grafia, cadascun dels signes d'un alfabet	caractere	10.0
+g<15/2+	0	ok	ok	cs-en	agrární	zemědělský, rolnický	agricultural	11.0
+g<15/2+	0	ok	ok	cs-fr	prorok	osoba předpovídající události	prophète/prophétesse	10.0
+g<15/2+	0	ok	ok	de-bg	Trichter	kegelförmiges, oben weites und unten enges Rohr zum Einfüllen	фу́ния	10.0
+g<15/2+	0	ok	ok	de-bg	Visitenkarte	kleine Karte mit Namen und weiteren Daten einer Person	визитна картичка	11.0
+g<15/2+	0	ok	ok	de-es	Spielplatz	in der Regel gekennzeichneter Platz zum Spielen für Kinder, der mit verschiedenen Einrichtungen bzw. Geräten ausgestattet sein kann	parque de juegos	10.0
+g<15/2+	0	ok	ok	de-fr	Ohrläppchen	unterer, zipfelartiger Teil des (menschlichen) Außenohrs	lobe d'oreille	10.0
+g<15/2+	0	ok	ok	de-it	Kinn	beim Menschen unter dem Mund liegende Wölbung	bazza	10.0
+g<15/2+	0	ok	ok	de-ja	Influenza	Medizin: eine akute, fieberhafte Virusinfektion, vorwiegend mit Entzündung der Atemwege, welche endemisch, epidemisch oder pandemisch auftritt und durch das Influenzavirus verursacht wird	インフル	10.0
+g<15/2+	0	ok	ok	de-ru	Pfahl	bearbeitetes, schmales, aufrecht stehendes säulenartiges Bauteil, zum Beispiel aus Holz, Metall oder Stein	свая	10.0
+g<15/2+	0	ok	ok	el-cs	Πάσχα		Pascha	10.0
+g<15/2+	0	ok	ok	el-pl	μέντα		mięta pieprzowa	10.0
+g<15/2+	0	ok	ok	en-de	bomb	attack with bombs	bomben	10.0
+g<15/2+	0	ok	ok	en-de	sunscreen	cream that protects the skin from the sun	Sonnencrème	10.0
+g<15/2+	0	ok	ok	en-el	Australian	of or pertaining to Australia, the Australian people or languages	αυστραλέζικος	10.0
+g<15/2+	0	ok	ok	en-la	Ptolemy	name of Greek origin	Ptolemæus	10.0
+g<15/2+	0	ok	ok	en-la	recent	having happened a short while ago	novus	10.0
+g<15/2+	0	ok	ok	es-en	bronquio		bronchia	10.0
+g<15/2+	0	ok	ok	es-pt	rico	Dicho de una persona, que posee gran cantidad de bienes o dinero.	opulento	10.0
+g<15/2+	0	ok	ok	es-sv	motocicleta		motorcyckel	10.0
+g<15/2+	0	ok	ok	fi-cs	armenialainen	#{Armenia|Armeniasta}# peräisin oleva tai Armeniaan liittyvä	Armén	10.0
+g<15/2+	0	ok	ok	fi-en	käsittää	#{tiedostaa|tiedostaa}# ja #{ymmärtää|ymmärtää}# jokin asia	comprehend	11.0
+g<15/2+	0	ok	ok	fi-pt	pieni	sellainen, joka tai mikä on #{koko|kooltaan}# #{vähäinen|vähäinen}#; lukumäärältään vähäinen; kireä, liian pientä kokoa	minúsculo	11.0
+g<15/2+	0	ok	ok	fi-ru	tulos	se, mihin tekeminen #{päättyä|päättyy}#, #{lopputulos|lopputulos}#	итог	12.5
+g<15/2+	0	ok	ok	fi-sv	grafiitti	metallinkiiltoinen läpinäkymätön #{hiili|hiilen}# allotrooppinen muoto	blyerts	10.0
+g<15/2+	0	ok	ok	fr-la	pisser	Uriner	meiere	10.0
+g<15/2+	0	ok	ok	fr-pt	achat	Chose achetée	aquisição	10.0
+g<15/2+	0	ok	ok	fr-ru	lutte		драка	10.0
+g<15/2+	0	ok	ok	fr-sv	lunettes	Paire de lunettes	brillor	10.0
+g<15/2+	0	ok	ok	pl-es	dwucyfrowy	składający się z dwóch cyfr	de dos cifras	10.0
+g<15/2+	0	ok	ok	pl-ru	wycieraczka	(motoryzacja) (lotnictwo, lotniczy) ruchomy element wyposażenia pojazdów, oczyszczający szybę z nieczystości ograniczających widoczność;	дворник	11.0
+g<15/2+	0	ok	ok	pt-el	egoísmo		φιλαυτία	10.0
+g<15/2+	0	ok	ok	pt-en	coma	(Medicina) estado patológico de inconsciência em que, até onde se sabe, o organismo mantém pouco mais do que as funções respiratória e circulatória:	state of coma	10.0
+g<15/2+	0	ok	ok	pt-es	Libra	(astrologia) sétimo signo do zodíaco, relacionado aos que nascem entre os dias 23 de setembro e 22 de outubro	Balanza	10.0
+g<15/2+	0	ok	ok	ru-de	георгин		Georgine	10.0
+g<15/2+	0	ok	ok	ru-en	лавр	растение	Grecian laurel	10.0
+g<15/2+	0	ok	ok	ru-es	агрессор		agresora	10.0
+g<15/2+	0	ok	ok	sv-de	meja	ta ner, föra undan	abmähen	10.0
+g<15/2+	0	ok	ok	sv-es	lem	kroppsdel	extremidad	10.0
+g<15/2+	0	sense	sense	de-el	Schwein	Schimpfwort für einen gemeinen Menschen	χοίρος	10.0
+g<15/2+	0	sense	sense	de-pl	frei	nicht besetzt	swobodny	10.0
+g<15/2+	0	sense	sense	en-de	soft	gentle	lau	10.0
+g<15/2+	0	sense	sense	en-de	surrogate mother	woman who gives birth to a child not her own	Ersatzmutter	10.0
+g<15/2+	0	sense	sense	en-el	success	achievement of one's aim or goal	προκοπή	10.0
+g<15/2+	0	sense	sense	fr-en	Renaissance		revival	10.0
+g<15/2+	0	sense	sense	nl-en	leeuw	1. Panthera leo een groot katachtig roofdier met lange manen	Leo	12.0
+g<15/2+	0	sense	sense	pl-cs	oś	(matematyka, matematyczny) prosta, na której wyróżniono zwrot i punkt O zwany zerowym oraz ustalono odcinek jednostkowy;	hřídel	10.0
+g<15/2+	0	sense	sense	pt-fi	siciliano	a língua desse povo	sisilialainen	10.0
+g<15/2+	0	unsure	wrong	da-de	kalender		Kalendar	10.0
+g<15/2+	0	wrong	wrong	ca-sv	missatge		nyhet	11.0
+g<15/2+	0	wrong	wrong	da-de	føderal		Bund	10.0
+g<15/2+	0	wrong	wrong	en-ca	case	actual event, situation, or fact	ca	10.0
+g<15/2+	0	wrong	wrong	en-es	grater	a tool with which one grates	escofina	10.0
+g<15/2+	0	wrong	wrong	la-fr	formica		fremi	10.0
+g<15/2+	0	wrong	wrong	lt-en	paprastas	paprastas	clear cut	10.0
+g<15/2+	0	wrong	wrong	pl-id	morze	(geografia, geograficzny) (hydrologia, hydrologiczny) duży zbiornik słonej wody mający połączenie z oceanem;	ծով	10.0
+g<15/2+	0	wrong	wrong	sv-pl	par	1. två personer eller saker som hör ihop	dwa	10.0
+g<15/2+	1	ok	ok	en-fi	enough	sufficient	riittävän	10.0

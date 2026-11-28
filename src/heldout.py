@@ -184,7 +184,10 @@ def stratum(good, score, slot):
         if score < 2:
             return "fb<2"
         return "fb2-15/1" if slot == 0 else ("fb2-10" if score < 10 else "fb10-15") + "/2+"
-    return ("g15-30" if score < 30 else "g30+") + ("/1" if slot == 0 else "/2+")
+    if slot == 0:
+        return ("g15-30" if score < 30 else "g30+") + "/1"
+    return ("g<15" if score < 15 else "g15-20" if score < 20
+            else "g20-30" if score < 30 else "g30+") + "/2+"
 
 
 def fp_shares():
