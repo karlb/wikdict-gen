@@ -181,7 +181,9 @@ def stratum(good, score, slot):
     reaches production's IS_GOOD_THRESHOLD (not a variant's, which would relabel
     the same rows)."""
     if not good:
-        return "fb<2" if score < 2 else "fb2-15"
+        if score < 2:
+            return "fb<2"
+        return "fb2-15/1" if slot == 0 else ("fb2-10" if score < 10 else "fb10-15") + "/2+"
     return ("g15-30" if score < 30 else "g30+") + ("/1" if slot == 0 else "/2+")
 
 
