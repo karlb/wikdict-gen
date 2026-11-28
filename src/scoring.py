@@ -58,7 +58,8 @@ FALLBACK_MIN_SCORE = 2
 # Groups below IS_GOOD_THRESHOLD use the smaller FALLBACK_AGG_STEP, so a fallback
 # group can ship a second target from 10. Measured on heldout (2026-11-27):
 # step 20 -> 15 +11.5k value; fallback step 10 +97k, its added rows ~12% wrong.
-AGG_SCORE_STEP = 15
+# Step 15 -> 12 (2026-11-28) +12.1k; the 12-15 rows it adds price at 14% wrong.
+AGG_SCORE_STEP = 12
 FALLBACK_AGG_STEP = 10
 
 # --- TEI adaptive threshold (tei.py) -----------------------------------------
