@@ -39,6 +39,8 @@ REVERSE_CORROBORATION = 10
 # perfectly back-linked pivot contributes at most this much. One indirect row is
 # produced per pivot *language*. Linear, not squared, since 2026-11-27: rows it adds
 # were ~9% wrong in two labelled samples (230 rows); heldout +86k value.
+# Siblings (infer.sql) score the same way: heldout +334k (2026-11-28), rows it adds
+# 3-15% wrong (280 labelled); weights 2-5 gained less.
 INDIRECT_MULTIPLIER = 10
 # Min indirect score when no backlink validates the pivot at all.
 INDIRECT_FLOOR = 1

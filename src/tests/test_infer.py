@@ -63,6 +63,38 @@ class TestRenderSql(unittest.TestCase):
         self.assertIn(f"{scoring.DIRECT_SCORE} AS score", sql)
 
 
+class TestSibling(unittest.TestCase):
+    def test_pivot_counts_once(self):
+        """no hund -> de Hund -> ga. en "dog" lists hund and madra: +10 for madra.
+        de backlinks (10) and is a sibling too, but counts once."""
+        import infer
+
+        conn = sqlite3.connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute(
+            """CREATE TABLE all_trans(from_lang, to_lang, lexentry, sense_num,
+            sense, from_vocable, to_vocable, from_importance, to_importance)"""
+        )
+        conn.executemany(
+            "INSERT INTO all_trans VALUES (?, ?, ?, NULL, ?, ?, ?, 1, 1)",
+            [
+                ("no", "de", "nor/hund", "", "hund", "Hund"),
+                ("de", "no", "deu/Hund", "", "Hund", "hund"),
+                ("de", "ga", "deu/Hund", "", "Hund", "madra"),
+                ("de", "ga", "deu/Hund", "", "Hund", "cú"),
+                ("en", "no", "eng/dog", "animal", "dog", "hund"),
+                ("en", "ga", "eng/dog", "animal", "dog", "madra"),
+            ],
+        )
+        infer.merge_stress(conn)
+        conn.create_aggregate("agg_by_score", 2, AggByScore)
+        conn.executescript(infer.render_sql())
+        rows = dict(conn.execute(
+            "SELECT to_vocable, score FROM infer WHERE from_lang = 'no' AND to_lang = 'ga'"
+        ))
+        self.assertEqual(rows, {"madra": 20, "cú": 10})
+
+
 class TestStress(unittest.TestCase):
     def test_stress_variants_merge(self):
         """ве́чер (en edition) and вечер (de edition) ship once, stressed."""
