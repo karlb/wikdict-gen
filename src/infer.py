@@ -79,7 +79,8 @@ def merge_stress(conn):
         SELECT to_lang AS lang, strip_stress(to_vocable) AS plain,
             min(to_vocable) AS stressed
         FROM all_trans
-        WHERE instr(to_vocable, char(769)) OR instr(to_vocable, char(768))
+        WHERE to_lang IN ('ru', 'bg')  -- elsewhere the marks are junk (tr parà)
+            AND (instr(to_vocable, char(769)) OR instr(to_vocable, char(768)))
         GROUP BY 1, 2
         HAVING count(DISTINCT to_vocable) = 1;
         CREATE UNIQUE INDEX stressed_idx ON stressed(lang, plain);
