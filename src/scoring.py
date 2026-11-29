@@ -59,11 +59,13 @@ IS_GOOD_THRESHOLD = 15
 FALLBACK_MIN_SCORE = 2
 # AggByScore diversity gate: each kept translation raises the bar for the next.
 # Groups below IS_GOOD_THRESHOLD use the smaller FALLBACK_AGG_STEP, so a fallback
-# group can ship a second target from 10. Measured on heldout (2026-11-27):
+# group can ship a second target from 4. Measured on heldout (2026-11-27):
 # step 20 -> 15 +11.5k value; fallback step 10 +97k, its added rows ~12% wrong.
 # Step 15 -> 12 (2026-11-28) +12.1k; the 12-15 rows it adds price at 14% wrong.
+# Fallback step 10 -> 4 (2026-11-29) +67k, labelled per 2-point band: 4-8% wrong down
+# to 6, 17% at 4-6; 2 gained within noise.
 AGG_SCORE_STEP = 12
-FALLBACK_AGG_STEP = 10
+FALLBACK_AGG_STEP = 4
 
 # --- TEI adaptive threshold (tei.py) -----------------------------------------
 # tei.py picks a per-pair min score so a pair with TEI_TARGET_GOOD good
