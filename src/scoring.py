@@ -42,7 +42,8 @@ REVERSE_CORROBORATION = 10
 # Siblings (infer.sql) score the same way: heldout +334k (2026-11-28), rows it adds
 # 3-15% wrong (280 labelled); weights 2-5 gained less.
 INDIRECT_MULTIPLIER = 10
-# Min indirect score when no backlink validates the pivot at all.
+# Min score of a pivot path, also when its backlinks miss the source word (was 0:
+# +72k heldout, 2026-11-29).
 INDIRECT_FLOOR = 1
 
 # --- Keep / group thresholds -------------------------------------------------

@@ -95,6 +95,34 @@ class TestSibling(unittest.TestCase):
         self.assertEqual(rows, {"madra": 20, "cú": 10})
 
 
+class TestFloor(unittest.TestCase):
+    def test_missed_backlink_scores_floor(self):
+        """de Hund backlinks to no bikkje, not hund: hund -> madra still scores the floor."""
+        import infer
+
+        conn = sqlite3.connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute(
+            """CREATE TABLE all_trans(from_lang, to_lang, lexentry, sense_num,
+            sense, from_vocable, to_vocable, from_importance, to_importance)"""
+        )
+        conn.executemany(
+            "INSERT INTO all_trans VALUES (?, ?, ?, NULL, '', ?, ?, 1, 1)",
+            [
+                ("no", "de", "nor/hund", "hund", "Hund"),
+                ("de", "no", "deu/Hund", "Hund", "bikkje"),
+                ("de", "ga", "deu/Hund", "Hund", "madra"),
+            ],
+        )
+        infer.merge_stress(conn)
+        conn.create_aggregate("agg_by_score", 2, AggByScore)
+        conn.executescript(infer.render_sql())
+        rows = dict(conn.execute(
+            "SELECT from_vocable, score FROM infer WHERE from_lang = 'no' AND to_lang = 'ga'"
+        ))
+        self.assertEqual(rows, {"hund": scoring.INDIRECT_FLOOR})
+
+
 class TestStress(unittest.TestCase):
     def test_stress_variants_merge(self):
         """ве́чер (en edition) and вечер (de edition) ship once, stressed."""
