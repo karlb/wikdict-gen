@@ -1,64 +1,4 @@
 stratum	in_word_gold	label_a	label_b	pair	word	sense	target	score
-fb2-15/1	0	ok	ok	bg-en	военен		martial	11.0
-fb2-15/1	0	ok	ok	bg-it	люспа		scaglia	11.0
-fb2-15/1	0	wrong	wrong	ca-es	helicòpter	Vehicle aeri amb rotors	autogiro	10.0
-fb2-15/1	0	sense	sense	cs-de	procházet	probírat	durchmachen	2.5
-fb2-15/1	0	ok	ok	de-cs	Atomwaffe	Militär: Waffe, die ihre Explosionsenergie aus kernphysikalischen Prozessen (Kernfusion oder -spaltung) gewinnt	atomová zbraň	2.2
-fb2-15/1	0	ok	ok	de-el	Besessenheit	Religion: (stark) ausgeprägter Erregungszustand, der als „Inbesitznahme“ der betroffenen Person durch eine übernatürliche Kraft gedeutet wird, die in der Regel in der christlichen Theologie auf das Eindringen eines Dämons, eines Geistes oder einer Gottheit zurückgeführt wird	δαιμονισμός	10.0
-fb2-15/1	0	ok	ok	de-es	Hausfreund	Geliebter einer verheirateten Frau	chichisbeo	12.5
-fb2-15/1	0	ok	ok	de-ja	Grundstein	der erste, beim Bau eines Gebäudes symbolisch gesetzte Stein	礎石	10.0
-fb2-15/1	0	unsure	unsure	de-nl	Luftspiegelung	optischer Effekt, der durch die Ablenkung von Lichtstrahlen an unterschiedlich warmen Luftschichten verursacht wird, wodurch Landschaften oder Gegenstände gespiegelt werden	luchtweerspiegeling	12.5
-fb2-15/1	0	ok	ok	de-pt	Migration	Geschichte, Politik, Soziologie: Wanderung von Menschen oder ganzen Volksgruppen	migração	11.0
-fb2-15/1	0	ok	ok	en-de	dissemination	act of disseminating	Ausbreitung	11.1
-fb2-15/1	0	sense	sense	en-de	lingual	related to the tongue	sprachlich	10.0
-fb2-15/1	0	ok	ok	en-de	welt	raised mark on the body	Striemen	12.2
-fb2-15/1	0	ok	ok	en-el	about	on every side of	τριγύρω	12.5
-fb2-15/1	0	ok	ok	en-fi	slap in the face	slap in the face or on the cheek	korvapuusti	2.5
-fb2-15/1	0	wrong	wrong	en-ja	extreme	excessive, or far beyond the norm	極めて	10.0
-fb2-15/1	0	ok	ok	en-la	infirmary	place where sick or injured people are cared for, especially a small hospital	valetudinarium	11.1
-fb2-15/1	0	ok	ok	en-nl	chyme	partly digested food passed from the stomach to the duodenum	chymus	10.0
-fb2-15/1	1	sense	sense	en-nl	doormat	someone that is over-submissive to other's wishes	deurmat	10.0
-fb2-15/1	1	ok	ok	en-nl	hatch	An opening in a wall at window height for the purpose of serving food or other items. A pass through.	luik	2.5
-fb2-15/1	1	wrong	wrong	en-pl	anticommunist	opposed to communism	antykomunista	2.5
-fb2-15/1	0	ok	ok	en-pl	drunkenness	state of being drunk	nietrzeźwość	10.0
-fb2-15/1	0	ok	ok	en-ru	far right	extreme right wing	ультраправые	2.5
-fb2-15/1	0	ok	ok	es-en	advertir	Dirigir la atención u observar, reparar en algo.	notice	10.0
-fb2-15/1	0	ok	ok	es-en	suficientemente	Bastante.	enough	3.5
-fb2-15/1	0	ok	ok	es-en	teravoltio		tera-volt	10.0
-fb2-15/1	0	unsure	unsure	es-it	rodaje	Acción de filmar una película.	filmazione	2.5
-fb2-15/1	0	ok	ok	es-pl	medievo	Historia| Edad de la periodización convencional de la historia occidental, comprendida entre el siglo V —con la caída del Imperio Romano de Occidente— y el XV —con el descubrimiento de América, la caída del Imperio Romano de Oriente, la invención de la imprenta y el fin de la Guerra de los Cien Años	średniowiecze	11.0
-fb2-15/1	0	ok	ok	fi-en	määrätä	#{asettaa|asettaa}# #{määräävä|määräävästi}# #{ohjeistaa|ohjeistaen}#	decree	11.0
-fb2-15/1	0	wrong	wrong	fi-fr	ääneen	käyttäen #{puhe|puhe}##{ääni|ääntä}# kuuluvasti	fort	3.5
-fb2-15/1	0	wrong	wrong	fi-ru	miehekäs	#{maskuliininen|maskuliininen}#, #{mies|miehelle}# tyypillinen	мужеподобный	10.0
-fb2-15/1	0	ok	ok	fr-de	pionnière	Femme	Pionier	2.5
-fb2-15/1	0	ok	ok	fr-en	caïque vautourin		Vulturine Parrot	10.0
-fb2-15/1	0	ok	ok	fr-en	entremetteur		pimp	10.0
-fb2-15/1	0	ok	ok	fr-es	pédalo		bicicleta acuática	10.0
-fb2-15/1	0	wrong	wrong	fr-es	sulfurique		sulfúreo	10.0
-fb2-15/1	0	ok	ok	fr-fi	allégresse		iloisuus	10.0
-fb2-15/1	0	ok	ok	fr-fi	piété	Attachement aux devoirs et aux pratiques de la religion	hurskaus	10.0
-fb2-15/1	0	ok	ok	fr-it	pacificateur		paciere	10.0
-fb2-15/1	1	ok	ok	fr-nl	verser		gieten	10.0
-fb2-15/1	0	ok	ok	fr-no	assassinat		mord	3.6
-fb2-15/1	0	ok	ok	it-es	intrecciare		trenzar	11.0
-fb2-15/1	0	ok	ok	ku-fr	alole		dédale	11.0
-fb2-15/1	0	ok	ok	ku-zh	îsawîtî		基督教	2.0
-fb2-15/1	0	ok	ok	nl-en	niettemin		yet	10.0
-fb2-15/1	1	ok	ok	nl-es	ruw	2. grof, onbesuisd	áspero	12.5
-fb2-15/1	0	ok	ok	nl-fr	vloeken	1. uitroepen van vloekwoorden, beledigende taal gebruiken	blasphémer	12.0
-fb2-15/1	0	ok	ok	pt-es	justo	apertado (principalmente em se falando de peças de roupa)	ajustado	2.5
-fb2-15/1	0	sense	sense	ru-id	взять	схватить, захватить, поднять с пола или снять с поверхности	bawa	2.5
-fb2-15/1	0	ok	ok	ru-tr	шепелявить		peltek konuşmak	11.0
-fb2-15/1	0	ok	ok	sv-de	säd	sädesvätska	Samen	11.0
-fb2-15/1	1	sense	sense	sv-en	avleda	bilda avledning	divert	12.5
-fb2-15/1	0	ok	ok	sv-fi	moskovit	invånare i (medeltida furstendömet) Moskva, Moskvariket, Ryssland	moskovalainen	12.5
-fb2-15/1	0	wrong	wrong	sv-it	avbilda		copiare	2.5
-fb2-15/1	0	ok	ok	sv-it	riva	riva hårt	grattugiare	10.0
-fb2-15/1	0	ok	ok	sv-ru	sedan	efter någonting	затем	8.7
-fb2-15/1	0	ok	ok	tr-fi	kasiyer		kassamyyjä	10.6
-fb2-15/1	0	ok	ok	tr-fr	değişmez		immuable	12.5
-fb2-15/1	0	ok	ok	zh-fr	懲罰		peine	5.0
-fb2-15/1	0	ok	ok	zh-la	太陽/翻譯		sol	7.0
 fb<2	0	ok	ok	ca-la	picada	Ferida	ictus	1.0
 fb<2	0	wrong	wrong	cs-fr	nepřístojný		assorti	1.0
 fb<2	0	ok	ok	cs-fr	polívka	tekutý pokrm	bouillon	1.0
@@ -399,160 +339,6 @@ hit	1	ok	ok	sv-no	Ukraina		Ukraina	70.0
 hit	1	ok	ok	tr-fr	bahar		printemps	18.6
 hit	1	ok	ok	zh-cs	爪哇	印度尼西亞島嶼名	Jáva	2.0
 hit	1	ok	ok	zh-en	簽證	入境許可	visa	11.0
-fb10-15/2+	0	ok	ok	bg-es	див		montaraz	10.0
-fb10-15/2+	0	ok	ok	ca-es	assaltar		acometer	10.0
-fb10-15/2+	0	ok	ok	ca-es	atorgar		conceder	10.0
-fb10-15/2+	0	ok	ok	ca-es	gai		colorido	10.0
-fb10-15/2+	0	ok	ok	ca-es	geni	Persona dotada	genia	10.0
-fb10-15/2+	0	ok	ok	ca-la	timoner	Qui governa el timó	rector	10.0
-fb10-15/2+	0	ok	ok	ca-lt	joier	Persona que fa o ven joies	juvelyrė	10.0
-fb10-15/2+	0	ok	ok	ca-ru	evaporació		парообразование	10.0
-fb10-15/2+	0	ok	ok	cs-de	příloha	soubor	Attachment	10.0
-fb10-15/2+	0	ok	ok	cs-de	sochař	tvůrce soch	Bildner	10.0
-fb10-15/2+	0	ok	ok	cs-de	struhadlo		Küchenreibe	10.0
-fb10-15/2+	0	ok	ok	da-es	frivillig		voluntariamente	10.0
-fb10-15/2+	0	ok	ok	da-fr	spædbarn		poupon	10.0
-fb10-15/2+	0	ok	ok	de-en	diffus	Chemie, Physik: zerstreut; unscharf, schwer abgrenzbar	unclear	10.0
-fb10-15/2+	0	ok	ok	de-es	Quatsch	abwertend: unkluge, ungereimte Aussage oder Aussagen	sandez	10.0
-fb10-15/2+	0	ok	ok	de-it	Spätmittelalter	Geschichte: Zeitabschnitt von circa 1250 bis 1500 nach Christus in Europa und dem Mittelmeerraum	tardo Medioevo	10.0
-fb10-15/2+	0	ok	ok	de-ja	Schreiben	Vorgang des schriftlichen Verfassens von Text	書き	10.0
-fb10-15/2+	0	ok	ok	de-pl	minimieren	Mathematik: etwas so klein wie möglich machen, auf den niedrigsten erreichbaren Wert (das Minimum) senken	zminimalizować	10.0
-fb10-15/2+	0	ok	ok	de-sv	Stapel	etwas, das entsteht, wenn man gleichartige Dinge ordentlich aufeinanderlegt	trave	10.0
-fb10-15/2+	0	ok	ok	el-es	χρονογραμμή		línea de tiempo	10.0
-fb10-15/2+	0	ok	ok	en-ca	villain	bad person in a stage or screen play	malvat	10.0
-fb10-15/2+	0	ok	ok	en-da	a-	not, without, opposite of	in-	10.0
-fb10-15/2+	0	ok	ok	en-el	mullet	fish of the family Mugilidae (grey mullets)	χειλονάρι	10.0
-fb10-15/2+	0	ok	ok	en-it	go away	to travel somewhere, especially on holiday or vacation	fare un viaggio	10.0
-fb10-15/2+	0	ok	ok	en-ja	pistol	handgun	ハジキ	10.0
-fb10-15/2+	0	ok	ok	en-ru	lifestyle	style of living	уклад	10.0
-fb10-15/2+	0	ok	ok	es-de	protoindoeuropeo		Urindogermanisch	10.0
-fb10-15/2+	0	ok	ok	es-de	silla de ruedas		Krankenfahrstuhl	10.0
-fb10-15/2+	0	ok	ok	es-ru	incognoscible	Que no se puede averiguar ni saber.	непостижимый	10.0
-fb10-15/2+	0	ok	ok	fi-de	ajanjakso	kahden peräkkäisen ajankulun havaintokohdan välillä vallinnut #{aika|aika}#	Zeit	10.0
-fb10-15/2+	0	ok	ok	fi-en	moskovalainen	#{Moskova|Moskovasta}# peräisin oleva tai Moskovaan liittyvä	of Moscow	10.0
-fb10-15/2+	0	ok	ok	fi-es	reititin	laite, joka #{tietoverkko|tietoverkoissa}# ohjaa #{viestipaketti|viestipaketteja}# verkon osasta toiseen #{paketti|pakettien}# sisältämän #{osoite|osoitetiedon}# ja mahdollisesti (toteutustavasta riip	router	10.0
-fb10-15/2+	0	ok	ok	fi-pl	aktivisti	henkilö, joka toimii #{kansalainen|kansalaisen}# ominaisuudessa ja #{suora toiminta|suoran toiminnan}# keinoin jonkin #{poliittinen|poliittisen}# tai #{eettinen|eettisen}# tavoitteen saavuttamiseksi; 	aktywistka	10.0
-fb10-15/2+	0	ok	ok	fi-ru	maaorja	henkilö, joka on sidottu ilman muutto-oikeutta omaan #{asuinpaikka|asuinpaikkaansa}# jonka #{omistaa|omistaa}# joku toinen, voidaan myös määrätä korvaamaan työllä #{herra|herralleen}# hänen omistamans	холоп	10.0
-fb10-15/2+	0	ok	ok	fr-cs	bouvière		horavka obecná	10.0
-fb10-15/2+	0	ok	ok	fr-de	graphiste		Graphiker	10.0
-fb10-15/2+	0	ok	ok	fr-en	quintal		metric centner	10.0
-fb10-15/2+	0	ok	ok	fr-es	dépasser les bornes		extralimitarse	10.0
-fb10-15/2+	0	ok	ok	fr-es	entreprise publique		empresa nacional	10.0
-fb10-15/2+	0	ok	ok	fr-es	forêt noire	Gâteau	torta Selva Negra	10.0
-fb10-15/2+	0	ok	ok	fr-fi	ambigu		tulkinnanvarainen	10.0
-fb10-15/2+	0	ok	ok	fr-it	y	À cet endroit	lì	11.6
-fb10-15/2+	0	ok	ok	fr-ja	langue des signes américaine		米国手話	10.0
-fb10-15/2+	0	ok	ok	fr-ru	zélé		усердный	10.0
-fb10-15/2+	0	ok	ok	fr-sv	servante	Employée aux travaux de ménage	tjänsteflicka	10.0
-fb10-15/2+	0	ok	ok	fr-tr	privé		hususi	10.0
-fb10-15/2+	0	ok	ok	fr-tr	susceptible	Qui est capable de recevoir certaines qualités, certaines impressions, certaines modifications. — Note : Se dit tant au sens physique qu’au sens moral	müsâit	10.0
-fb10-15/2+	0	ok	ok	ja-en	簿記		accounting	11.0
-fb10-15/2+	0	ok	ok	lt-en	peslys	lt	black kite	10.0
-fb10-15/2+	0	ok	ok	lt-ja	mizantropija	lt	厭人	10.0
-fb10-15/2+	0	ok	ok	nl-de	verzekeraar	1. een bedrijf dat tegen betaling van een premie een bepaald risico voor een klant dekt	Versicherungsträger	10.0
-fb10-15/2+	0	ok	ok	nl-en	speenvarken	1. een big dat nog gezoogd wordt	sucking-pig	10.0
-fb10-15/2+	0	ok	ok	nl-pt	emotioneel	1. zeer vatbaar voor gevoelens	emotivo	10.0
-fb10-15/2+	0	ok	ok	no-de	skremme	gjøre slik at noen blir redde	ängstigen	11.0
-fb10-15/2+	0	ok	ok	pl-de	baczność	(wojskowość, wojskowy) (harcerski) komenda nakazująca przyjęcie postawy stojącej, wyprostowanej, z rękami wyciągniętymi wzdłuż ciała i przylegającymi do boków, stopami złączonymi	Habtachtstellung	10.0
-fb10-15/2+	0	ok	ok	pl-de	oszukańczy	opierający się na oszustwie, nieuczciwości	schwindlerisch	10.0
-fb10-15/2+	0	ok	ok	pl-el	procesja	(religioznawstwo, religia, religioznawczy, religijny) grupa wiernych w pochodzie, często ze śpiewem eksponująca przedmioty kultu;	περιφορά	10.0
-fb10-15/2+	0	ok	ok	pl-en	gołąbek	(kulinaria, kulinarny, kulinarnie) danie z ryżu i mielonego mięsa zawiniętego w liście kapusty;	stuffed cabbage	10.0
-fb10-15/2+	0	ok	ok	pl-ja	elektryczny	związany z elektrycznością; działający przy wykorzystaniu elektryczności	電気的	10.0
-fb10-15/2+	0	ok	ok	pl-ru	zbocze	(geografia, geograficzny) pochyły teren stanowiący część góry, wzgórza, doliny czy wąwozu	косогор	10.0
-fb10-15/2+	0	ok	ok	pt-de	destruidor		Vernichter	10.0
-fb10-15/2+	0	ok	ok	pt-fi	beluga		beluga	10.0
-fb10-15/2+	0	ok	ok	pt-tr	definido		tarif edilen	10.0
-fb10-15/2+	0	ok	ok	pt-zh	prado		草地	10.0
-fb10-15/2+	0	ok	ok	ru-de	хитрый	лукавый	abgefeimt	12.0
-fb10-15/2+	0	ok	ok	ru-en	солонка		salt shaker	10.0
-fb10-15/2+	0	ok	ok	sv-es	trendig	som hör till den senaste trenden	a la última	10.0
-fb10-15/2+	0	ok	ok	sv-fr	bestraffa	utdela ett straff	pénaliser	10.0
-fb10-15/2+	0	ok	ok	sv-it	välutrustad	som har en ansenligt stor penis	dotato	10.0
-fb10-15/2+	0	ok	ok	sv-nl	spelkonsol	dator	spelconsole	10.0
-fb10-15/2+	0	sense	sense	de-it	festhalten	an etwas festhalten: ein Konzept beibehalten	reggersi	10.0
-fb10-15/2+	0	sense	sense	en-bg	employ	to put into use	дам служба	10.0
-fb10-15/2+	0	sense	sense	en-ca	massive	of great size, significance or import; overwhelming	massís	10.0
-fb10-15/2+	0	sense	sense	no-de	blåse	lage toner med blåseinstrument	pusten	10.0
-fb10-15/2+	0	sense	sense	sv-de	marginal	textram	Gewinnmarge	10.0
-fb10-15/2+	0	sense	wrong	fi-en	painolasti	laivan tai muun aluksen arvotonta lisäkuormaa, jonka tarkoituksena on #{vakauttaa|vakauttaa}# alusta ja saada aikaan kulun kannalta edullinen syväys	deadweight	10.0
-fb10-15/2+	0	unsure	wrong	bg-fr	наложителен		forcé	10.0
-fb10-15/2+	0	wrong	wrong	bg-de	решетка		Steuergitter	10.0
-fb10-15/2+	0	wrong	wrong	en-da	mezzanine	intermediate floor	trappeafsats	10.0
-fb10-15/2+	0	wrong	wrong	en-fr	dislike	not to like something	réprouver	10.0
-fb10-15/2+	0	wrong	wrong	en-ru	Gouda	cheese	Хоуда	10.0
-fb10-15/2+	0	wrong	wrong	et-de	anoreksia	Isutus, millega kaasneb kõhnumine.	Eßstörungen	10.0
-fb10-15/2+	0	wrong	wrong	fi-et	superlatiivi	#{yliaste|yliaste}#, vertailuaste, joka ilmaisee #{komparaatio|komparaation}# korkeimman asteen.	ülim	10.0
-fb10-15/2+	0	wrong	wrong	fr-it	standard	Élément de référence, règle fixée pour définir ou évaluer un produit, une méthode de travail, une quantité à produire, le montant d’un budget	tenore	10.0
-fb10-15/2+	0	wrong	wrong	fr-sv	envahir	Occuper par force (sens général)	överfalla	10.0
-fb10-15/2+	0	wrong	wrong	it-en	disattivare	interrompere il funzionamento di un apparecchio, rendendolo inattivo	opt out	10.0
-fb10-15/2+	0	wrong	wrong	nl-de	schil	1. buitenste bekleding van een vrucht	Beerenhülse	10.0
-fb10-15/2+	0	wrong	wrong	pl-ru	brudnopis	tekst roboczy	черновой	10.0
-fb10-15/2+	0	wrong	wrong	sv-en	korpus	textmängd	base	10.0
-fb10-15/2+	0	wrong	wrong	sv-nl	sväva	flyta i luften	vloeien	10.0
-fb10-15/2+	0	wrong	wrong	tr-fi	aldırmak		tarkkailla	10.0
-fb10-15/2+	1	sense	sense	de-bg	Faktor	Mathematik: Operand der Multiplikation, Teil eines Produktes	фактор	10.0
-fb10-15/2+	1	sense	sense	en-pl	maid	young female	służąca	10.0
-fb10-15/2+	1	wrong	sense	en-bg	alternative	a situation which allows a choice between two or more possibilities	алтернативен	10.0
-fb2-10/2+	0	ok	ok	ca-es	dominicà	Relatiu o pertanyent	dominica	5.0
-fb2-10/2+	0	ok	ok	ca-es	emmetzinar		aponzoñar	5.0
-fb2-10/2+	0	ok	ok	cs-el	zkrotit		εξημερώνω	5.0
-fb2-10/2+	0	ok	ok	cs-fr	pomluva	lživé negativní tvrzení	calomnie (orale)	5.0
-fb2-10/2+	0	ok	ok	de-bg	Oheim	veraltet: Onkel; ursprünglich nur: der Bruder der Mutter	чичо	5.0
-fb2-10/2+	0	ok	ok	de-en	Wiederherstellung	das in einen wieder funktionierenden Zustand Versetzen	fix	5.0
-fb2-10/2+	0	ok	ok	de-es	Ansage	Bekanntmachung zu einem bestimmten Zweck	aviso	5.0
-fb2-10/2+	0	ok	ok	de-fr	Buchumschlag	zusätzliche Hülle zur Information, für Werbezwecke oder zum Schutz für ein Buch	liseuse	5.0
-fb2-10/2+	0	ok	ok	de-sv	verirren	reflexiv: sich ungewollt vom richtigen Weg entfernen und sich nicht mehr auskennen; durch Zufall, ohne Absicht an eine bestimmte Stelle kommen	förirra	5.0
-fb2-10/2+	0	ok	ok	en-bg	bureau de change	a place where foreign currency can be exchanged	чейндж бюро	5.0
-fb2-10/2+	0	ok	ok	en-bg	periodical	publication that appears at fixed intervals	списание	7.5
-fb2-10/2+	0	ok	ok	en-de	embezzler	one who steals money they have been trusted with	Defraudant	5.0
-fb2-10/2+	0	ok	ok	en-es	faint	the act of fainting	síncope	5.3
-fb2-10/2+	0	ok	ok	en-es	rowboat	small boat that is rowed	bote de remo	5.0
-fb2-10/2+	0	ok	ok	en-fr	phthisic	of or relating to phthisis	tuberculeux	5.0
-fb2-10/2+	0	ok	ok	en-ja	hard drive	device used for storing large amounts of data	ハードディスクドライブ	5.0
-fb2-10/2+	0	ok	ok	en-la	block	to prevent passing	intercludere	5.0
-fb2-10/2+	0	ok	ok	en-la	persevere	persist steadfastly	persevero	5.0
-fb2-10/2+	0	ok	ok	en-pt	natural science	science involved in studying phenomena or laws of the physical world	ciências naturais	5.0
-fb2-10/2+	0	ok	ok	en-tr	hearse	vehicle for transporting dead	cenaze nakil aracı	5.0
-fb2-10/2+	0	ok	ok	es-da	totalmente		fuldstændig	5.0
-fb2-10/2+	0	ok	ok	fi-fr	valvoja	henkilö, joka #{valvoa|valvoo}# että asiat menevät hyvin	superviseuse	5.0
-fb2-10/2+	0	ok	ok	fi-it	taata		assicurare	5.0
-fb2-10/2+	0	ok	ok	fr-cs	expresso		espreso	5.0
-fb2-10/2+	0	ok	ok	fr-ja	concurrence		コンペティション	5.0
-fb2-10/2+	0	ok	ok	ku-da	sîngsor		rødkælk	6.3
-fb2-10/2+	0	ok	ok	ku-da	şagirt		elev	7.0
-fb2-10/2+	0	ok	ok	ku-en	pergala rojê		solar system	8.0
-fb2-10/2+	0	ok	ok	ku-en	ser jê kirin	serê heywanekî jê birîn daku goştê wî bo xwarinê were bikaranîn	butcher	8.0
-fb2-10/2+	0	ok	ok	ku-it	meaş		stipendio	8.5
-fb2-10/2+	0	ok	ok	no-de	vedlegg		Beilage	5.0
-fb2-10/2+	0	ok	ok	pl-el	bezstronność	cecha tego, co jest bezstronne, kto jest bezstronny	ουδετερότητα	5.0
-fb2-10/2+	0	ok	ok	ru-de	футурист		Futuristin	5.0
-fb2-10/2+	0	ok	ok	sv-bg	tydlig		явен	5.0
-fb2-10/2+	0	ok	ok	sv-fi	oskuld	egenskap	neitseellisyys	5.0
-fb2-10/2+	0	ok	ok	sv-fr	alltså	som följer av det nyss sagda	ainsi	8.5
-fb2-10/2+	0	ok	ok	sv-fr	avsiktligt	avledning till adjektivet avsiktlig	à dessein	5.0
-fb2-10/2+	0	ok	ok	sv-ru	utrota	tillintetgöra, förgöra	истреблять	5.0
-fb2-10/2+	0	sense	ok	ca-es	georgià	Llengua	georgiana	5.0
-fb2-10/2+	0	sense	ok	en-la	fellow	companion; comrade	conlega	5.0
-fb2-10/2+	0	sense	sense	en-ru	accord	agreement or concurrence of opinion	договор	5.0
-fb2-10/2+	0	sense	sense	fi-de	edes	#{ainakin|ainakin}#, #{vähintään|vähintään}#	sogar	5.0
-fb2-10/2+	0	unsure	unsure	lt-en	kuzė	arklys	pommel horse	6.0
-fb2-10/2+	0	wrong	sense	ku-it	nasîn		sapere	5.0
-fb2-10/2+	0	wrong	unsure	lt-en	juodkartis	arklys	pommel horse	6.0
-fb2-10/2+	0	wrong	wrong	bg-es	пюре		mezcla	5.0
-fb2-10/2+	0	wrong	wrong	bg-ru	чертожник		художница	5.0
-fb2-10/2+	0	wrong	wrong	de-en	Gram	tiefer Kummer	worry	6.0
-fb2-10/2+	0	wrong	wrong	de-es	selbstbewusst	voller Selbstwertgefühl, ohne am eigenen Tun und Wirken zu zweifeln	autoseguro	5.0
-fb2-10/2+	0	wrong	wrong	de-it	staunen	sich über etwas wundern	domandàrsi	5.0
-fb2-10/2+	0	wrong	wrong	de-ja	unterschreiben	ein Dokument mit der Unterschrift des eigenen Namens versehen, seinen Namen/seine Unterschrift/sein Zeichen unter ein Dokument / ein Gesetz / einen Vertrag setzen	合図する	5.0
-fb2-10/2+	0	wrong	wrong	de-sv	hier und da	lokal: an manchen Stellen, an einigen Orten	ställe	5.0
-fb2-10/2+	0	wrong	wrong	el-es	αιχμή		cima	6.0
-fb2-10/2+	0	wrong	wrong	en-et	revenge	retaliatory action	neim	5.0
-fb2-10/2+	0	wrong	wrong	en-it	stag	adult male deer	cornuto	5.0
-fb2-10/2+	0	wrong	wrong	en-ru	eukaryotic	having complex cells	эукариот	5.0
-fb2-10/2+	0	wrong	wrong	es-de	derrota	Milicia| Retirada desordenada de un ejército vencido y, por extensión, al mismo combate desgraciado que la origina.	Auflösung	5.0
-fb2-10/2+	0	wrong	wrong	ku-en	xezal		stag	5.0
-fb2-10/2+	0	wrong	wrong	pl-ru	konserwatysta	(politologia, polityka, politologiczny, polityczny) członek partii konserwatywnej lub jej sympatyk	тори	5.0
-fb2-10/2+	0	wrong	wrong	sv-fi	fallgrop	fallgrop	riski	5.0
 g15-20/2+	0	ok	ok	bg-tr	демонстрация		nümayiş	15.0
 g15-20/2+	0	ok	ok	bg-tr	яребица		keklik	15.0
 g15-20/2+	0	ok	ok	ca-es	sumar	Comptar quantitats	adicionar	15.0
@@ -673,3 +459,183 @@ g<15/2+	0	wrong	wrong	lt-en	paprastas	paprastas	clear cut	10.0
 g<15/2+	0	wrong	wrong	pl-id	morze	(geografia, geograficzny) (hydrologia, hydrologiczny) duży zbiornik słonej wody mający połączenie z oceanem;	ծով	10.0
 g<15/2+	0	wrong	wrong	sv-pl	par	1. två personer eller saker som hör ihop	dwa	10.0
 g<15/2+	1	ok	ok	en-fi	enough	sufficient	riittävän	10.0
+fb2-10/2+	0	ok	ok	ku-pt	hevserî		matrimônio	5.0
+fb2-10/2+	0	ok	ok	de-pt	makellos	ohne jeden Makel	ilibado	5.0
+fb2-10/2+	0	ok	ok	fr-ru	calomniateur		клеветница	5.0
+fb2-15/1	0	sense	ok	en-bg	spatula	thin hand tool for handling chemicals or other materials	шпакла	5.0
+fb10-15/2+	0	wrong	wrong	en-fr	bedstead	bed framework	de lit	10.0
+fb2-15/1	0	ok	ok	fr-en	loriquet vert		Scaly-breasted Lorikeet	10.0
+fb10-15/2+	0	unsure	ok	ca-es	ronyonera	Cartera	cangura	11.0
+fb2-15/1	0	ok	ok	de-cs	Zehntausendeck	Mathematik, Geometrie: geometrische Figur mit zehntausend Ecken	10000-úhelník	3.3
+fb2-10/2+	0	ok	ok	de-it	anfachen	übertragen: psychische oder gesellschaftliche Vorgänge verstärken	ravvivare	5.0
+fb10-15/2+	0	wrong	wrong	fr-de	inquiétante étrangeté		Verstörende	10.0
+fb2-15/1	0	ok	ok	fr-id	bulletin de vote		kertas suara	10.0
+fb2-10/2+	0	ok	ok	ku-cs	bermîl		barel	4.0
+fb2-10/2+	0	wrong	wrong	en-ga	vixen	female fox	madra rua	7.0
+fb2-15/1	0	ok	ok	en-pl	tetradecahedron	geometry	czternastościan	10.0
+fb10-15/2+	0	ok	ok	sv-fi	fruktlös	som inte ger resultat	hyödytön	10.0
+fb10-15/2+	0	ok	ok	fr-pl	DDT		azotox	10.0
+fb2-10/2+	0	ok	ok	ku-nl	balkêş		opvallend	5.0
+fb2-10/2+	0	ok	ok	cs-en	egoizmus	upřednostňování vlastního prospěchu	selfishness	4.0
+fb2-10/2+	0	ok	ok	ja-fr	オーロラ	(天文学) 天体の両極地方で見られる大気の発光現象。極光。	aurore boréale	9.3
+fb10-15/2+	0	ok	wrong	ca-la	inspirar	2. Infondre en altre alguna cosa com ànim, valor	iniciō	10.0
+fb2-10/2+	0	ok	ok	de-en	sämtlich	drückt aus, dass alle von einer bestimmten Gruppe gemeint sind	whole	6.3
+fb2-15/1	0	wrong	wrong	ru-it	внушение	воздействие на кого-либо с целью создания у него определённого состояния, мнения или побуждения к определённым действиям	suggerimento	3.0
+fb2-10/2+	0	ok	ok	tr-sv	cürüm		förbrytelse	5.0
+fb2-15/1	0	ok	ok	en-el	ring road	highway	περιφερειακή οδός	5.0
+fb2-10/2+	0	ok	wrong	sv-it	tunnelbanestation	station där tunnelbanetåg stannar (i tunnelbanan) för att släppa av och släppa på nya passagerare	fermata	5.0
+fb10-15/2+	0	ok	ok	en-es	Saint Bernard	Saint Bernard breed of Dog	San Bernardo	10.0
+fb10-15/2+	0	ok	ok	en-es	weaponize	make into a weapon	convertir en arma	10.0
+fb10-15/2+	0	sense	sense	cs-fi	deklarace	prohlášení	muuttujan tyypin määrittely	10.0
+fb2-10/2+	0	ok	ok	cs-pl	Jordánec	obyvatel Jordánu	Jordanka	5.0
+fb2-15/1	0	wrong	wrong	ku-ja	-kujî		殺人	3.0
+fb2-10/2+	0	ok	ok	nl-cs	gade	1. echtgenoot, echtgenote	manželka	8.0
+fb10-15/2+	0	ok	ok	de-sv	an Bord	auf, in einem Fahrzeug (insbesondere Wasserfahrzeug, Luftfahrzeug, Raumfahrzeug)	ombord (på)	10.0
+fb2-15/1	0	ok	ok	fr-es	mégoter		buscar el pelo en el huevo	2.0
+fb10-15/2+	0	ok	ok	pl-de	czarnowron	(ornitologia, ornitologiczny) Corvus corone corone Linnaeus, ptak z rodziny krukowatych, cały czarny z zielonkawym połyskiem;	Krähe	12.5
+fb2-10/2+	0	ok	ok	ja-en	くき		stem	6.0
+fb2-15/1	0	sense	sense	cs-fr	smyslový	vztahující se k smyslu	sensuel	12.0
+fb10-15/2+	0	ok	ok	de-bg	Abfahrt	Beginn einer Fahrt (meist zu einem bestimmten Zeitpunkt oder ab einem bestimmten, örtlich festgelegten Punkt)	тръгване	11.6
+fb10-15/2+	0	ok	ok	fi-es	suure	jokin #{yksikkö|yksiköin}# #{mitata|mitattava}# ominaisuus, esim. pituus	grandeza	10.0
+fb2-15/1	0	ok	ok	fr-es	Néréide	Fille de Nérée	nereida	10.0
+fb2-10/2+	0	ok	ok	en-it	shashlik	skewered dish	saslyk	5.0
+fb10-15/2+	0	ok	ok	pl-es	harem	(kulturoznawstwo, wiedza o kulturze, kulturoznawczy) część domu muzułmańskiego, do którego nie mają wstępu obcy mężczyźni;	harem	10.0
+fb2-15/1	0	ok	ok	en-fr	tuck	push the end of fabric out of sight	glisser	2.5
+fb10-15/2+	0	ok	ok	ru-fr	локаут		lockout	10.0
+fb2-15/1	0	ok	ok	pl-it	Dżepetto	(literatura, literaturoznawstwo, literaturoznawczy) fikcyjny stolarz, który stworzył Pinokia;	Geppetto	10.0
+fb2-10/2+	0	ok	ok	cs-tr	ilegální	v rozporu s právními předpisy	yasa dışı	5.0
+fb2-10/2+	0	ok	ok	zh-pl	塞子	瓶塞	zatyczka	6.3
+fb2-10/2+	0	sense	ok	en-es	discharge	to expel or let go	destituir	8.9
+fb2-10/2+	0	wrong	wrong	pl-en	ortodontyczny	związany z ortodoncją	orthodontist	5.0
+fb10-15/2+	0	ok	ok	de-ru	ohne Fleiß kein Preis	nur wenn man sich genügend anstrengt, hat man Erfolg	не попотеешь, не заработаешь	10.0
+fb10-15/2+	0	wrong	wrong	pl-bg	cicho	bez wydawania dźwięku lub o niskim natężeniu dźwięku	тишина	11.0
+fb10-15/2+	0	ok	ok	nl-ru	Tagalog	1. taal die op de Filipijnen gesproken wordt	тагальский	11.0
+fb2-10/2+	0	ok	ok	de-sv	anschaulich	allgemein verständlich (zum Beispiel bei Weitergabe von Informationen)	tydlig	4.8999999999999995
+fb2-15/1	0	ok	ok	fr-it	bouder		immusonirsi	11.0
+fb2-15/1	0	ok	ok	en-nl	whoever	any person or persons that	wie	2.5
+fb2-10/2+	0	unsure	unsure	ku-es	quse		breve	7.0
+fb2-10/2+	0	ok	ok	de-pl	injizieren	Medizin: eine Flüssigkeit in den Körper einspritzen	wstrzykiwać	5.0
+fb10-15/2+	0	ok	ok	en-it	deranged	insane	folle	12.4
+fb10-15/2+	0	ok	ok	pl-sv	hawajski	(językoznawstwo, językoznawczy) język urzędowy na Hawajach;	hawaiianska	10.0
+fb10-15/2+	0	sense	sense	it-la	ignorare	non sapere, non conoscere	neglegō	10.0
+fb2-10/2+	0	wrong	wrong	en-de	hoofed	having a hoof	Huftier	8.3
+fb10-15/2+	0	ok	ok	en-sv	see you later	goodbye	hej så länge	10.0
+fb2-10/2+	0	wrong	wrong	en-cs	escort	group of people who provide safety	konvoj	5.0
+fb2-15/1	0	ok	ok	de-en	einwilligen	seine Zustimmung zu etwas geben	consent	13.600000000000001
+fb2-10/2+	0	wrong	wrong	ku-fi	selîqe	awaz, melodî, newa	aaria	5.0
+fb2-15/1	0	sense	sense	de-tr	Fußweg	Wegstrecke, die zu Fuß zurückgelegt werden kann	yol	3.0
+fb2-15/1	0	wrong	wrong	es-pt	trayecto	Camino recorrido por alguien o algo, yendo de un punto a otro.	caminhada	10.0
+fb2-10/2+	0	ok	ok	sv-cs	hamstra	bygga upp ett lager för framtida förbrukning	zásobit se	5.0
+fb2-10/2+	0	wrong	wrong	en-pl	dine	to eat; to eat dinner or supper	obiad	5.0
+fb10-15/2+	0	ok	ok	ca-it	sud-sud-oest		sud-sud-ovest	10.0
+fb10-15/2+	0	wrong	wrong	fr-nl	hausser	rendre plus haut	op	10.0
+fb10-15/2+	0	ok	wrong	el-fr	κουτορνίθι		bercé trop près du mur	10.0
+fb2-15/1	0	ok	wrong	en-fi	drastic	extreme, severe	voimakas	10.0
+fb2-10/2+	0	sense	sense	de-tr	begegnen	jemanden, meist eher zufällig, treffen	karşılamak	6.0
+fb10-15/2+	0	ok	ok	fi-de	sairastaa	olla #{sairas|sairas}#, #{kärsiä|kärsiä}# jstk #{sairaus|sairaudesta}#	leiden	12.0
+fb2-10/2+	0	ok	ok	bg-el	пленник		κρατούμενος	4.3
+fb2-10/2+	0	ok	ok	pt-ja	efémero		束の間	5.0
+fb2-10/2+	0	ok	ok	es-la	arribar		devenio	5.0
+fb2-15/1	1	sense	sense	de-tr	Skript	Film: Drehbuch	betik	10.0
+fb10-15/2+	0	ok	ok	ja-fi	召喚状		haaste todistajaksi	10.0
+fb2-10/2+	0	ok	ok	de-ru	kommunal	die Kommune, die Gemeinde betreffend; zur Gemeinde gehörend	общинный	5.0
+fb10-15/2+	0	wrong	wrong	en-de	typeset	to set into type	Schriftsatz	10.0
+fb2-10/2+	0	ok	ok	pt-en	pebolim	(Brasil) futebol de mesa	foosball	4.0
+fb10-15/2+	0	wrong	wrong	ru-pl	одновалентный		z jednym dopełnieniem	10.0
+fb2-15/1	0	ok	ok	sv-es	avliden	perfektparticip av avlida	difunto	13.0
+fb10-15/2+	0	ok	ok	en-de	auto da fe	public execution by burning at the stake	Ketzerverbrennung	10.0
+fb10-15/2+	0	ok	ok	el-ja	φωνητικό αλφάβητο		音声記号	10.0
+fb2-15/1	0	ok	ok	es-pt	abacería	Puesto o tienda pública generalista donde se vende todo tipo de mercancías de uso doméstico, especialmente alimentos no perecederos.	armazém	6.5
+fb2-10/2+	0	ok	ok	no-sv	fis	utslipp av tarmgasser fra anus	fjärt	9.5
+fb10-15/2+	0	ok	ok	fr-nl	rabrouer		snauwen	10.0
+fb10-15/2+	0	ok	ok	fi-it	taskukirja	pehmeäkantinen kirja, #{pokkari|pokkari}#	tascabile	11.0
+fb2-10/2+	0	sense	sense	de-tr	Narr	historisch: Gaukler und Spaßmacher an einem Fürstenhof oder komische Figur im Theater	budala	7.8999999999999995
+fb2-15/1	0	ok	ok	pl-de	grzybowy	związany z grzybami, dotyczący grzybów	Pilz-	10.0
+fb2-10/2+	0	ok	ok	ru-cs	пользовательница		uživatel	5.0
+fb2-15/1	0	ok	ok	de-sv	aufwenden	transitiv: etwas, meist um ein Ziel zu erreichen, verwenden oder einsetzen	förbruka	3.3
+fb10-15/2+	0	ok	ok	ca-es	ploramiques		llorón	13.0
+fb10-15/2+	0	wrong	wrong	de-en	Freiwilligkeit	Eigenschaft einer Person, etwas aus eigenem Antrieb oder aus freiem Willen zu tun, ohne Zwang oder Druck	volunteerism	11.0
+fb2-15/1	0	ok	ok	en-pt	in a hurry	rushed, hurried; short of time	apressado	10.0
+fb10-15/2+	0	ok	ok	de-en	böhmische Dörfer	etwas, was einem völlig unbekannt oder unverständlich ist	it is all Greek to me	10.0
+fb2-15/1	0	ok	ok	ru-ku	насекомое	любое шестиногое членистоногое	kêzik	11.0
+fb2-15/1	0	ok	ok	ja-et	ネプトゥーヌス		Neptuun	8.0
+fb2-15/1	0	ok	ok	en-de	nudiustertian	of or relating to the day before yesterday	vorgestern	4.0
+fb2-15/1	0	ok	ok	sv-cs	omättlig		nenasytný	11.0
+fb2-15/1	0	ok	ok	fr-de	sursauter		zusammenfahren	11.0
+fb2-10/2+	0	ok	ok	ru-de	стругать	снимать режущим инструментом тонкие слои с поверхности	abhobeln	5.0
+fb2-10/2+	0	wrong	wrong	de-sv	Schlagzeile	besonders auffällig aufgemachte Überschrift, vor allem auf Plakaten, in der Presse und Werbung	huvud	5.0
+fb2-15/1	0	ok	ok	en-ca	at the moment	right now	en aquest moment	5.0
+fb10-15/2+	0	ok	ok	it-pt	sculacciare	colpire sul sedere.	surrar	10.0
+fb2-10/2+	0	wrong	wrong	el-ru	αναπηρία		недуг	5.0
+fb10-15/2+	0	ok	ok	nl-no	beige		besj	10.0
+fb2-15/1	0	wrong	wrong	es-ru	hospedaje	Establecimiento donde se ofrece hospedaje2.	турбаза	4.3
+fb10-15/2+	0	sense	sense	ru-fr	панцырь	доспехи	coque	11.0
+fb2-10/2+	0	wrong	wrong	sv-de	avhysa	vräka	aus seiner Lage bringen	5.0
+fb10-15/2+	0	ok	ok	ca-fr	rentador	Lloc on es renta	laverie	11.0
+fb2-10/2+	0	ok	ok	tr-fi	ipucu		viittaus	6.0
+fb2-15/1	0	ok	ok	fr-es	service après-vente		servicio al cliente	6.0
+fb2-15/1	0	ok	ok	fr-it	en réalité		effettivamente	3.5
+fb10-15/2+	0	wrong	wrong	de-en	diesjährig	im aktuellen Jahr stattfindend; zum aktuellen Jahr gehörend; im aktuellen Jahr geworden	year	10.0
+fb2-15/1	0	wrong	wrong	en-ru	introspection	the act or process of self-examination	самодиагностика	10.0
+fb2-10/2+	1	sense	sense	en-es	panache	ornamental helmet plume	gracia	5.0
+fb10-15/2+	0	wrong	wrong	pt-en	magistrado		chief magistrate	10.0
+fb2-15/1	0	ok	ok	ru-en	евклидов		Euclidean	11.0
+fb2-15/1	0	ok	ok	de-fr	veräppeln	umgangssprachlich: jemanden an der Nase herumführen, sich einen Spaß mit jemandem erlauben	moquer	6.0
+fb2-15/1	0	ok	ok	zh-id	紀念品	用作紀念的物品	cendera mata	11.0
+fb2-15/1	0	ok	ok	ku-bg	çêkirin		правя	4.0
+fb2-10/2+	0	ok	ok	en-pl	causeway	raised roadway	nasyp	6.0
+fb2-15/1	0	ok	ok	de-nl	Gerichtsurteil	Rechtssprache: richterliche Entscheidung infolge einer Gerichtsverhandlung	vonnis	12.0
+fb2-15/1	0	ok	ok	es-pt	pardo	De color similar al de la tierra, un amarillo o rojo muy poco luminoso, y más oscuro que el gris.	pardo	10.0
+fb2-15/1	0	ok	ok	en-fi	the dogs bark, but the caravan goes on	life goes on even if some will try to stop progress	karavaani kulkee, mutta koirat haukkuvat	10.0
+fb2-15/1	0	ok	ok	fr-pl	porter ses fruits		owocować	10.0
+fb10-15/2+	0	ok	ok	el-en	ταξιδιωτική επιταγή		traveller’s cheque	10.0
+fb2-10/2+	0	ok	ok	en-sv	onslaught	fierce attack	attack	4.0
+fb2-15/1	0	ok	ok	de-es	Absurdistan	umgangssprachlich scherzhaft: „fiktives Land, in dem absurde Verhältnisse herrschen“ als sinnbildhafte Bezeichnung für „unverständliche (absurde) politische Situationen“, „bestimmte Verhältnisse[, die	Absurdistán	10.0
+fb2-10/2+	0	ok	ok	bg-de	даровит		begnadet	6.0
+fb2-10/2+	0	ok	unsure	ku-es	tevok		oración	4.0
+fb10-15/2+	0	wrong	wrong	en-sv	treasury	place where treasure is stored safely	bankvalv	10.0
+fb2-10/2+	0	wrong	wrong	bg-de	арбитър		Ombudsmann	6.0
+fb2-10/2+	0	ok	ok	en-ru	involve	to cause or engage (someone or something) to become connected or implicated, or to participate, in some activity or situation	впутывать	5.0
+fb2-10/2+	0	wrong	wrong	es-cs	patronímico		druhé jméno	5.0
+fb2-15/1	0	ok	ok	de-it	Hofnarr	historisch: ein Narr, der an einem Fürstenhof mit Erlaubnis des Fürsten auftritt	buffone	6.0
+fb2-15/1	1	ok	ok	sv-it	visst	med visshet	certo	3.3
+fb10-15/2+	0	ok	ok	ru-zh	хаос	первичное бесформенное и беспорядочное состояние мира	渾沌	10.0
+fb2-10/2+	0	ok	ok	pl-ru	cielić się	(zoologia, zoologiczny) o samicach bydła i niektórych kopytnych roślinożernych rodzić młode, wydawać potomstwo	отелиться	5.0
+fb2-15/1	0	ok	sense	ca-en	revés	Hoquei sobre herba: cara dreta de la pala d'un estic	backhand	11.0
+fb10-15/2+	0	ok	ok	it-de	marrone ocra		ockerbraun	10.0
+fb2-15/1	0	ok	ok	tr-ru	bulanık		мутный	10.0
+fb2-10/2+	0	ok	ok	ca-cs	pasturar		pást	5.0
+fb2-10/2+	0	wrong	wrong	zh-de	馬其頓人	來自或居住於馬其頓的人	Mazedonisch	4.0
+fb2-10/2+	0	ok	ok	de-pl	verwüsten	zerstören, beschädigen, meist bei Stürmen oder Kriegsaktionen verwendet.	zdewastować	5.0
+fb2-15/1	0	wrong	wrong	en-es	dumbfound	to confuse and bewilder	desmayar	3.3
+fb2-10/2+	0	ok	ok	ku-ru	şilf		нагой	4.0
+fb10-15/2+	0	ok	ok	cs-fr	navíc	ještě k tomu	aussi	11.0
+fb2-15/1	0	ok	ok	ca-fr	esposayes		noces	2.0
+fb2-15/1	0	ok	ok	pl-en	nienaprawialny	taki, którego nie można naprawić	irreparable	11.0
+fb2-15/1	0	ok	ok	cs-de	enthusiasmus	nadšení pro věc	Begeisterung	2.0
+fb10-15/2+	0	ok	ok	sv-de	linning	fastsydd remsa	Hosenbund	10.0
+fb2-15/1	1	sense	sense	en-nl	justify	arrange lines on a page or computer screen	rechtvaardigen	10.7
+fb2-15/1	0	ok	ok	ca-ja	lluny		遠い	14.0
+fb10-15/2+	0	ok	ok	bg-es	разпоредител		acomodadora	11.0
+fb2-10/2+	0	ok	ok	fr-tr	adjoint		yardımcı	6.699999999999999
+fb10-15/2+	0	ok	ok	pt-it	iniciativa		intraprendenza	10.0
+fb2-15/1	0	sense	sense	en-pt	huh	to express amusement or subtle surprise	que	2.0
+fb10-15/2+	0	ok	ok	pt-fi	adenopatia		rauhastauti	10.0
+fb2-15/1	0	ok	ok	de-sv	hinfällig	nicht mehr aktuell	föråldrad	2.0
+fb2-15/1	0	ok	ok	de-it	verschwunden	nicht mehr existent; verloren gegangen	disperso	4.3
+fb2-10/2+	1	sense	sense	pl-ru	majątek	posiadłość ziemska	имущество	8.3
+fb2-10/2+	0	ok	ok	ku-es	nêzîk		próximo	7.0
+fb2-15/1	0	sense	sense	en-ru	shoot down	to cause to fall by shooting	застрелить	7.0
+fb10-15/2+	0	wrong	wrong	pt-ja	mordaça		ギャグ	10.0
+fb10-15/2+	0	ok	ok	pl-ru	lizboński	odnoszący się do miasta Lizbona	лиссабонский	10.0
+fb10-15/2+	0	ok	ok	de-ca	Charme	bezauberndes, gewinnendes Wesen	encís	10.0
+fb10-15/2+	0	wrong	wrong	fi-de	kuivike	kosteutta imevä aine, #{pehku|pehkut}#, #{pahna|pahna}#, #{turve|turve}#, #{olki|oljet}#, #{sahajauho|sahajauho}#, #{kutterinpuru|kutterinpuru}# varsinkin eläinten alustana	Stroh	10.0
+fb10-15/2+	0	ok	ok	sv-en	vitnäbbad islom		yellow-billed loon	11.0
+fb2-15/1	0	wrong	ok	en-ru	world-famous	renowned in many parts of the world	известный	10.0
+fb2-15/1	1	sense	sense	en-fi	over	end of sentence in radio communication	yli	11.600000000000001
+fb10-15/2+	0	ok	ok	fr-en	gélinotte de Severtzov		Severtsov’s hazel grouse	10.0
+fb10-15/2+	0	ok	ok	pl-ru	współwłaściciel	ktoś, kto posiada coś wspólnie z kimś innym	совладелица	10.0
+fb10-15/2+	0	ok	ok	tr-fi	işlemek		käsitellä	10.0
+fb2-10/2+	0	ok	ok	ja-de	ネイティブスピーカー		Native Speaker	8.3
+fb10-15/2+	0	ok	ok	pl-en	urbanistyczny	dotyczący urbanistyki	town planning	10.0
+fb2-10/2+	0	ok	ok	fi-de	marista	#{valittaa|valittaa}# (ärsyttävästi)	meckern	7.6
